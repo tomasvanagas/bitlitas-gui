@@ -15,9 +15,9 @@ BUILD_LIBWALLET=false
 if [ ! -d $MONERO_DIR/src ]; then
     git submodule init monero
 fi
-git submodule update --remote
-git -C $MONERO_DIR fetch
-git -C $MONERO_DIR checkout origin/release-v0.13
+//git submodule update --remote
+//git -C $MONERO_DIR fetch
+//git -C $MONERO_DIR checkout origin/release-v0.13
 
 # get monero core tag
 pushd $MONERO_DIR
