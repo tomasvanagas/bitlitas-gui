@@ -3127,7 +3127,7 @@ Rinkliava: </translation>
     <message>
         <location filename="../main.qml" line="511"/>
         <source>Waiting for daemon to sync</source>
-        <translation>jaukiama jungties sinchronizacijos</translation>
+        <translation>Laukiama jungties sinchronizacijos</translation>
     </message>
     <message>
         <location filename="../main.qml" line="396"/>
