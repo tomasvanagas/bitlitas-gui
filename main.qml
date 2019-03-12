@@ -1978,11 +1978,11 @@ ApplicationWindow {
     function getDefaultDaemonRpcPort(networkType) {
         switch (networkType) {
             case NetworkType.STAGENET:
-                return 38081;
+                return 38281;
             case NetworkType.TESTNET:
-                return 28081;
+                return 28281;
             default:
-                return 18081;
+                return 18281;
         }
     }
 
