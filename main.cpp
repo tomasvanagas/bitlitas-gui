@@ -106,7 +106,7 @@ int main(int argc, char *argv[])
 
     app.setApplicationName("bitlitas2-core");
     app.setOrganizationDomain("bitlitas.org");
-    app.setOrganizationName("monero-project");
+    app.setOrganizationName("bitlitas2-project");
 
 #if defined(Q_OS_LINUX)
     if (isDesktop) app.setWindowIcon(QIcon(":/images/appicon.ico"));
