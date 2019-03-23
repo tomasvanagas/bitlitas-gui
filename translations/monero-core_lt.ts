@@ -769,7 +769,7 @@
     <message>
         <location filename="../pages/merchant/Merchant.qml" line="242"/>
         <source>Save As</source>
-        <translation type="unfinished">Išsaugoti kaip</translation>
+        <translation>Išsaugoti kaip</translation>
     </message>
     <message>
         <location filename="../pages/merchant/Merchant.qml" line="300"/>
@@ -790,7 +790,7 @@
         <location filename="../pages/merchant/Merchant.qml" line="453"/>
         <location filename="../pages/merchant/Merchant.qml" line="504"/>
         <source>Amount to receive</source>
-        <translation type="unfinished">Gaunama suma</translation>
+        <translation>Gaunama suma</translation>
     </message>
     <message>
         <location filename="../pages/merchant/Merchant.qml" line="531"/>
@@ -810,17 +810,17 @@
     <message>
         <location filename="../pages/merchant/Merchant.qml" line="586"/>
         <source>WARNING: no connection to daemon</source>
-        <translation type="unfinished">ĮSPĖJIMAS: nėra susijungimo su jungtimi</translation>
+        <translation>ĮSPĖJIMAS: nėra susijungimo su jungtimi</translation>
     </message>
     <message>
         <location filename="../pages/merchant/Merchant.qml" line="690"/>
         <source>Save QrCode</source>
-        <translation type="unfinished">Išsaugoti QR kodą</translation>
+        <translation>Išsaugoti QR kodą</translation>
     </message>
     <message>
         <location filename="../pages/merchant/Merchant.qml" line="691"/>
         <source>Failed to save QrCode to </source>
-        <translation type="unfinished">Nepavyksta išsaugoti QR kodo į </translation>
+        <translation>Nepavyksta išsaugoti QR kodo į </translation>
     </message>
 </context>
 <context>
@@ -844,12 +844,12 @@
         <location filename="../pages/merchant/MerchantTrackingList.qml" line="167"/>
         <location filename="../pages/merchant/MerchantTrackingList.qml" line="169"/>
         <source>confirmations</source>
-        <translation type="unfinished">patvirtinimų</translation>
+        <translation>patvirtinimų</translation>
     </message>
     <message>
         <location filename="../pages/merchant/MerchantTrackingList.qml" line="172"/>
         <source>confirmation</source>
-        <translation type="unfinished">patvirtinimas</translation>
+        <translation>patvirtinimas</translation>
     </message>
 </context>
 <context>
@@ -1522,11 +1522,11 @@ Sena piniginės talpyklos rinkmena bus pervadinta ir vėliau galės būti atstat
     <message>
         <location filename="../pages/settings/SettingsWallet.qml" line="183"/>
         <source>Success</source>
-        <translation type="unfinished">Sėkminga</translation>
+        <translation>Sėkminga</translation>
     </message>
     <message>
         <location filename="../pages/settings/SettingsWallet.qml" line="184"/>
-        <source>The view only wallet has been created with the same password as the current wallet. You can open it by closing this current wallet, clicking the &quot;Open wallet from file&quot; option, and selecting the view wallet in: 
+        <source>The view only wallet has been created with the same password as the current wallet. You can open it by closing this current wallet, clicking the &quot;Open wallet from file&quot; option, and selecting the view wallet in:
 %1
 You can change the password in the wallet settings.</source>
         <translation type="unfinished"></translation>
@@ -2248,7 +2248,7 @@ Ringsize: </source>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="699"/>
-        <source>Connected daemon is not compatible with GUI. 
+        <source>Connected daemon is not compatible with GUI.
 Please upgrade or connect to another daemon</source>
         <translation>Susieta jungtis nesuderinamas su GVS.
 Prašome atnaujinti arba prisijungti prie kitos jungties</translation>
@@ -2283,7 +2283,8 @@ Prašome atnaujinti arba prisijungti prie kitos jungties</translation>
         <source>Fastest (x41.5 fee)</source>
         <translation>Greičiausiai (x41.5 rinkliavos)</translation>
     </message>
-</context>
+<message><source></source><translation></translation>
+    <location filename="../pages/Transfer.qml" line="91"/></message></context>
 <context>
     <name>TxKey</name>
     <message>
@@ -2304,7 +2305,7 @@ Prašome atnaujinti arba prisijungti prie kitos jungties</translation>
     </message>
     <message>
         <location filename="../pages/TxKey.qml" line="68"/>
-        <source>Generate a proof of your incoming/outgoing payment by supplying the transaction ID, the recipient address and an optional message. 
+        <source>Generate a proof of your incoming/outgoing payment by supplying the transaction ID, the recipient address and an optional message.
 For the case of outgoing payments, you can get a &apos;Spend Proof&apos; that proves the authorship of a transaction. In this case, you don&apos;t need to specify the recipient address.</source>
         <translation>Gaukite savo gaunamo / siunčiamo mokėjimo įrodymą pateikdami sandorio ID, gavėjo adresą ir neprivalomą žinutę.
 Išeinančių mokėjimų atveju galite gauti &quot;Išleidimo įrodymas&quot;, kuris patvirtina sandorio autorių. Tokiu atveju jums nereikia nurodyti gavėjo adreso.</translation>
@@ -2377,63 +2378,63 @@ Jei naudojate &quot;Išleidimo įrodymas&quot;, jums nereikia nurodyti gavėjo a
     <message>
         <location filename="../js/Utils.js" line="42"/>
         <source>Wrong password</source>
-        <translation type="unfinished">Neteisingas slaptažodis</translation>
+        <translation>Neteisingas slaptažodis</translation>
     </message>
     <message>
         <location filename="../js/Utils.js" line="61"/>
         <source>second ago</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../js/Utils.js" line="63"/>
         <source>seconds ago</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../js/Utils.js" line="67"/>
         <source>minute ago</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../js/Utils.js" line="69"/>
         <source>minutes ago</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../js/Utils.js" line="73"/>
         <source>hour ago</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../js/Utils.js" line="75"/>
         <source>hours ago</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../js/Utils.js" line="79"/>
         <location filename="../js/Utils.js" line="83"/>
         <source>day ago</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../js/Utils.js" line="85"/>
         <source>days ago</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../js/Utils.js" line="94"/>
         <source>Testnet</source>
-        <translation type="unfinished">Testavimo tinklas</translation>
+        <translation>Testavimo tinklas</translation>
     </message>
     <message>
         <location filename="../js/Utils.js" line="94"/>
         <source>Stagenet</source>
-        <translation type="unfinished">Tarpinis tinklas</translation>
+        <translation>Tarpinis tinklas</translation>
     </message>
     <message>
         <location filename="../js/Utils.js" line="94"/>
         <source>Mainnet</source>
-        <translation type="unfinished"></translation>
+        <translation>Pagrindinis tinklas</translation>
     </message>
 </context>
 <context>
@@ -2447,22 +2448,22 @@ Jei naudojate &quot;Išleidimo įrodymas&quot;, jums nereikia nurodyti gavėjo a
         <location filename="../wizard/WizardAskPassword.qml" line="52"/>
         <location filename="../wizard/WizardAskPassword.qml" line="71"/>
         <source>Low</source>
-        <translation type="unfinished">Žemas</translation>
+        <translation>Žemas</translation>
     </message>
     <message>
         <location filename="../wizard/WizardAskPassword.qml" line="73"/>
         <source>Medium</source>
-        <translation type="unfinished">Vidutinis</translation>
+        <translation>Vidutinis</translation>
     </message>
     <message>
         <location filename="../wizard/WizardAskPassword.qml" line="75"/>
         <source>High</source>
-        <translation type="unfinished">Aukštas</translation>
+        <translation>Aukštas</translation>
     </message>
     <message>
         <location filename="../wizard/WizardAskPassword.qml" line="84"/>
         <source>Give your wallet a password</source>
-        <translation type="unfinished">Sukurkite savo piniginės slaptažodį</translation>
+        <translation>Sukurkite savo piniginės slaptažodį</translation>
     </message>
     <message>
         <location filename="../wizard/WizardAskPassword.qml" line="85"/>
@@ -2551,7 +2552,8 @@ Jei naudojate &quot;Išleidimo įrodymas&quot;, jums nereikia nurodyti gavėjo a
         <source>Create wallet</source>
         <translation>Sukurti piniginę</translation>
     </message>
-</context>
+<message><source>Restore height (optional)</source><translation>Grandinės aukštis (neprivaloma)</translation>
+    <location filename="../wizard/WizardCreateDevice1.qml" line="93"/></message></context>
 <context>
     <name>WizardCreateWallet1</name>
     <message>
@@ -2616,7 +2618,7 @@ Jei naudojate &quot;Išleidimo įrodymas&quot;, jums nereikia nurodyti gavėjo a
     <message>
         <location filename="../wizard/WizardCreateWallet4.qml" line="59"/>
         <source>New wallet details:</source>
-        <translation type="unfinished">Naujos piniginės detalės:</translation>
+        <translation>Naujos piniginės detalės:</translation>
     </message>
     <message>
         <location filename="../wizard/WizardCreateWallet4.qml" line="66"/>
@@ -3005,7 +3007,7 @@ If you don&apos;t have the option to run your own node, there&apos;s an option t
     <message>
         <location filename="../wizard/WizardRestoreWallet4.qml" line="59"/>
         <source>New wallet details:</source>
-        <translation type="unfinished">Naujos piniginės detalės:</translation>
+        <translation>Naujos piniginės detalės:</translation>
     </message>
 </context>
 <context>
@@ -3255,9 +3257,9 @@ Išlaidų adreso rodyklė: </translation>
     </message>
     <message>
         <location filename="../main.qml" line="873"/>
-        <source>Couldn&apos;t generate a proof because of the following reason: 
+        <source>Couldn&apos;t generate a proof because of the following reason:
 </source>
-        <translation>Negalima sugeneruoti patvirtinimo dėl šios priežasties: 
+        <translation>Negalima sugeneruoti patvirtinimo dėl šios priežasties:
 </translation>
     </message>
     <message>
