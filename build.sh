@@ -64,8 +64,8 @@ fi
 source ./utils.sh
 pushd $(pwd)
 ROOT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-MONERO_DIR=bitlitas2
-MONEROD_EXEC=bitlitas2d
+MONERO_DIR=bitlitas
+MONEROD_EXEC=bitlitasd
 
 MAKE='make'
 if [[ $platform == *bsd* ]]; then
@@ -93,9 +93,9 @@ if [ "$ANDROID" != true ] && ([ "$platform" == "linux32" ] || [ "$platform" == "
 fi
 
 if [ "$platform" == "darwin" ]; then
-    BIN_PATH=$BIN_PATH/bitlitas2-wallet-gui.app/Contents/MacOS/
+    BIN_PATH=$BIN_PATH/bitlitas-wallet-gui.app/Contents/MacOS/
 elif [ "$platform" == "mingw64" ] || [ "$platform" == "mingw32" ]; then
-    MONEROD_EXEC=bitlitas2d.exe
+    MONEROD_EXEC=bitlitasd.exe
 fi
 
 # force version update
@@ -111,7 +111,7 @@ if ! QMAKE=$(find_command qmake qmake-qt5); then
     echo "Failed to find suitable qmake command."
     exit 1
 fi
-$QMAKE ../bitlitas2-wallet-gui.pro "$CONFIG" || exit
+$QMAKE ../bitlitas-wallet-gui.pro "$CONFIG" || exit
 $MAKE || exit 
 
 # Copy monerod to bin folder

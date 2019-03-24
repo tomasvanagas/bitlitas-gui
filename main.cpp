@@ -104,9 +104,9 @@ int main(int argc, char *argv[])
 
     MainApp app(argc, argv);
 
-    app.setApplicationName("bitlitas2-core");
+    app.setApplicationName("bitlitas-core");
     app.setOrganizationDomain("bitlitas.org");
-    app.setOrganizationName("bitlitas2-project");
+    app.setOrganizationName("bitlitas-project");
 
 #if defined(Q_OS_LINUX)
     if (isDesktop) app.setWindowIcon(QIcon(":/images/appicon.ico"));
@@ -127,7 +127,7 @@ int main(int argc, char *argv[])
 
     // Log settings
     const QString logPath = getLogPath(parser.value(logPathOption));
-    Monero::Wallet::init(argv[0], "bitlitas2-wallet-gui", logPath.toStdString().c_str(), true);
+    Monero::Wallet::init(argv[0], "bitlitas-wallet-gui", logPath.toStdString().c_str(), true);
     qInstallMessageHandler(messageHandler);
 
 
@@ -286,7 +286,7 @@ int main(int argc, char *argv[])
 
     if (!moneroAccountsRootDir.empty())
     {
-        QString moneroAccountsDir = moneroAccountsRootDir.at(0) + "/Bitlitas2/wallets";
+        QString moneroAccountsDir = moneroAccountsRootDir.at(0) + "/Bitlitas/wallets";
         engine.rootContext()->setContextProperty("moneroAccountsDir", moneroAccountsDir);
     }
 

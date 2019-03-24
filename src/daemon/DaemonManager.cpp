@@ -170,9 +170,9 @@ bool DaemonManager::stopWatcher(NetworkType::Type nettype) const
             if(counter >= 5) {
                 qDebug() << "Killing it! ";
 #ifdef Q_OS_WIN
-                QProcess::execute("taskkill /F /IM bitlitas2d.exe");
+                QProcess::execute("taskkill /F /IM bitlitasd.exe");
 #else
-                QProcess::execute("pkill bitlitas2d");
+                QProcess::execute("pkill bitlitasd");
 #endif
             }
 
@@ -304,9 +304,9 @@ DaemonManager::DaemonManager(QObject *parent)
 
     // Platform depetent path to monerod
 #ifdef Q_OS_WIN
-    m_monerod = QApplication::applicationDirPath() + "/bitlitas2d.exe";
+    m_monerod = QApplication::applicationDirPath() + "/bitlitasd.exe";
 #elif defined(Q_OS_UNIX)
-    m_monerod = QApplication::applicationDirPath() + "/bitlitas2d";
+    m_monerod = QApplication::applicationDirPath() + "/bitlitasd";
 #endif
 
     if (m_monerod.length() == 0) {

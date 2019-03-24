@@ -45,7 +45,7 @@ import "js/Windows.js" as Windows
 
 ApplicationWindow {
     id: appWindow
-    title: "Bitlitas2"
+    title: "Bitlitas"
 
     property var currentItem
     property bool hideBalanceForced: false
