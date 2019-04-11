@@ -65,3 +65,4 @@ void messageHandler(QtMsgType type, const QMessageLogContext &context, const QSt
         case QtFatalMsg: Monero::Wallet::error(cat, msg); break;
     }
 }
+
