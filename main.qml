@@ -99,9 +99,11 @@ ApplicationWindow {
 
         // monero-gui workgroup maintained
         if(isWindows)
-            return "http://autonode.xmr.pm/";
+            //return "http://autonode.xmr.pm/";
+            return "http://autonode.bitlitas.org/";
         else
-            return "https://autonode.xmr.pm/"
+            //return "https://autonode.xmr.pm/"
+            return "https://autonode.bitlitas.org/"
     }
 
     // true if wallet ever synchronized
