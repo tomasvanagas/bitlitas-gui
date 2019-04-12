@@ -103,7 +103,7 @@ ApplicationWindow {
             return "http://autonode.bitlitas.org/";
         else
             //return "https://autonode.xmr.pm/"
-            return "https://autonode.bitlitas.org/"
+            return "http://autonode.bitlitas.org/"
     }
 
     // true if wallet ever synchronized
