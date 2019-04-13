@@ -13,11 +13,11 @@ BUILD_LIBWALLET=false
 
 # init and update monero submodule
 if [ ! -d $MONERO_DIR/src ]; then
-    git submodule init monero
+    git submodule init bitlitas
 fi
-//git submodule update --remote
-//git -C $MONERO_DIR fetch
-//git -C $MONERO_DIR checkout origin/master
+git submodule update --remote
+git -C $MONERO_DIR fetch
+git -C $MONERO_DIR checkout origin/master
 
 # get monero core tag
 pushd $MONERO_DIR
