@@ -1,3 +1,4 @@
 [submodule "bitlitas"]
 	path = bitlitas
 	url = https://gitlab.com/bitlitas-project/bitlitas
+	ignore = all
