@@ -10,6 +10,12 @@ QT += qml quick widgets
 WALLET_ROOT=$$PWD/bitlitas
 
 CONFIG += c++11 link_pkgconfig
+packagesExist(libusb-1.0) {
+    PKGCONFIG += libusb-1.0
+}
+packagesExist(protobuf) {
+    PKGCONFIG += protobuf
+}
 packagesExist(hidapi-libusb) {
     PKGCONFIG += hidapi-libusb
 }
@@ -285,6 +291,7 @@ linux {
         message("using static libraries")
         LIBS+= -Wl,-Bstatic    
         QMAKE_LFLAGS += -static-libgcc -static-libstdc++
+        QMAKE_LIBDIR += /usr/local/ssl/lib
    #     contains(QT_ARCH, x86_64) {
             LIBS+= -lunbound \
                    -lusb-1.0 \
