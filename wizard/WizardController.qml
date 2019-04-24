@@ -107,7 +107,7 @@ Rectangle {
     property string walletRestoreMode: 'seed'  // seed, keys, qr
 
     // flickable margin
-    property int flickableHeightMargin
+    property int flickableHeightMargin: 200
 
     property int layoutScale: {
         if(isMobile){
@@ -507,6 +507,7 @@ Rectangle {
     function openWalletFile(fn) {
         persistentSettings.restore_height = 0;
         persistentSettings.is_recovering = false;
+        persistentSettings.is_recovering_from_device = false;
 
         appWindow.restoreHeight = 0;
         appWindow.walletPassword = "";
