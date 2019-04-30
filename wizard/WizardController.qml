@@ -27,18 +27,20 @@
 // THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 import QtQml 2.0
-import QtQuick 2.7
+import QtQuick 2.9
 import QtQuick.Controls 2.0
 import QtQuick.Controls 1.4
-import QtQuick.Layouts 1.1
-import QtQuick.Dialogs 1.2
 import QtGraphicalEffects 1.0
+import QtQuick.Controls.Styles 1.4
+import QtQuick.Layouts 1.2
+import QtQuick.Dialogs 1.2
 import moneroComponents.Wallet 1.0
 
 import "../js/Wizard.js" as Wizard
 import "../js/Windows.js" as Windows
 import "../js/Utils.js" as Utils
 import "../components" as MoneroComponents
+import "../components/effects/" as MoneroEffects
 import "../pages"
 
 Rectangle {
@@ -49,6 +51,9 @@ Rectangle {
     signal walletCreatedFromDevice(bool success)
 
     function restart() {
+        // Clear up any state, including `m_wallet`, which
+        // is the temp. wallet object whilst creating new wallets.
+        // This function is called automatically by navigating to `wizardHome`.
         wizardStateView.state = "wizardHome"
         wizardController.walletOptionsName = defaultAccountName;
         wizardController.walletOptionsLocation = '';
@@ -69,13 +74,19 @@ Rectangle {
         wizardController.walletOptionsSubaddressLookahead = '';
         wizardController.remoteNodes = {};
         disconnect();
+
+        if (typeof wizardController.m_wallet !== 'undefined'){
+            walletManager.closeWallet();
+            wizardController.m_wallet = undefined;
+        }
     }
 
     property var m_wallet;
     property alias wizardState: wizardStateView.state
     property alias wizardStatePrevious: wizardStateView.previousView
-    property int wizardSubViewWidth: 780 * scaleRatio
-    property int wizardSubViewTopMargin: persistentSettings.customDecorations ? 90 * scaleRatio : 32 * scaleRatio
+    property alias wizardStackView: stackView
+    property int wizardSubViewWidth: 780
+    property int wizardSubViewTopMargin: persistentSettings.customDecorations ? 90 : 32
     property bool skipModeSelection: false
 
     // wallet variables
@@ -119,11 +130,6 @@ Rectangle {
         }
     }
 
-    Image {
-        opacity: 1.0
-        anchors.fill: parent
-        source: "../images/middlePanelBg.jpg"
-    }
 
     Rectangle {
         id: wizardStateView
@@ -164,10 +170,10 @@ Rectangle {
                if (typeof previousView.onPageClosed === "function") {
                    previousView.onPageClosed();
                }
-
-               // Combined with NumberAnimation to fade out views
-               previousView.opacity = 0;
             }
+
+            if(previousView !== null && currentView.viewName === "wizardHome")
+                wizardController.restart();
 
             if (currentView) {
                 stackView.replace(currentView)
@@ -175,12 +181,13 @@ Rectangle {
                 if (typeof currentView.onPageCompleted === "function") {
                     currentView.onPageCompleted(previousView);
                 }
-
-                // Combined with NumberAnimation to fade in views
-                currentView.opacity = 1;
             }
 
             previousView = currentView;
+
+            // reset push direction
+            if(wizardController.wizardState == "wizardHome")
+                wizardController.wizardStackView.backTransition = false;
         }
 
         states: [
@@ -247,6 +254,19 @@ Rectangle {
             }
         ]
 
+        MoneroEffects.GradientBackground {
+            anchors.fill: parent
+            fallBackColor: MoneroComponents.Style.middlePanelBackgroundColor
+            initialStartColor: MoneroComponents.Style.wizardBackgroundGradientStart
+            initialStopColor: MoneroComponents.Style.middlePanelBackgroundGradientStop
+            blackColorStart: MoneroComponents.Style._b_wizardBackgroundGradientStart
+            blackColorStop: MoneroComponents.Style._b_middlePanelBackgroundGradientStop
+            whiteColorStart: MoneroComponents.Style._w_wizardBackgroundGradientStart
+            whiteColorStop: MoneroComponents.Style._w_middlePanelBackgroundGradientStop
+            start: Qt.point(0, 0)
+            end: Qt.point(height, width)
+        }
+
         Flickable {
             id: wizardFlickable
             anchors.fill: parent
@@ -276,7 +296,7 @@ Rectangle {
                          PropertyAnimation {
                              target: enterItem
                              property: "x"
-                             from: target.width
+                             from: stackView.backTransition ? -target.width : target.width
                              to: 0
                              duration: 300
                              easing.type: Easing.OutCubic
@@ -285,7 +305,7 @@ Rectangle {
                              target: exitItem
                              property: "x"
                              from: 0
-                             to: 0 - target.width
+                             to: stackView.backTransition ? target.width : -target.width
                              duration: 300
                              easing.type: Easing.OutCubic
                          }

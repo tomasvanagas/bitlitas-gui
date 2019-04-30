@@ -29,6 +29,7 @@
 import QtQuick 2.0
 import QtQuick.Layouts 1.1
 import QtQuick.Dialogs 1.2
+import QtGraphicalEffects 1.0
 import moneroComponents.Wallet 1.0
 import moneroComponents.WalletManager 1.0
 import moneroComponents.TransactionHistory 1.0
@@ -36,6 +37,8 @@ import moneroComponents.TransactionInfo 1.0
 import moneroComponents.TransactionHistoryModel 1.0
 import moneroComponents.Clipboard 1.0
 import FontAwesome 1.0
+
+import "../components/effects/" as MoneroEffects
 import "../components" as MoneroComponents
 import "../js/Utils.js" as Utils
 import "../js/TxUtils.js" as TxUtils
@@ -44,7 +47,7 @@ import "../js/TxUtils.js" as TxUtils
 Rectangle {
     id: root
     property var model
-    property int sideMargin: 50 * scaleRatio
+    property int sideMargin: 50
     property var initialized: false
     property int txMax: 5
     property int txOffset: 0
@@ -66,7 +69,7 @@ Rectangle {
 
     ColumnLayout {
         id: pageRoot
-        anchors.topMargin: 40 * scaleRatio
+        anchors.topMargin: 40
 
         anchors.left: parent.left
         anchors.top: parent.top
@@ -77,10 +80,10 @@ Rectangle {
             Layout.preferredWidth: parent.width - root.sideMargin
             Layout.leftMargin: sideMargin
             Layout.rightMargin: sideMargin
-            Layout.bottomMargin: 10 * scaleRatio
+            Layout.bottomMargin: 10
 
             MoneroComponents.Label {
-                fontSize: 24 * scaleRatio
+                fontSize: 24
                 text: qsTr("Transactions") + translationManager.emptyString
             }
 
@@ -90,16 +93,17 @@ Rectangle {
 
             RowLayout {
                 id: sortAndFilter
+                visible: root.txCount > 0
                 property bool collapsed: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignBottom
                 Layout.preferredWidth: 100
                 Layout.preferredHeight: 15
-                spacing: 8 * scaleRatio
+                spacing: 8
 
-                Text {
+                MoneroComponents.TextPlain {
                     Layout.alignment: Qt.AlignVCenter
                     font.family: MoneroComponents.Style.fontRegular.name
-                    font.pixelSize: 15 * scaleRatio
+                    font.pixelSize: 15
                     text: qsTr("Sort & filter") + translationManager.emptyString
                     color: MoneroComponents.Style.defaultFontColor
 
@@ -113,12 +117,16 @@ Rectangle {
                     }
                 }
 
-                Image {
+                MoneroEffects.ImageMask {
+                    id: sortCollapsedIcon
                     Layout.alignment: Qt.AlignVCenter
-                    height: 8 * scaleRatio
-                    width: 12 * scaleRatio
-                    source: "../images/whiteDropIndicator.png"
-                    rotation: parent.collapsed ? 0 : 180
+                    height: 8
+                    width: 12
+                    image: "qrc:///images/whiteDropIndicator.png"
+                    fontAwesomeFallbackIcon: FontAwesome.arrowDown
+                    fontAwesomeFallbackSize: 14
+                    rotation: sortAndFilter.collapsed ? 0 : 180
+                    color: MoneroComponents.Style.defaultFontColor
 
                     MouseArea {
                         anchors.fill: parent
@@ -134,7 +142,7 @@ Rectangle {
 
         ColumnLayout {
             Layout.fillWidth: true
-            Layout.topMargin: 8 * scaleRatio
+            Layout.topMargin: 8
             Layout.leftMargin: sideMargin
             Layout.rightMargin: sideMargin
             visible: sortAndFilter.collapsed
@@ -142,12 +150,12 @@ Rectangle {
             MoneroComponents.LineEdit {
                 id: searchInput
                 Layout.fillWidth: true
-                input.topPadding: 6 * scaleRatio
-                input.bottomPadding: 6 * scaleRatio
-                fontSize: 16 * scaleRatio
-                labelFontSize: 14 * scaleRatio
+                input.topPadding: 6
+                input.bottomPadding: 6
+                fontSize: 16
+                labelFontSize: 14
                 placeholderText: qsTr("Search...") + translationManager.emptyString
-                placeholderFontSize: 16 * scaleRatio
+                placeholderFontSize: 16
                 inputHeight: 34
                 onTextUpdated: {
                     if(searchInput.text != null && searchInput.text.length >= 3){
@@ -166,19 +174,19 @@ Rectangle {
         GridLayout {
             visible: sortAndFilter.collapsed
             Layout.fillWidth: true
-            Layout.topMargin: 4 * scaleRatio
+            Layout.topMargin: 4
             Layout.leftMargin: sideMargin
             Layout.rightMargin: sideMargin
             columns: 2
-            columnSpacing: 20 * scaleRatio
+            columnSpacing: 20
             z: 6
 
             MoneroComponents.DatePicker {
                 id: fromDatePicker
                 Layout.fillWidth: true
-                width: 100 * scaleRatio
+                width: 100
                 inputLabel.text: qsTr("Date from") + translationManager.emptyString
-                inputLabel.font.pixelSize: 14 * scaleRatio
+                inputLabel.font.pixelSize: 14
                 onCurrentDateChanged: {
                     if(root.initialized){
                         root.reset();
@@ -190,7 +198,7 @@ Rectangle {
             MoneroComponents.DatePicker {
                 id: toDatePicker
                 Layout.fillWidth: true
-                width: 100 * scaleRatio
+                width: 100
                 inputLabel.text: qsTr("Date to") + translationManager.emptyString
 
                 onCurrentDateChanged: {
@@ -203,8 +211,8 @@ Rectangle {
         }
 
         RowLayout {
-            Layout.topMargin: 20 * scaleRatio
-            Layout.bottomMargin: 20 * scaleRatio
+            Layout.topMargin: 20
+            Layout.bottomMargin: 20
             Layout.fillWidth: true
             Layout.leftMargin: sideMargin
             Layout.rightMargin: sideMargin
@@ -212,12 +220,12 @@ Rectangle {
             Rectangle {
                 visible: sortAndFilter.collapsed
                 color: "transparent"
-                Layout.preferredWidth: childrenRect.width + 38 * scaleRatio
+                Layout.preferredWidth: childrenRect.width + 38
                 Layout.preferredHeight: 20
 
-                Text {
+                MoneroComponents.TextPlain {
                     font.family: MoneroComponents.Style.fontRegular.name
-                    font.pixelSize: 15 * scaleRatio
+                    font.pixelSize: 15
                     text: qsTr("Sort by") + ":"
                     color: MoneroComponents.Style.defaultFontColor
                     anchors.verticalCenter: parent.verticalCenter
@@ -228,28 +236,32 @@ Rectangle {
                 visible: sortAndFilter.collapsed
                 id: sortBlockheight
                 color: "transparent"
-                Layout.preferredWidth: sortBlockheightText.width + 42 * scaleRatio
+                Layout.preferredWidth: sortBlockheightText.width + 42
                 Layout.preferredHeight: 20
 
                 RowLayout {
                     clip: true
                     anchors.fill: parent
 
-                    Text {
+                    MoneroComponents.TextPlain {
                         id: sortBlockheightText
                         font.family: MoneroComponents.Style.fontRegular.name
-                        font.pixelSize: 15 * scaleRatio
+                        font.pixelSize: 15
                         text: qsTr("Blockheight") + translationManager.emptyString
                         color: root.sortBy === "blockheight" ? MoneroComponents.Style.defaultFontColor : MoneroComponents.Style.dimmedFontColor
                         anchors.verticalCenter: parent.verticalCenter
+                        themeTransition: false
                     }
 
-                    Image {
-                        height: 8 * scaleRatio
-                        width: 12 * scaleRatio
+                    MoneroEffects.ImageMask {
+                        height: 8
+                        width: 12
                         visible: root.sortBy === "blockheight" ? true : false
-                        opacity: root.sortBy === "blockheight" ? 1 : 0.6
-                        source: "../images/whiteDropIndicator.png"
+                        opacity: root.sortBy === "blockheight" ? 1 : 0.2
+                        image: "qrc:///images/whiteDropIndicator.png"
+                        fontAwesomeFallbackIcon: FontAwesome.arrowDown
+                        fontAwesomeFallbackSize: 14
+                        color: MoneroComponents.Style.defaultFontColor
                         rotation: {
                             if(root.sortBy === "blockheight"){
                                 return root.sortDirection ? 0 : 180
@@ -284,28 +296,32 @@ Rectangle {
             Rectangle {
                 visible: sortAndFilter.collapsed
                 color: "transparent"
-                Layout.preferredWidth: sortDateText.width + 42 * scaleRatio
+                Layout.preferredWidth: sortDateText.width + 42
                 Layout.preferredHeight: 20
 
                 RowLayout {
                     clip: true
                     anchors.fill: parent
 
-                    Text {
+                    MoneroComponents.TextPlain {
                         id: sortDateText
                         font.family: MoneroComponents.Style.fontRegular.name
-                        font.pixelSize: 15 * scaleRatio
+                        font.pixelSize: 15
                         text: qsTr("Date") + translationManager.emptyString
                         color: root.sortBy === "timestamp" ? MoneroComponents.Style.defaultFontColor : MoneroComponents.Style.dimmedFontColor
+                        themeTransition: false
                         anchors.verticalCenter: parent.verticalCenter
                     }
 
-                    Image {
-                        height: 8 * scaleRatio
-                        width: 12 * scaleRatio
+                    MoneroEffects.ImageMask {
+                        height: 8
+                        width: 12
                         visible: root.sortBy === "timestamp" ? true : false
-                        opacity: root.sortBy === "timestamp" ? 1 : 0.6
-                        source: "../images/whiteDropIndicator.png"
+                        opacity: root.sortBy === "timestamp" ? 1 : 0.2
+                        image: "qrc:///images/whiteDropIndicator.png"
+                        fontAwesomeFallbackIcon: FontAwesome.arrowDown
+                        fontAwesomeFallbackSize: 14
+                        color: MoneroComponents.Style.defaultFontColor
                         rotation: {
                             if(root.sortBy === "timestamp"){
                                 return root.sortDirection ? 0 : 180
@@ -340,28 +356,32 @@ Rectangle {
             Rectangle {
                 visible: sortAndFilter.collapsed
                 color: "transparent"
-                Layout.preferredWidth: sortAmountText.width + 42 * scaleRatio
+                Layout.preferredWidth: sortAmountText.width + 42
                 Layout.preferredHeight: 20
 
                 RowLayout {
                     clip: true
                     anchors.fill: parent
 
-                    Text {
+                    MoneroComponents.TextPlain {
                         id: sortAmountText
                         font.family: MoneroComponents.Style.fontRegular.name
-                        font.pixelSize: 15 * scaleRatio
+                        font.pixelSize: 15
                         text: qsTr("Amount") + translationManager.emptyString
                         color: root.sortBy === "amount" ? MoneroComponents.Style.defaultFontColor : MoneroComponents.Style.dimmedFontColor
+                        themeTransition: false
                         anchors.verticalCenter: parent.verticalCenter
                     }
 
-                    Image {
-                        height: 8 * scaleRatio
-                        width: 12 * scaleRatio
+                    MoneroEffects.ImageMask {
+                        height: 8
+                        width: 12
                         visible: root.sortBy === "amount" ? true : false
-                        opacity: root.sortBy === "amount" ? 1 : 0.6
-                        source: "../images/whiteDropIndicator.png"
+                        opacity: root.sortBy === "amount" ? 1 : 0.2
+                        image: "qrc:///images/whiteDropIndicator.png"
+                        fontAwesomeFallbackIcon: FontAwesome.arrowDown
+                        fontAwesomeFallbackSize: 14
+                        color: MoneroComponents.Style.defaultFontColor
                         rotation: {
                             if(root.sortBy === "amount"){
                                 return root.sortDirection ? 0 : 180
@@ -397,10 +417,10 @@ Rectangle {
                 visible: !sortAndFilter.collapsed
                 Layout.preferredHeight: 20
 
-                Text {
+                MoneroComponents.TextPlain {
                     // status message
                     font.family: MoneroComponents.Style.fontRegular.name
-                    font.pixelSize: 15 * scaleRatio
+                    font.pixelSize: 15
                     text: root.historyStatusMessage
 
                     color: MoneroComponents.Style.defaultFontColor
@@ -414,6 +434,7 @@ Rectangle {
 
             RowLayout {
                 id: pagination
+                visible: root.txCount > 0
                 spacing: 0
                 Layout.alignment: Qt.AlignRight
                 Layout.preferredWidth: childrenRect.width
@@ -421,12 +442,12 @@ Rectangle {
 
                 Rectangle {
                     color: "transparent"
-                    Layout.preferredWidth: childrenRect.width + 2 * scaleRatio
+                    Layout.preferredWidth: childrenRect.width + 2
                     Layout.preferredHeight: 20
 
-                    Text {
+                    MoneroComponents.TextPlain {
                         font.family: MoneroComponents.Style.fontRegular.name
-                        font.pixelSize: 15 * scaleRatio
+                        font.pixelSize: 15
                         text: qsTr("Page") + ":"
                         color: MoneroComponents.Style.defaultFontColor
                         anchors.verticalCenter: parent.verticalCenter
@@ -435,14 +456,14 @@ Rectangle {
 
                 Rectangle {
                     color: "transparent"
-                    Layout.preferredWidth: childrenRect.width + 10 * scaleRatio
-                    Layout.leftMargin: 4 * scaleRatio
-                    Layout.preferredHeight: 20 * scaleRatio
+                    Layout.preferredWidth: childrenRect.width + 10
+                    Layout.leftMargin: 4
+                    Layout.preferredHeight: 20
 
-                    Text {
+                    MoneroComponents.TextPlain {
                         id: paginationText
                         text: root.txPage + "/" + Math.ceil(root.txCount / root.txMax)
-                        color: "white"
+                        color: MoneroComponents.Style.defaultFontColor
                         anchors.verticalCenter: parent.verticalCenter
 
                         MouseArea {
@@ -477,18 +498,22 @@ Rectangle {
 
                 Rectangle {
                     id: paginationPrev
-                    Layout.preferredWidth: 18 * scaleRatio
-                    Layout.preferredHeight: 20 * scaleRatio
+                    Layout.preferredWidth: 18
+                    Layout.preferredHeight: 20
                     color: "transparent"
-                    opacity: enabled ? 1.0 : 0.6
+                    opacity: enabled ? 1.0 : 0.2
                     enabled: false
 
-                    Image {
+                    MoneroEffects.ImageMask {
+                        id: prevIcon
                         anchors.verticalCenter: parent.verticalCenter
                         anchors.left: parent.left
-                        height: 8 * scaleRatio
-                        width: 12 * scaleRatio
-                        source: "../images/whiteDropIndicator.png"
+                        height: 8
+                        width: 12
+                        image: "qrc:///images/whiteDropIndicator.png"
+                        fontAwesomeFallbackIcon: FontAwesome.arrowDown
+                        fontAwesomeFallbackSize: 14
+                        color: MoneroComponents.Style.defaultFontColor
                         rotation: 90
                     }
 
@@ -505,19 +530,23 @@ Rectangle {
 
                 Rectangle {
                     id: paginationNext
-                    Layout.preferredWidth: 18 * scaleRatio
-                    Layout.preferredHeight: 20 * scaleRatio
+                    Layout.preferredWidth: 18
+                    Layout.preferredHeight: 20
                     color: "transparent"
-                    opacity: enabled ? 1.0 : 0.6
+                    opacity: enabled ? 1.0 : 0.2
                     enabled: false
 
-                    Image {
+                    MoneroEffects.ImageMask {
+                        id: nextIcon
                         anchors.verticalCenter: parent.verticalCenter
                         anchors.right: parent.right
-                        height: 8 * scaleRatio
-                        width: 12 * scaleRatio
-                        source: "../images/whiteDropIndicator.png"
+                        height: 8
+                        width: 12
+                        image: "qrc:///images/whiteDropIndicator.png"
+                        fontAwesomeFallbackIcon: FontAwesome.arrowDown
+                        fontAwesomeFallbackSize: 14
                         rotation: 270
+                        color: MoneroComponents.Style.defaultFontColor
                     }
 
                     MouseArea {
@@ -550,7 +579,10 @@ Rectangle {
                     if(isout && delegate.address !== "") return 320;
                     return 220;
                 }
-                color: collapsed ? "#06FFFFFF" : "transparent"
+                color: {
+                    if(!collapsed) return "transparent"
+                    return MoneroComponents.Style.blackTheme ? "#06FFFFFF" : "#04000000"
+                }
 
                 Rectangle {
                     anchors.top: parent.top
@@ -561,11 +593,11 @@ Rectangle {
 
                     Rectangle {
                         anchors.top: parent.top
-                        anchors.topMargin: 24 * scaleRatio
+                        anchors.topMargin: 24
                         anchors.horizontalCenter: parent.horizontalCenter
-                        width: 10 * scaleRatio
-                        height: 10 * scaleRatio
-                        radius: 8 * scaleRatio
+                        width: 10
+                        height: 10
+                        radius: 8
                         color: isout ? "#d85a00" : "#2eb358"
                     }
                 }
@@ -601,12 +633,14 @@ Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 20
 
-                                Text {
+                                MoneroComponents.TextPlain {
                                     font.family: MoneroComponents.Style.fontRegular.name
-                                    font.pixelSize: 15 * scaleRatio
-                                    text: (isout ? qsTr("Sent") : qsTr("Received")) + translationManager.emptyString
-                                    color: "#C0C0C0"
+                                    font.pixelSize: 15
+                                    text: isout ? qsTr("Sent") : qsTr("Received") + translationManager.emptyString
+                                    color: MoneroComponents.Style.historyHeaderTextColor
                                     anchors.verticalCenter: parent.verticalCenter
+                                    themeTransitionBlackColor: MoneroComponents.Style._b_historyHeaderTextColor
+                                    themeTransitionWhiteColor: MoneroComponents.Style._w_historyHeaderTextColor
                                 }
                             }
 
@@ -615,9 +649,9 @@ Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 20
 
-                                Text {
+                                MoneroComponents.TextPlain {
                                     font.family: MoneroComponents.Style.fontRegular.name
-                                    font.pixelSize: 15 * scaleRatio
+                                    font.pixelSize: 15
                                     text: _amount + " XMR"
                                     color: MoneroComponents.Style.defaultFontColor
                                     anchors.verticalCenter: parent.verticalCenter
@@ -649,11 +683,13 @@ Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 20
 
-                                Text {
+                                MoneroComponents.TextPlain {
                                     font.family: MoneroComponents.Style.fontRegular.name
-                                    font.pixelSize: 15 * scaleRatio
-                                    text: (isout ? qsTr("Fee") : confirmationsRequired === 60 ? qsTr("Mined") : qsTr("Fee")) + translationManager.emptyString
-                                    color: "#C0C0C0"
+                                    font.pixelSize: 15
+                                    text: isout ? qsTr("Fee") : confirmationsRequired === 60 ? qsTr("Mined") : qsTr("Fee") + translationManager.emptyString
+                                    color: MoneroComponents.Style.historyHeaderTextColor
+                                    themeTransitionBlackColor: MoneroComponents.Style._b_historyHeaderTextColor
+                                    themeTransitionWhiteColor: MoneroComponents.Style._w_historyHeaderTextColor
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
                             }
@@ -663,9 +699,9 @@ Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 20
 
-                                Text {
+                                MoneroComponents.TextPlain {
                                     font.family: MoneroComponents.Style.fontRegular.name
-                                    font.pixelSize: 15 * scaleRatio
+                                    font.pixelSize: 15
                                     text: {
                                         if(!isout && confirmationsRequired === 60) return qsTr("Yes") + translationManager.emptyString;
                                         if(fee !== "") return fee + " XMR";
@@ -708,11 +744,13 @@ Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 20
 
-                                Text {
+                                MoneroComponents.TextPlain {
                                     font.family: MoneroComponents.Style.fontRegular.name
-                                    font.pixelSize: 15 * scaleRatio
+                                    font.pixelSize: 15
                                     text: qsTr("Blockheight") + translationManager.emptyString
-                                    color: "#C0C0C0"
+                                    color: MoneroComponents.Style.historyHeaderTextColor
+                                    themeTransitionBlackColor: MoneroComponents.Style._b_historyHeaderTextColor
+                                    themeTransitionWhiteColor: MoneroComponents.Style._w_historyHeaderTextColor
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
                             }
@@ -722,9 +760,9 @@ Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 20
 
-                                Text {
+                                MoneroComponents.TextPlain {
                                     font.family: MoneroComponents.Style.fontRegular.name
-                                    font.pixelSize: 14 * scaleRatio
+                                    font.pixelSize: 14
                                     text: blockheight > 0 ? blockheight : qsTr('Pending') + translationManager.emptyString;
 
                                     color: MoneroComponents.Style.defaultFontColor
@@ -757,11 +795,13 @@ Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 20
 
-                                Text {
+                                MoneroComponents.TextPlain {
                                     font.family: MoneroComponents.Style.fontRegular.name
-                                    font.pixelSize: 15 * scaleRatio
+                                    font.pixelSize: 15
                                     text: qsTr("Confirmations") + translationManager.emptyString
-                                    color: "#C0C0C0"
+                                    color: MoneroComponents.Style.historyHeaderTextColor
+                                    themeTransitionBlackColor: MoneroComponents.Style._b_historyHeaderTextColor
+                                    themeTransitionWhiteColor: MoneroComponents.Style._w_historyHeaderTextColor
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
                             }
@@ -771,10 +811,10 @@ Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 20
 
-                                Text {
+                                MoneroComponents.TextPlain {
                                     property bool confirmed: confirmations < confirmationsRequired ? false : true
                                     font.family: MoneroComponents.Style.fontRegular.name
-                                    font.pixelSize: 15 * scaleRatio
+                                    font.pixelSize: 15
                                     text: confirmed ? confirmations : confirmations + "/" + confirmationsRequired
                                     color: MoneroComponents.Style.defaultFontColor
                                     anchors.verticalCenter: parent.verticalCenter
@@ -812,11 +852,13 @@ Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 20
 
-                                Text {
+                                MoneroComponents.TextPlain {
                                     font.family: MoneroComponents.Style.fontRegular.name
-                                    font.pixelSize: 15 * scaleRatio
-                                    text: qsTr("Date") + translationManager.emptyString
-                                    color: "#C0C0C0"
+                                    font.pixelSize: 15
+                                    text: qsTr("Date")
+                                    color: MoneroComponents.Style.historyHeaderTextColor
+                                    themeTransitionBlackColor: MoneroComponents.Style._b_historyHeaderTextColor
+                                    themeTransitionWhiteColor: MoneroComponents.Style._w_historyHeaderTextColor
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
                             }
@@ -826,9 +868,9 @@ Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 20
 
-                                Text {
+                                MoneroComponents.TextPlain {
                                     font.family: MoneroComponents.Style.fontRegular.name
-                                    font.pixelSize: 15 * scaleRatio
+                                    font.pixelSize: 15
                                     text: persistentSettings.historyHumanDates ? dateHuman : date + "  " + time
 
                                     color: MoneroComponents.Style.defaultFontColor
@@ -838,8 +880,18 @@ Rectangle {
                                         state: "copyable"
                                         anchors.fill: parent
                                         hoverEnabled: true
-                                        onEntered: parent.color = MoneroComponents.Style.orange
-                                        onExited: parent.color = MoneroComponents.Style.defaultFontColor
+                                        onEntered: {
+                                            parent.color = MoneroComponents.Style.orange
+                                            if (persistentSettings.historyHumanDates) {
+                                                parent.text = date + "  " + time;
+                                            }
+                                        }
+                                        onExited: {
+                                            parent.color = MoneroComponents.Style.defaultFontColor
+                                            if (persistentSettings.historyHumanDates) {
+                                                parent.text = dateHuman
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -859,21 +911,24 @@ Rectangle {
                                     text: FontAwesome.info
                                     small: true
                                     label.font.family: FontAwesome.fontFamily
-                                    fontSize: 18 * scaleRatio
-                                    width: 28 * scaleRatio
+                                    fontSize: 18
+                                    width: 28
 
                                     MouseArea {
                                         state: "details"
                                         anchors.fill: parent
                                         hoverEnabled: true
                                         z: parent.z + 1
+
+                                        onEntered: parent.opacity = 0.8;
+                                        onExited: parent.opacity = 1.0;
                                     }
                                 }
 
                                 Image {
                                     visible: !isout && confirmationsRequired === 60
                                     anchors.left: btnDetails.right
-                                    anchors.leftMargin: 16 * scaleRatio
+                                    anchors.leftMargin: 16
                                     width: 28
                                     height: 28
                                     source: "qrc:///images/miningxmr.png"
@@ -882,18 +937,21 @@ Rectangle {
                                 MoneroComponents.StandardButton {
                                     visible: isout
                                     anchors.left: btnDetails.right
-                                    anchors.leftMargin: 10 * scaleRatio
+                                    anchors.leftMargin: 10
                                     text: FontAwesome.productHunt
                                     small: true
                                     label.font.family: FontAwesome.fontFamily
-                                    fontSize: 18 * scaleRatio
-                                    width: 36 * scaleRatio
+                                    fontSize: 18
+                                    width: 36
 
                                     MouseArea {
                                         state: "proof"
                                         anchors.fill: parent
                                         hoverEnabled: true
                                         z: parent.z + 1
+
+                                        onEntered: parent.opacity = 0.8;
+                                        onExited: parent.opacity = 1.0;
                                     }
                                 }
                             }
@@ -910,11 +968,13 @@ Rectangle {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 20
 
-                            Text {
+                            MoneroComponents.TextPlain {
                                 font.family: MoneroComponents.Style.fontRegular.name
-                                font.pixelSize: 15 * scaleRatio
+                                font.pixelSize: 15
                                 text: qsTr("Description") + translationManager.emptyString
-                                color: "#C0C0C0"
+                                color: MoneroComponents.Style.historyHeaderTextColor
+                                themeTransitionBlackColor: MoneroComponents.Style._b_historyHeaderTextColor
+                                themeTransitionWhiteColor: MoneroComponents.Style._w_historyHeaderTextColor
                                 anchors.verticalCenter: parent.verticalCenter
                             }
                         }
@@ -924,10 +984,10 @@ Rectangle {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 20
 
-                            Text {
+                            MoneroComponents.TextPlain {
                                 id: txNoteText
                                 font.family: MoneroComponents.Style.fontRegular.name
-                                font.pixelSize: 15 * scaleRatio
+                                font.pixelSize: 15
                                 text: tx_note !== "" ? tx_note : "-"
                                 color: MoneroComponents.Style.defaultFontColor
                                 anchors.verticalCenter: parent.verticalCenter
@@ -941,26 +1001,25 @@ Rectangle {
                                 }
                             }
 
-                            Image {
+                            MoneroEffects.ImageMask {
                                 anchors.top: parent.top
                                 anchors.left: txNoteText.right
-                                anchors.leftMargin: 12 * scaleRatio
-                                source: "../images/editIcon.png"
-                                opacity: 1
-                                width: 18
-                                height: 18
+                                anchors.leftMargin: 12
+                                image: "qrc:///images/edit.svg"
+                                fontAwesomeFallbackIcon: FontAwesome.pencilSquare
+                                fontAwesomeFallbackSize: 22
+                                color: MoneroComponents.Style.defaultFontColor
+                                opacity: 0.75
+                                width: 23
+                                height: 21
 
                                 MouseArea {
                                     id: txNoteArea
                                     state: "set_tx_note"
                                     anchors.fill: parent
                                     hoverEnabled: true
-                                    onEntered: {
-                                        parent.opacity = 0.7;
-                                    }
-                                    onExited: {
-                                        parent.opacity = 1.0;
-                                    }
+                                    onEntered: parent.opacity = 0.4;
+                                    onExited: parent.opacity = 0.75;
                                     cursorShape: Qt.PointingHandCursor
                                 }
                             }
@@ -977,11 +1036,13 @@ Rectangle {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 20
 
-                            Text {
+                            MoneroComponents.TextPlain {
                                 font.family: MoneroComponents.Style.fontRegular.name
-                                font.pixelSize: 15 * scaleRatio
+                                font.pixelSize: 15
                                 text: qsTr("Transaction ID") + translationManager.emptyString
-                                color: "#C0C0C0"
+                                color: MoneroComponents.Style.historyHeaderTextColor
+                                themeTransitionBlackColor: MoneroComponents.Style._b_historyHeaderTextColor
+                                themeTransitionWhiteColor: MoneroComponents.Style._w_historyHeaderTextColor
                                 anchors.verticalCenter: parent.verticalCenter
                             }
                         }
@@ -991,9 +1052,9 @@ Rectangle {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 20
 
-                            Text {
+                            MoneroComponents.TextPlain {
                                 font.family: MoneroComponents.Style.fontRegular.name
-                                font.pixelSize: 15 * scaleRatio
+                                font.pixelSize: 15
                                 text: hash
                                 color: MoneroComponents.Style.defaultFontColor
                                 anchors.verticalCenter: parent.verticalCenter
@@ -1019,11 +1080,13 @@ Rectangle {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 20
 
-                            Text {
+                            MoneroComponents.TextPlain {
                                 font.family: MoneroComponents.Style.fontRegular.name
-                                font.pixelSize: 15 * scaleRatio
+                                font.pixelSize: 15
                                 text: qsTr("Transaction key") + translationManager.emptyString
-                                color: "#C0C0C0"
+                                color: MoneroComponents.Style.historyHeaderTextColor
+                                themeTransitionBlackColor: MoneroComponents.Style._b_historyHeaderTextColor
+                                themeTransitionWhiteColor: MoneroComponents.Style._w_historyHeaderTextColor
                                 anchors.verticalCenter: parent.verticalCenter
                             }
                         }
@@ -1033,9 +1096,9 @@ Rectangle {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 20
 
-                            Text {
+                            MoneroComponents.TextPlain {
                                 font.family: MoneroComponents.Style.fontRegular.name
-                                font.pixelSize: 15 * scaleRatio
+                                font.pixelSize: 15
                                 text: {
                                     var txKey = currentWallet.getTxKey(hash)
                                     if(txKey) return txKey;
@@ -1067,11 +1130,13 @@ Rectangle {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 20
 
-                            Text {
+                            MoneroComponents.TextPlain {
                                 font.family: MoneroComponents.Style.fontRegular.name
-                                font.pixelSize: 15 * scaleRatio
+                                font.pixelSize: 15
                                 text: qsTr("Address sent to") + translationManager.emptyString
-                                color: "#C0C0C0"
+                                color: MoneroComponents.Style.historyHeaderTextColor
+                                themeTransitionBlackColor: MoneroComponents.Style._b_historyHeaderTextColor
+                                themeTransitionWhiteColor: MoneroComponents.Style._w_historyHeaderTextColor
                                 anchors.verticalCenter: parent.verticalCenter
                             }
                         }
@@ -1082,9 +1147,9 @@ Rectangle {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 20
 
-                            Text {
+                            MoneroComponents.TextPlain {
                                 font.family: MoneroComponents.Style.fontRegular.name
-                                font.pixelSize: 15 * scaleRatio
+                                font.pixelSize: 15
                                 text: {
                                     if(isout && address !== ""){
                                         return TxUtils.addressTruncate(address, 24);
@@ -1164,15 +1229,16 @@ Rectangle {
 
                     color: "transparent"
 
-                    Image {
+                    MoneroEffects.ImageMask {
+                        id: collapsedIcon
                         anchors.top: parent.top
-                        anchors.topMargin: 24 * scaleRatio
+                        anchors.topMargin: 24
                         anchors.horizontalCenter: parent.horizontalCenter
-
-                        height: 8 * scaleRatio
-                        width: 12 * scaleRatio
-                        source: "../images/whiteDropIndicator.png"
+                        height: 8
+                        width: 12
+                        image: "qrc:///images/whiteDropIndicator.png"
                         rotation: delegate.collapsed ? 180 : 0
+                        color: MoneroComponents.Style.defaultFontColor
                     }
                 }
 
@@ -1181,7 +1247,13 @@ Rectangle {
                     anchors.right: parent.right
                     anchors.top: parent.top
                     height: 1
-                    color: "#2b2b2b"
+                    color: MoneroComponents.Style.appWindowBorderColor
+
+                    MoneroEffects.ColorTransition {
+                        targetObj: parent
+                        blackColor: MoneroComponents.Style._b_appWindowBorderColor
+                        whiteColor: MoneroComponents.Style._w_appWindowBorderColor
+                    }
                 }
 
                 Rectangle {
@@ -1189,33 +1261,41 @@ Rectangle {
                     anchors.right: parent.right
                     anchors.top: parent.bottom
                     height: 1
-                    color: "#2b2b2b"
+                    color: MoneroComponents.Style.appWindowBorderColor
+
+                    MoneroEffects.ColorTransition {
+                        targetObj: parent
+                        blackColor: MoneroComponents.Style._b_appWindowBorderColor
+                        whiteColor: MoneroComponents.Style._w_appWindowBorderColor
+                    }
                 }
             }
         }
 
         Item {
             visible: sortAndFilter.collapsed
-            Layout.topMargin: 10 * scaleRatio
-            Layout.bottomMargin: 10 * scaleRatio
+            Layout.topMargin: 10
+            Layout.bottomMargin: 10
             Layout.leftMargin: sideMargin
             Layout.rightMargin: sideMargin
 
-            Text {
+            MoneroComponents.TextPlain {
                 // status message
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignHCenter
                 font.family: MoneroComponents.Style.fontRegular.name
-                font.pixelSize: 15 * scaleRatio
+                font.pixelSize: 15
                 text: root.historyStatusMessage;
                 color: MoneroComponents.Style.dimmedFontColor
+                themeTransitionBlackColor: MoneroComponents.Style._b_dimmedFontColor
+                themeTransitionWhiteColor: MoneroComponents.Style._w_dimmedFontColor
             }
         }
 
         MoneroComponents.CheckBox2 {
             id: showAdvancedCheckbox
-            Layout.topMargin: 30 * scaleRatio
-            Layout.bottomMargin: 20 * scaleRatio
+            Layout.topMargin: 30
+            Layout.bottomMargin: 20
             Layout.leftMargin: sideMargin
             Layout.rightMargin: sideMargin
             checked: persistentSettings.historyShowAdvanced
@@ -1227,7 +1307,7 @@ Rectangle {
             visible: persistentSettings.historyShowAdvanced
             Layout.leftMargin: sideMargin
             Layout.rightMargin: sideMargin
-            spacing: 20 * scaleRatio
+            spacing: 20
 
             MoneroComponents.CheckBox {
                 id: humanDatesCheckBox
@@ -1240,7 +1320,7 @@ Rectangle {
             }
 
             MoneroComponents.StandardButton {
-                visible: !isIOS
+                visible: !isIOS && root.txCount > 0
                 small: true
                 text: qsTr("Export all history") + translationManager.emptyString
                 onClicked: {

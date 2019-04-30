@@ -26,11 +26,14 @@
 // STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
 // THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-import QtQuick 2.0
+import QtQuick 2.9
 import QtQuick.Controls 2.0
 import QtQuick.Layouts 1.1
 import QtQuick.Dialogs 1.2
+
 import "../components" as MoneroComponents
+import "../components/effects/" as MoneroEffects
+
 import "../js/TxUtils.js" as TxUtils
 import moneroComponents.AddressBook 1.0
 import moneroComponents.AddressBookModel 1.0
@@ -48,14 +51,14 @@ Rectangle {
 
     ColumnLayout {
         id: mainLayout
-        anchors.margins: (isMobile)? 17 * scaleRatio : 20 * scaleRatio
-        anchors.topMargin: 40 * scaleRatio
+        anchors.margins: (isMobile)? 17 : 20
+        anchors.topMargin: 40
 
         anchors.left: parent.left
         anchors.top: parent.top
         anchors.right: parent.right
 
-        spacing: 20 * scaleRatio
+        spacing: 20
 
         ColumnLayout {
             id: addressBookEmptyLayout
@@ -68,7 +71,7 @@ Rectangle {
                 Layout.fillWidth: true
                 color: MoneroComponents.Style.defaultFontColor
                 font.family: MoneroComponents.Style.fontRegular.name
-                font.pixelSize: 32 * scaleRatio
+                font.pixelSize: 32
                 horizontalAlignment: TextInput.AlignLeft
                 selectByMouse: false
                 wrapMode: Text.WordWrap;
@@ -89,9 +92,9 @@ Rectangle {
 
             TextArea {
                 Layout.fillWidth: true
-                color: MoneroComponents.Style.greyFontColor
+                color: MoneroComponents.Style.dimmedFontColor
                 font.family: MoneroComponents.Style.fontRegular.name
-                font.pixelSize: 16 * scaleRatio
+                font.pixelSize: 16
                 horizontalAlignment: TextInput.AlignLeft
                 selectByMouse: false
                 wrapMode: Text.WordWrap;
@@ -127,13 +130,13 @@ Rectangle {
 
             MoneroComponents.Label {
                 Layout.bottomMargin: 20
-                fontSize: 32 * scaleRatio
+                fontSize: 32
                 text: qsTr("Address book") + translationManager.emptyString
             }
 
             ColumnLayout {
                 id: addressBookListRow
-                property int addressBookListItemHeight: 50 * scaleRatio
+                property int addressBookListItemHeight: 50
                 Layout.fillWidth: true
                 Layout.minimumWidth: 240
                 Layout.preferredHeight: addressBookListItemHeight * addressBookListView.count
@@ -159,17 +162,23 @@ Rectangle {
                         }
 
                         Rectangle {
+                            color: MoneroComponents.Style.appWindowBorderColor
                             anchors.right: parent.right
                             anchors.left: parent.left
                             anchors.top: parent.top
                             height: 1
-                            color: MoneroComponents.Style.grey
+
+                            MoneroEffects.ColorTransition {
+                                targetObj: parent
+                                blackColor: MoneroComponents.Style._b_appWindowBorderColor
+                                whiteColor: MoneroComponents.Style._w_appWindowBorderColor
+                            }
                         }
 
                         Rectangle {
                             anchors.fill: parent
-                            anchors.topMargin: 5 * scaleRatio
-                            anchors.rightMargin: 110 * scaleRatio
+                            anchors.topMargin: 5
+                            anchors.rightMargin: 110
                             color: "transparent"
 
                             MoneroComponents.Label {
@@ -177,8 +186,8 @@ Rectangle {
                                 color: MoneroComponents.Style.defaultFontColor
                                 anchors.verticalCenter: parent.verticalCenter
                                 anchors.left: parent.left
-                                anchors.leftMargin: 6 * scaleRatio
-                                fontSize: 16 * scaleRatio
+                                anchors.leftMargin: 6
+                                fontSize: 16
                                 text: description
                                 elide: Text.ElideRight
                                 textWidth: addressLabel.x - descriptionLabel.x - 1
@@ -189,9 +198,9 @@ Rectangle {
                                 color: MoneroComponents.Style.defaultFontColor
                                 anchors.verticalCenter: parent.verticalCenter
                                 anchors.left: parent.right
-                                anchors.leftMargin: -addressLabel.width - 5  * scaleRatio
+                                anchors.leftMargin: -addressLabel.width - 5
 
-                                fontSize: 16 * scaleRatio
+                                fontSize: 16
                                 fontFamily: MoneroComponents.Style.fontMonoRegular.name;
                                 text: TxUtils.addressTruncatePretty(address, mainLayout.width < 540 ? 1 : (mainLayout.width < 700 ? 2 : 3));
                             }
@@ -206,41 +215,52 @@ Rectangle {
                             }
                         }
 
-                        MoneroComponents.IconButton {
-                            id: sendToButton
-                            imageSource: "../images/arrow-right-in-circle.png"
-                            image.opacity: 0.5
+                        RowLayout {
+                            anchors.verticalCenter: parent.verticalCenter
                             anchors.right: parent.right
-                            anchors.rightMargin: 63 * scaleRatio
-                            onClicked: {
-                                doSend();
+                            anchors.rightMargin: 6
+                            height: 21
+                            spacing: 10
+
+                            MoneroComponents.IconButton {
+                                id: sendToButton
+                                image: "qrc:///images/arrow-right-in-circle-outline-medium-white.svg"
+                                color: MoneroComponents.Style.defaultFontColor
+                                opacity: 0.5
+                                Layout.preferredWidth: 20
+                                Layout.preferredHeight: 20
+                                onClicked: {
+                                    doSend();
+                                }
                             }
-                        }
 
-                        MoneroComponents.IconButton {
-                            id: renameButton
-                            imageSource: "../images/rename.png"
-                            image.opacity: 0.5
-                            anchors.right: parent.right
-                            anchors.rightMargin: 30 * scaleRatio
-                            anchors.topMargin: 1 * scaleRatio
+                            MoneroComponents.IconButton {
+                                id: renameButton
+                                image: "qrc:///images/edit.svg"
+                                color: MoneroComponents.Style.defaultFontColor
+                                opacity: 0.5
+                                Layout.preferredWidth: 23
+                                Layout.preferredHeight: 21
 
-                            onClicked: {
-                                addressBookListView.currentIndex = index;
-                                root.showEditAddress(address, description);
+                                onClicked: {
+                                    addressBookListView.currentIndex = index;
+                                    root.showEditAddress(address, description);
+                                }
                             }
-                        }
 
-                        MoneroComponents.IconButton {
-                            id: copyButton
-                            imageSource: "../images/clipboard.png"
-                            image.opacity: 0.5
-                            anchors.right: parent.right
+                            MoneroComponents.IconButton {
+                                id: copyButton
+                                image: "qrc:///images/copy.svg"
+                                Layout.preferredWidth: 16
+                                Layout.preferredHeight: 21
+                                color: MoneroComponents.Style.defaultFontColor
+                                opacity: 0.5
 
-                            onClicked: {
-                                console.log("Address copied to clipboard");
-                                clipboard.setText(address);
-                                appWindow.showStatusMessage(qsTr("Address copied to clipboard"),3);
+                                onClicked: {
+                                    console.log("Address copied to clipboard");
+                                    clipboard.setText(address);
+                                    appWindow.showStatusMessage(qsTr("Address copied to clipboard"), 3);
+                                }
                             }
                         }
                     }
@@ -248,9 +268,16 @@ Rectangle {
             }
 
             Rectangle {
-                color: MoneroComponents.Style.grey
+                id: border2
+                color: MoneroComponents.Style.appWindowBorderColor
                 Layout.fillWidth: true
                 height: 1
+
+                MoneroEffects.ColorTransition {
+                    targetObj: border2
+                    blackColor: MoneroComponents.Style._b_appWindowBorderColor
+                    whiteColor: MoneroComponents.Style._w_appWindowBorderColor
+                }
             }
 
             MoneroComponents.CheckBox {
@@ -258,10 +285,10 @@ Rectangle {
                 border: false
                 checkedIcon: "qrc:///images/plus-in-circle-medium-white.png"
                 uncheckedIcon: "qrc:///images/plus-in-circle-medium-white.png"
-                fontSize: 16 * scaleRatio
+                fontSize: 16
                 iconOnTheLeft: true
                 Layout.fillWidth: true
-                Layout.topMargin: 10 * scaleRatio
+                Layout.topMargin: 10
                 text: qsTr("Add address") + translationManager.emptyString;
                 onClicked: {
                     root.showAddAddress();
@@ -275,7 +302,7 @@ Rectangle {
             spacing: 0
 
             MoneroComponents.Label {
-                fontSize: 32 * scaleRatio
+                fontSize: 32
                 wrapMode: Text.WordWrap
                 text: (root.editEntry ? qsTr("Edit an address") : qsTr("Add an address")) + translationManager.emptyString
             }
@@ -306,6 +333,7 @@ Rectangle {
                         addressLine.text = clipboardText;
                     }
                 }
+
                 inlineButton.text: FontAwesome.qrcode
                 inlineButton.fontPixelSize: 22
                 inlineButton.fontFamily: FontAwesome.fontFamily
@@ -396,7 +424,7 @@ Rectangle {
                 Text {
                     id: cancelButton
                     Layout.leftMargin: 20
-                    font.pixelSize: 16 * scaleRatio
+                    font.pixelSize: 16
                     font.bold: false
                     color: MoneroComponents.Style.defaultFontColor
                     text: qsTr("Cancel") + translationManager.emptyString
@@ -413,7 +441,7 @@ Rectangle {
                     id: deleteButton
                     visible: root.editEntry
                     Layout.leftMargin: 20
-                    font.pixelSize: 16 * scaleRatio
+                    font.pixelSize: 16
                     font.bold: false
                     color: MoneroComponents.Style.defaultFontColor
                     text: qsTr("Delete") + translationManager.emptyString

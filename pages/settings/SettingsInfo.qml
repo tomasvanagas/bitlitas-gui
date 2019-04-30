@@ -26,7 +26,7 @@
 // STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
 // THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-import QtQuick 2.7
+import QtQuick 2.9
 import QtQuick.Layouts 1.1
 import QtQuick.Controls 2.0
 import QtQuick.Dialogs 1.2
@@ -38,7 +38,7 @@ import "../../components" as MoneroComponents
 
 Rectangle {
     color: "transparent"
-    height: 1400 * scaleRatio
+    height: 1400
     Layout.fillWidth: true
     property string walletModeString: {
         if(appWindow.walletMode === 0){
@@ -56,28 +56,29 @@ Rectangle {
         anchors.left: parent.left
         anchors.top: parent.top
         anchors.right: parent.right
-        anchors.margins: (isMobile)? 17 * scaleRatio : 20 * scaleRatio
+        anchors.margins: (isMobile)? 17 : 20
         anchors.topMargin: 0
-        spacing: 30 * scaleRatio
+        spacing: 30
 
         GridLayout {
             columns: 2
             columnSpacing: 0
 
             MoneroComponents.TextBlock {
-                font.pixelSize: 14 * scaleRatio
+                font.pixelSize: 14
                 text: qsTr("GUI version: ") + translationManager.emptyString
             }
 
             MoneroComponents.TextBlock {
-                font.pixelSize: 14 * scaleRatio
+                font.pixelSize: 14
+                color: MoneroComponents.Style.dimmedFontColor
                 text: Version.GUI_VERSION + " (Qt " + qtRuntimeVersion + ")" + translationManager.emptyString
             }
 
             Rectangle {
                 height: 1
-                Layout.topMargin: 2 * scaleRatio
-                Layout.bottomMargin: 2 * scaleRatio
+                Layout.topMargin: 2
+                Layout.bottomMargin: 2
                 Layout.fillWidth: true
                 color: MoneroComponents.Style.dividerColor
                 opacity: MoneroComponents.Style.dividerOpacity
@@ -85,8 +86,8 @@ Rectangle {
 
             Rectangle {
                 height: 1
-                Layout.topMargin: 2 * scaleRatio
-                Layout.bottomMargin: 2 * scaleRatio
+                Layout.topMargin: 2
+                Layout.bottomMargin: 2
                 Layout.fillWidth: true
                 color: MoneroComponents.Style.dividerColor
                 opacity: MoneroComponents.Style.dividerOpacity
@@ -94,19 +95,20 @@ Rectangle {
 
             MoneroComponents.TextBlock {
                 id: guiMoneroVersion
-                font.pixelSize: 14 * scaleRatio
+                font.pixelSize: 14
                 text: qsTr("Embedded Monero version: ") + translationManager.emptyString
             }
 
             MoneroComponents.TextBlock {
-                font.pixelSize: 14 * scaleRatio
+                font.pixelSize: 14
+                color: MoneroComponents.Style.dimmedFontColor
                 text: Version.GUI_MONERO_VERSION + translationManager.emptyString
             }
 
             Rectangle {
                 height: 1
-                Layout.topMargin: 2 * scaleRatio
-                Layout.bottomMargin: 2 * scaleRatio
+                Layout.topMargin: 2
+                Layout.bottomMargin: 2
                 Layout.fillWidth: true
                 color: MoneroComponents.Style.dividerColor
                 opacity: MoneroComponents.Style.dividerOpacity
@@ -114,8 +116,8 @@ Rectangle {
 
             Rectangle {
                 height: 1
-                Layout.topMargin: 2 * scaleRatio
-                Layout.bottomMargin: 2 * scaleRatio
+                Layout.topMargin: 2
+                Layout.bottomMargin: 2
                 Layout.fillWidth: true
                 color: MoneroComponents.Style.dividerColor
                 opacity: MoneroComponents.Style.dividerOpacity
@@ -123,14 +125,15 @@ Rectangle {
 
             MoneroComponents.TextBlock {
                 Layout.fillWidth: true
-                font.pixelSize: 14 * scaleRatio
+                font.pixelSize: 14
                 text: qsTr("Wallet path: ") + translationManager.emptyString
             }
 
             MoneroComponents.TextBlock {
                 Layout.fillWidth: true
-                Layout.maximumWidth: 360 * scaleRatio
-                font.pixelSize: 14 * scaleRatio
+                Layout.maximumWidth: 360
+                color: MoneroComponents.Style.dimmedFontColor
+                font.pixelSize: 14
                 text: {
                     var wallet_path = walletPath();
                     if(isIOS)
@@ -141,8 +144,8 @@ Rectangle {
 
             Rectangle {
                 height: 1
-                Layout.topMargin: 2 * scaleRatio
-                Layout.bottomMargin: 2 * scaleRatio
+                Layout.topMargin: 2
+                Layout.bottomMargin: 2
                 Layout.fillWidth: true
                 color: MoneroComponents.Style.dividerColor
                 opacity: MoneroComponents.Style.dividerOpacity
@@ -150,8 +153,8 @@ Rectangle {
 
             Rectangle {
                 height: 1
-                Layout.topMargin: 2 * scaleRatio
-                Layout.bottomMargin: 2 * scaleRatio
+                Layout.topMargin: 2
+                Layout.bottomMargin: 2
                 Layout.fillWidth: true
                 color: MoneroComponents.Style.dividerColor
                 opacity: MoneroComponents.Style.dividerOpacity
@@ -159,7 +162,7 @@ Rectangle {
 
             MoneroComponents.TextBlock {
                 id: restoreHeight
-                font.pixelSize: 14 * scaleRatio
+                font.pixelSize: 14
                 textFormat: Text.RichText
                 text: (typeof currentWallet == "undefined") ? "" : qsTr("Wallet creation height: ") + translationManager.emptyString
             }
@@ -168,8 +171,8 @@ Rectangle {
                 id: restoreHeightText
                 Layout.fillWidth: true
                 textFormat: Text.RichText
-                font.pixelSize: 14 * scaleRatio
-                font.bold: true
+                color: MoneroComponents.Style.dimmedFontColor
+                font.pixelSize: 14
                 property var style: "<style type='text/css'>a {cursor:pointer;text-decoration: none; color: #FF6C3C}</style>"
                 text: (currentWallet ? currentWallet.walletCreationHeight : "") + style + qsTr(" <a href='#'> (Click to change)</a>") + translationManager.emptyString
                 onLinkActivated: {
@@ -231,8 +234,8 @@ Rectangle {
 
             Rectangle {
                 height: 1
-                Layout.topMargin: 2 * scaleRatio
-                Layout.bottomMargin: 2 * scaleRatio
+                Layout.topMargin: 2
+                Layout.bottomMargin: 2
                 Layout.fillWidth: true
                 color: MoneroComponents.Style.dividerColor
                 opacity: MoneroComponents.Style.dividerOpacity
@@ -240,8 +243,8 @@ Rectangle {
 
             Rectangle {
                 height: 1
-                Layout.topMargin: 2 * scaleRatio
-                Layout.bottomMargin: 2 * scaleRatio
+                Layout.topMargin: 2
+                Layout.bottomMargin: 2
                 Layout.fillWidth: true
                 color: MoneroComponents.Style.dividerColor
                 opacity: MoneroComponents.Style.dividerOpacity
@@ -249,20 +252,21 @@ Rectangle {
 
             MoneroComponents.TextBlock {
                 Layout.fillWidth: true
-                font.pixelSize: 14 * scaleRatio
+                font.pixelSize: 14
                 text: qsTr("Wallet log path: ") + translationManager.emptyString
             }
 
             MoneroComponents.TextBlock {
                 Layout.fillWidth: true
-                font.pixelSize: 14 * scaleRatio
+                color: MoneroComponents.Style.dimmedFontColor
+                font.pixelSize: 14
                 text: walletLogPath
             }
 
             Rectangle {
                 height: 1
-                Layout.topMargin: 2 * scaleRatio
-                Layout.bottomMargin: 2 * scaleRatio
+                Layout.topMargin: 2
+                Layout.bottomMargin: 2
                 Layout.fillWidth: true
                 color: MoneroComponents.Style.dividerColor
                 opacity: MoneroComponents.Style.dividerOpacity
@@ -270,8 +274,8 @@ Rectangle {
 
             Rectangle {
                 height: 1
-                Layout.topMargin: 2 * scaleRatio
-                Layout.bottomMargin: 2 * scaleRatio
+                Layout.topMargin: 2
+                Layout.bottomMargin: 2
                 Layout.fillWidth: true
                 color: MoneroComponents.Style.dividerColor
                 opacity: MoneroComponents.Style.dividerOpacity
@@ -279,14 +283,46 @@ Rectangle {
 
             MoneroComponents.TextBlock {
                 Layout.fillWidth: true
-                font.pixelSize: 14 * scaleRatio
+                font.pixelSize: 14
                 text: qsTr("Wallet mode: ") + translationManager.emptyString
             }
 
             MoneroComponents.TextBlock {
                 Layout.fillWidth: true
-                font.pixelSize: 14 * scaleRatio
+                color: MoneroComponents.Style.dimmedFontColor
+                font.pixelSize: 14
                 text: walletModeString
+            }
+
+            Rectangle {
+                height: 1
+                Layout.topMargin: 2
+                Layout.bottomMargin: 2
+                Layout.fillWidth: true
+                color: MoneroComponents.Style.dividerColor
+                opacity: MoneroComponents.Style.dividerOpacity
+            }
+
+            Rectangle {
+                height: 1
+                Layout.topMargin: 2
+                Layout.bottomMargin: 2
+                Layout.fillWidth: true
+                color: MoneroComponents.Style.dividerColor
+                opacity: MoneroComponents.Style.dividerOpacity
+            }
+
+            MoneroComponents.TextBlock {
+                Layout.fillWidth: true
+                font.pixelSize: 14
+                text: qsTr("Graphics mode: ") + translationManager.emptyString
+            }
+
+            MoneroComponents.TextBlock {
+                Layout.fillWidth: true
+                color: MoneroComponents.Style.dimmedFontColor
+                font.pixelSize: 14
+                text: isOpenGL ? "OpenGL" : "Low graphics mode"
             }
         }
 
@@ -311,6 +347,7 @@ Rectangle {
 
                 data += "\nWallet log path: " + walletLogPath;
                 data += "\nWallet mode: " + walletModeString;
+                data += "\nGraphics: " + isOpenGL ? "OpenGL" : "Low graphics mode";
 
                 console.log("Copied to clipboard");
                 clipboard.setText(data);
