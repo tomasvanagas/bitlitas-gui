@@ -32,6 +32,7 @@ import QtQuick.Dialogs 1.2
 import QtQuick.Layouts 1.1
 import QtQuick.Controls.Styles 1.4
 import QtQuick.Window 2.0
+import FontAwesome 1.0
 
 import "../components" as MoneroComponents
 
@@ -81,15 +82,6 @@ Item {
     width: 480
     height: 360
 
-    // Make window draggable
-    MouseArea {
-        anchors.fill: parent
-        property point lastMousePos: Qt.point(0, 0)
-        onPressed: { lastMousePos = Qt.point(mouseX, mouseY); }
-        onMouseXChanged: root.x += (mouseX - lastMousePos.x)
-        onMouseYChanged: root.y += (mouseY - lastMousePos.y)
-    }
-
     ColumnLayout {
         z: inactiveOverlay.z + 1
         id: mainLayout
@@ -136,15 +128,16 @@ Item {
                     border.width: 1
                     color: MoneroComponents.Style.blackTheme ? "black" : "#A9FFFFFF"
 
-                    Image {
-                        width: 26
-                        height: 26
+                    MoneroComponents.Label {
+                        fontSize: 20
+                        text: isHidden ? FontAwesome.eye : FontAwesome.eyeSlash
                         opacity: 0.7
-                        fillMode: Image.PreserveAspectFit
-                        source: isHidden ? "qrc:///images/eyeShow.png" : "qrc:///images/eyeHide.png"
-                        anchors.verticalCenter: parent.verticalCenter
+                        fontFamily: FontAwesome.fontFamily
                         anchors.right: parent.right
-                        anchors.rightMargin: 20
+                        anchors.rightMargin: 15
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.verticalCenterOffset: 1
+
                         MouseArea {
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
@@ -154,13 +147,11 @@ Item {
                             }
                             onEntered: {
                                 parent.opacity = 0.9
-                                parent.width = 28
-                                parent.height = 28
+                                parent.fontSize = 24
                             }
                             onExited: {
                                 parent.opacity = 0.7
-                                parent.width = 26
-                                parent.height = 26
+                                parent.fontSize = 20
                             }
                         }
                     }
@@ -214,15 +205,15 @@ Item {
                     border.width: 1
                     color: MoneroComponents.Style.blackTheme ? "black" : "#A9FFFFFF"
 
-                    Image {
-                        width: 26
-                        height: 26
+                    MoneroComponents.Label {
+                        fontSize: 20
+                        text: isHidden ? FontAwesome.eye : FontAwesome.eyeSlash
                         opacity: 0.7
-                        fillMode: Image.PreserveAspectFit
-                        source: isHidden ? "qrc:///images/eyeShow.png" : "qrc:///images/eyeHide.png"
-                        anchors.verticalCenter: parent.verticalCenter
+                        fontFamily: FontAwesome.fontFamily
                         anchors.right: parent.right
-                        anchors.rightMargin: 20
+                        anchors.rightMargin: 15
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.verticalCenterOffset: 1
 
                         MouseArea {
                             anchors.fill: parent
@@ -233,13 +224,11 @@ Item {
                             }
                             onEntered: {
                                 parent.opacity = 0.9
-                                parent.width = 28
-                                parent.height = 28
+                                parent.fontSize = 24
                             }
                             onExited: {
                                 parent.opacity = 0.7
-                                parent.width = 26
-                                parent.height = 26
+                                parent.fontSize = 20
                             }
                         }
                     }
