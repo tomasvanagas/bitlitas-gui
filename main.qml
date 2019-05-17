@@ -91,6 +91,26 @@ ApplicationWindow {
     property int appEpoch: Math.floor((new Date).getTime() / 1000)
     property bool themeTransition: false
 
+    // fiat price conversion
+    property int fiatPriceXMRUSD: 0
+    property int fiatPriceXMREUR: 0
+    property var fiatPriceAPIs: {
+        return {
+            "kraken": {
+                "xmrusd": "https://api.kraken.com/0/public/Ticker?pair=XMRUSD",
+                "xmreur": "https://api.kraken.com/0/public/Ticker?pair=XMREUR"
+            },
+            "coingecko": {
+                "xmrusd": "https://api.coingecko.com/api/v3/simple/price?ids=monero&vs_currencies=usd",
+                "xmreur": "https://api.coingecko.com/api/v3/simple/price?ids=monero&vs_currencies=eur"
+            },
+            "cryptocompare": {
+                "xmrusd": "https://min-api.cryptocompare.com/data/price?fsym=XMR&tsyms=USD",
+                "xmreur": "https://min-api.cryptocompare.com/data/price?fsym=XMR&tsyms=EUR",
+            }
+        }
+    }
+
     property string remoteNodeService: {
         // support user-defined remote node aggregators
         if(persistentSettings.remoteNodeService){
@@ -288,6 +308,7 @@ ApplicationWindow {
             currentWallet.connectionStatusChanged.disconnect(onWalletConnectionStatusChanged)
             currentWallet.deviceButtonRequest.disconnect(onDeviceButtonRequest);
             currentWallet.deviceButtonPressed.disconnect(onDeviceButtonPressed);
+            currentWallet.transactionCommitted.disconnect(onTransactionCommitted);
             middlePanel.paymentClicked.disconnect(handlePayment);
             middlePanel.sweepUnmixableClicked.disconnect(handleSweepUnmixable);
             middlePanel.getProofClicked.disconnect(handleGetProof);
@@ -345,6 +366,7 @@ ApplicationWindow {
         currentWallet.connectionStatusChanged.connect(onWalletConnectionStatusChanged)
         currentWallet.deviceButtonRequest.connect(onDeviceButtonRequest);
         currentWallet.deviceButtonPressed.connect(onDeviceButtonPressed);
+        currentWallet.transactionCommitted.connect(onTransactionCommitted);
         middlePanel.paymentClicked.connect(handlePayment);
         middlePanel.sweepUnmixableClicked.connect(handleSweepUnmixable);
         middlePanel.getProofClicked.connect(handleGetProof);
@@ -395,6 +417,10 @@ ApplicationWindow {
         leftPanel.unlockedBalanceText = balance_unlocked;
         middlePanel.balanceText = balance;
         leftPanel.balanceText = balance;
+
+        if (persistentSettings.fiatPriceEnabled) {
+            appWindow.fiatApiUpdateBalance(balance, balance_unlocked);
+        }
 
         var accountLabel = currentWallet.getSubaddressLabel(currentWallet.currentSubaddressAccount, 0);
         leftPanel.balanceLabelText = qsTr("Balance (#%1%2)").arg(currentWallet.currentSubaddressAccount).arg(accountLabel === "" ? "" : (" – " + accountLabel));
@@ -726,7 +752,6 @@ ApplicationWindow {
 
     function onWalletMoneyReceived(txId, amount) {
         // refresh transaction history here
-        currentWallet.refresh()
         console.log("Confirmed money found")
         // history refresh is handled by walletUpdated
         currentWallet.history.refresh(currentWallet.currentSubaddressAccount) // this will refresh model
@@ -748,7 +773,6 @@ ApplicationWindow {
     function onWalletMoneySent(txId, amount) {
         // refresh transaction history here
         console.log("monero sent found")
-        currentWallet.refresh()
         currentWallet.history.refresh(currentWallet.currentSubaddressAccount); // this will refresh model
 
         if(middlePanel.state == "History")
@@ -926,16 +950,6 @@ ApplicationWindow {
 
     // called after user confirms transaction
     function handleTransactionConfirmed(fileName) {
-        // grab transaction.txid before commit, since it clears it.
-        // we actually need to copy it, because QML will incredibly
-        // call the function multiple times when the variable is used
-        // after commit, where it returns another result...
-        // Of course, this loop is also calling the function multiple
-        // times, but at least with the same result.
-        var txid = [], txid_org = transaction.txid, txid_text = ""
-        for (var i = 0; i < txid_org.length; ++i)
-          txid[i] = txid_org[i]
-
         // View only wallet - we save the tx
         if(viewOnly && saveTxDialog.fileUrl){
             // No file specified - abort
@@ -950,12 +964,19 @@ ApplicationWindow {
             transaction.setFilename(path);
         }
 
-        if (!transaction.commit()) {
+        appWindow.showProcessingSplash(qsTr("Sending transaction ..."));
+        currentWallet.commitTransactionAsync(transaction);
+    }
+
+    function onTransactionCommitted(success, transaction, txid) {
+        hideProcessingSplash();
+        if (!success) {
             console.log("Error committing transaction: " + transaction.errorString);
             informationPopup.title = qsTr("Error") + translationManager.emptyString
             informationPopup.text  = qsTr("Couldn't send the money: ") + transaction.errorString
             informationPopup.icon  = StandardIcon.Critical
         } else {
+            var txid_text = ""
             informationPopup.title = qsTr("Information") + translationManager.emptyString
             for (var i = 0; i < txid.length; ++i) {
                 if (txid_text.length > 0)
@@ -1104,6 +1125,7 @@ ApplicationWindow {
         rootItem.state = "wizard"
         // reset balance
         leftPanel.balanceText = leftPanel.unlockedBalanceText = walletManager.displayAmount(0);
+        fiatApiUpdateBalance(0, 0);
         // disable timers
         userInActivityTimer.running = false;
         simpleModeConnectionTimer.running = false;
@@ -1128,6 +1150,143 @@ ApplicationWindow {
     flags: persistentSettings.customDecorations ? Windows.flagsCustomDecorations : Windows.flags
     onWidthChanged: x -= 0
 
+    Timer {
+        id: fiatPriceTimer
+        interval: 1000 * 60;
+        running: persistentSettings.fiatPriceEnabled;
+        repeat: true
+        onTriggered: {
+            if(persistentSettings.fiatPriceEnabled)
+                appWindow.fiatApiRefresh();
+        }
+        triggeredOnStart: false
+    }
+
+    function fiatApiParseTicker(resp, currency){
+        // parse & validate incoming JSON
+        if(resp._url.startsWith("https://api.kraken.com/0/")){
+            if(resp.hasOwnProperty("error") && resp.error.length > 0 || !resp.hasOwnProperty("result")){
+                appWindow.fiatApiError("Kraken API has error(s)");
+                return;
+            }
+
+            var key = currency === "xmreur" ? "XXMRZEUR" : "XXMRZUSD";
+            var ticker = resp.result[key]["o"];
+            return ticker;
+        } else if(resp._url.startsWith("https://api.coingecko.com/api/v3/")){
+            var key = currency === "xmreur" ? "eur" : "usd";
+            if(!resp.hasOwnProperty("monero") || !resp["monero"].hasOwnProperty(key)){
+                appWindow.fiatApiError("Coingecko API has error(s)");
+                return;
+            }
+            return resp["monero"][key];
+        } else if(resp._url.startsWith("https://min-api.cryptocompare.com/data/")){
+            var key = currency === "xmreur" ? "EUR" : "USD";
+            if(!resp.hasOwnProperty(key)){
+                appWindow.fiatApiError("cryptocompare API has error(s)");
+                return;
+            }
+            return resp[key];
+        }
+    }
+
+    function fiatApiGetCurrency(resp){
+        // map response to `appWindow.fiatPriceAPIs` object
+        if (!resp.hasOwnProperty('_url')){
+            appWindow.fiatApiError("invalid JSON");
+            return;
+        }
+
+        var apis = appWindow.fiatPriceAPIs;
+        for (var api in apis){
+            if (!apis.hasOwnProperty(api))
+               continue;
+
+            for (var cur in apis[api]){
+                if(!apis[api].hasOwnProperty(cur))
+                    continue;
+
+                var url = apis[api][cur];
+                if(url === resp._url){
+                    return cur;
+                }
+            }
+        }
+    }
+
+    function fiatApiJsonReceived(resp){
+        // handle incoming JSON, set ticker
+        var currency = appWindow.fiatApiGetCurrency(resp);
+        if(typeof currency == "undefined"){
+            appWindow.fiatApiError("could not get currency");
+            return;
+        }
+
+        var ticker = appWindow.fiatApiParseTicker(resp, currency);
+        if(ticker <= 0){
+            appWindow.fiatApiError("could not get ticker");
+            return;
+        }
+
+        if(persistentSettings.fiatPriceCurrency === "xmrusd")
+            appWindow.fiatPriceXMRUSD = ticker;
+        else if(persistentSettings.fiatPriceCurrency === "xmreur")
+            appWindow.fiatPriceXMREUR = ticker;
+
+        appWindow.updateBalance();
+    }
+
+    function fiatApiRefresh(){
+        // trigger API call
+        if(!persistentSettings.fiatPriceEnabled)
+            return;
+
+        var userProvider = persistentSettings.fiatPriceProvider;
+        if(!appWindow.fiatPriceAPIs.hasOwnProperty(userProvider)){
+            appWindow.fiatApiError("provider \"" + userProvider + "\" not implemented");
+            return;
+        }
+
+        var provider = appWindow.fiatPriceAPIs[userProvider];
+        var userCurrency = persistentSettings.fiatPriceCurrency;
+        if(!provider.hasOwnProperty(userCurrency)){
+            appWindow.fiatApiError("currency \"" + userCurrency + "\" not implemented");
+        }
+
+        var url = provider[userCurrency];
+        Prices.getJSON(url);
+    }
+
+    function fiatApiUpdateBalance(balance, unlocked_balance){
+        // update balance card
+        var ticker = persistentSettings.fiatPriceCurrency === "xmrusd" ? appWindow.fiatPriceXMRUSD : appWindow.fiatPriceXMREUR;
+        var symbol = persistentSettings.fiatPriceCurrency === "xmrusd" ? "$" : "€"
+        if(ticker <= 0){
+            console.log(fiatApiError("Could not update balance card; invalid ticker value"));
+            leftPanel.unlockedBalanceTextFiat = "N/A";
+            leftPanel.balanceTextFiat = "N/A";
+            return;
+        }
+
+        var uFiat = Utils.formatMoney(unlocked_balance * ticker);
+        var bFiat = Utils.formatMoney(balance * ticker);
+
+        leftPanel.unlockedBalanceTextFiat = symbol + uFiat;
+        leftPanel.balanceTextFiat = symbol + bFiat;
+    }
+
+    function fiatTimerStart(){
+        fiatPriceTimer.start();
+    }
+
+    function fiatTimerStop(){
+        fiatPriceTimer.stop();
+    }
+
+    function fiatApiError(msg){
+        console.log("fiatPriceError: " + msg);
+    }
+
     Component.onCompleted: {
         x = (Screen.width - width) / 2
         y = (Screen.height - maxWindowHeight) / 2
@@ -1139,14 +1298,13 @@ ApplicationWindow {
         walletManager.checkUpdatesComplete.connect(onWalletCheckUpdatesComplete);
         walletManager.walletPassphraseNeeded.connect(onWalletPassphraseNeeded);
         IPC.uriHandler.connect(onUriHandler);
+        Prices.priceJsonReceived.connect(appWindow.fiatApiJsonReceived);
 
         if(typeof daemonManager != "undefined") {
             daemonManager.daemonStarted.connect(onDaemonStarted);
             daemonManager.daemonStartFailure.connect(onDaemonStartFailure);
             daemonManager.daemonStopped.connect(onDaemonStopped);
         }
-
-
 
         // Connect app exit to qml window exit handling
         mainApp.closing.connect(appWindow.close);
@@ -1179,6 +1337,11 @@ ApplicationWindow {
         }
 
         checkUpdates();
+
+        if(persistentSettings.fiatPriceEnabled){
+            appWindow.fiatApiRefresh();
+            appWindow.fiatTimerStart();
+        }
     }
 
     Settings {
@@ -1224,6 +1387,10 @@ ApplicationWindow {
         property int lockOnUserInActivityInterval: 10  // minutes
         property bool showPid: false
         property bool blackTheme: true
+
+        property bool fiatPriceEnabled: false
+        property string fiatPriceProvider: "kraken"
+        property string fiatPriceCurrency: "xmrusd"
 
         Component.onCompleted: {
             MoneroComponents.Style.blackTheme = persistentSettings.blackTheme
