@@ -13,15 +13,16 @@ CONFIG += c++11 link_pkgconfig
 packagesExist(libusb-1.0) {
     PKGCONFIG += libusb-1.0
 }
-packagesExist(protobuf) {
-    PKGCONFIG += protobuf
-}
 packagesExist(hidapi-libusb) {
     PKGCONFIG += hidapi-libusb
 }
 !win32 {
     QMAKE_CXXFLAGS += -fPIC -fstack-protector -fstack-protector-strong
     QMAKE_LFLAGS += -fstack-protector -fstack-protector-strong
+
+    packagesExist(protobuf) {
+        PKGCONFIG += protobuf
+    }
 }
 
 # cleaning "auto-generated" bitmonero directory on "make distclean"
@@ -255,7 +256,16 @@ win32 {
     LIBS+=-L$$BOOST_PATH/lib
     LIBS+=-L$$BOOST_MINGW_PATH/lib
     
+    QMAKE_LFLAGS += -static-libgcc -static-libstdc++
+
     LIBS+= \
+        -Wl,-Bdynamic \
+        -lwinscard \
+        -lwsock32 \
+        -lIphlpapi \
+        -lcrypt32 \
+        -lhidapi \
+        -lgdi32 $$TREZOR_LINKER \
         -Wl,-Bstatic \
         -lboost_serialization-mt \
         -lboost_thread-mt \
@@ -272,17 +282,12 @@ win32 {
         -licudt \
         -licutu \
         -liconv \
+        -lpthread \
+        -lsetupapi \
         -lssl \
         -lsodium \
         -lcrypto \
-        -Wl,-Bdynamic \
-        -lwinscard \
-        -lws2_32 \
-        -lwsock32 \
-        -lIphlpapi \
-        -lcrypt32 \
-        -lhidapi \
-        -lgdi32 $$TREZOR_LINKER
+        -lws2_32
     
     !contains(QMAKE_TARGET.arch, x86_64) {
         message("Target is 32bit")

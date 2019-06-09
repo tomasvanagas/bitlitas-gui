@@ -88,8 +88,8 @@ public:
   }
 
 private:
-  Monero::Wallet * m_wallet;
   WalletManager * m_mgr;
+  Monero::Wallet * m_wallet;
 };
 
 WalletManager * WalletManager::m_instance = nullptr;
@@ -281,13 +281,13 @@ QString WalletManager::errorString() const
     return tr("Unknown error");
 }
 
-bool WalletManager::moveWallet(const QString &src, const QString &dst)
+bool WalletManager::moveWallet(const QString &, const QString &)
 {
     return true;
 }
 
 
-QString WalletManager::walletLanguage(const QString &locale)
+QString WalletManager::walletLanguage(const QString &)
 {
     return "English";
 }
@@ -344,9 +344,11 @@ QString WalletManager::paymentIdFromAddress(const QString &address, NetworkType:
     return QString::fromStdString(Monero::Wallet::paymentIdFromAddress(address.toStdString(), static_cast<Monero::NetworkType>(nettype)));
 }
 
-void WalletManager::setDaemonAddress(const QString &address)
+void WalletManager::setDaemonAddressAsync(const QString &address)
 {
-    m_pimpl->setDaemonAddress(address.toStdString());
+    QtConcurrent::run([this, address] {
+        m_pimpl->setDaemonAddress(address.toStdString());
+    });
 }
 
 bool WalletManager::connected() const
@@ -376,9 +378,22 @@ double WalletManager::miningHashRate() const
 
 bool WalletManager::isMining() const
 {
-    if(!m_currentWallet->connected())
-        return false;
+    {
+        QMutexLocker locker(&m_mutex);
+        if (m_currentWallet == nullptr || !m_currentWallet->connected())
+        {
+            return false;
+        }
+    }
+
     return m_pimpl->isMining();
+}
+
+void WalletManager::miningStatusAsync() const
+{
+    QtConcurrent::run([this] {
+        emit miningStatus(isMining());
+    });
 }
 
 bool WalletManager::startMining(const QString &address, quint32 threads, bool backgroundMining, bool ignoreBattery)
@@ -412,6 +427,7 @@ QString WalletManager::resolveOpenAlias(const QString &address) const
 }
 bool WalletManager::parse_uri(const QString &uri, QString &address, QString &payment_id, uint64_t &amount, QString &tx_description, QString &recipient_name, QVector<QString> &unknown_parameters, QString &error) const
 {
+    QMutexLocker locker(&m_mutex);
     if (m_currentWallet)
         return m_currentWallet->parse_uri(uri, address, payment_id, amount, tx_description, recipient_name, unknown_parameters, error);
     return false;
@@ -534,7 +550,7 @@ WalletManager::WalletManager(QObject *parent) : QObject(parent)
     m_pimpl =  Monero::WalletManagerFactory::getWalletManager();
 }
 
-void WalletManager::onWalletPassphraseNeeded(Monero::Wallet * wallet)
+void WalletManager::onWalletPassphraseNeeded(Monero::Wallet *)
 {
     m_mutex_pass.lock();
     m_passphrase_abort = false;
