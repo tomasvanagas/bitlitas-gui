@@ -5,7 +5,7 @@ lessThan (QT_MAJOR_VERSION, 5) | lessThan (QT_MINOR_VERSION, 7) {
 
 TEMPLATE = app
 
-QT += qml quick widgets
+QT += svg qml gui-private quick widgets
 
 WALLET_ROOT=$$PWD/bitlitas
 
@@ -13,15 +13,16 @@ CONFIG += c++11 link_pkgconfig
 packagesExist(libusb-1.0) {
     PKGCONFIG += libusb-1.0
 }
-packagesExist(protobuf) {
-    PKGCONFIG += protobuf
-}
 packagesExist(hidapi-libusb) {
     PKGCONFIG += hidapi-libusb
 }
 !win32 {
     QMAKE_CXXFLAGS += -fPIC -fstack-protector -fstack-protector-strong
     QMAKE_LFLAGS += -fstack-protector -fstack-protector-strong
+
+    packagesExist(protobuf) {
+        PKGCONFIG += protobuf
+    }
 }
 
 # cleaning "auto-generated" bitmonero directory on "make distclean"
@@ -61,7 +62,13 @@ HEADERS += \
     src/zxcvbn-c/zxcvbn.h \
     src/libwalletqt/UnsignedTransaction.h \
     Logger.h \
-    MainApp.h
+    MainApp.h \
+    src/qt/FutureScheduler.h \
+    src/qt/ipc.h \
+    src/qt/mime.h \
+    src/qt/KeysFiles.h \
+    src/qt/utils.h \
+    src/qt/prices.h
 
 SOURCES += main.cpp \
     filter.cpp \
@@ -89,7 +96,13 @@ SOURCES += main.cpp \
     src/zxcvbn-c/zxcvbn.c \
     src/libwalletqt/UnsignedTransaction.cpp \
     Logger.cpp \
-    MainApp.cpp
+    MainApp.cpp \
+    src/qt/FutureScheduler.cpp \
+    src/qt/ipc.cpp \
+    src/qt/mime.cpp \
+    src/qt/KeysFiles.cpp \
+    src/qt/utils.cpp \
+    src/qt/prices.cpp
 
 CONFIG(DISABLE_PASS_STRENGTH_METER) {
     HEADERS -= src/zxcvbn-c/zxcvbn.h
@@ -105,6 +118,7 @@ CONFIG(DISABLE_PASS_STRENGTH_METER) {
 lupdate_only {
 SOURCES = *.qml \
           components/*.qml \
+          components/effects/*.qml \
           pages/*.qml \
           pages/settings/*.qml \
           pages/merchant/*.qml \
@@ -244,7 +258,16 @@ win32 {
     LIBS+=-L$$BOOST_PATH/lib
     LIBS+=-L$$BOOST_MINGW_PATH/lib
     
+    QMAKE_LFLAGS += -static-libgcc -static-libstdc++
+
     LIBS+= \
+        -Wl,-Bdynamic \
+        -lwinscard \
+        -lwsock32 \
+        -lIphlpapi \
+        -lcrypt32 \
+        -lhidapi \
+        -lgdi32 $$TREZOR_LINKER \
         -Wl,-Bstatic \
         -lboost_serialization-mt \
         -lboost_thread-mt \
@@ -261,17 +284,12 @@ win32 {
         -licudt \
         -licutu \
         -liconv \
+        -lpthread \
+        -lsetupapi \
         -lssl \
         -lsodium \
         -lcrypto \
-        -Wl,-Bdynamic \
-        -lwinscard \
-        -lws2_32 \
-        -lwsock32 \
-        -lIphlpapi \
-        -lcrypt32 \
-        -lhidapi \
-        -lgdi32 $$TREZOR_LINKER
+        -lws2_32
     
     !contains(QMAKE_TARGET.arch, x86_64) {
         message("Target is 32bit")
@@ -346,7 +364,6 @@ macx {
         -L/usr/local/opt/openssl/lib \
         -L/usr/local/opt/boost/lib \
         -lboost_serialization \
-        -lhidapi \
         -lboost_thread-mt \
         -lboost_system \
         -lboost_date_time \
@@ -354,6 +371,8 @@ macx {
         -lboost_regex \
         -lboost_chrono \
         -lboost_program_options \
+        -framework CoreFoundation \
+        -lhidapi \
         -lssl \
         -lsodium \
         -lcrypto \
@@ -368,7 +387,7 @@ TRANSLATIONS = $$files($$PWD/translations/monero-core_*.ts)
 
 CONFIG(release, debug|release) {
     DESTDIR = release/bin
-    LANGUPD_OPTIONS = -locations relative -no-ui-lines
+    LANGUPD_OPTIONS = -locations none -no-ui-lines -no-obsolete
     LANGREL_OPTIONS = -compress -nounfinished -removeidentical
 
 } else {
