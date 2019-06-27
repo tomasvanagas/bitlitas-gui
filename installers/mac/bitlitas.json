@@ -1,0 +1,20 @@
+{
+  "title": "Bitlitas GUI Wallet",
+  "icon": "dmgicon.icns",
+  "icon-size":150,
+  "background": "dmgbg.png",
+  "contents": [
+    { "x": 163, "y": 235, "type": "file", "path": "bin/Bitlitas GUI Wallet.app" },
+    { "x": 477, "y": 235, "type": "link", "path": "/Applications" },
+    { "x": 163, "y": 475, "type": "position", "path": ".VolumeIcon.icns" },
+    { "x": 477, "y": 475, "type": "position", "path": ".background" }
+  ],
+  "window": {
+    "size": {
+      "width": 640, "height": 400
+    },
+   "position": {
+      "x": 200, "y": 200 
+    }
+  }
+}
