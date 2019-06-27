@@ -63,6 +63,7 @@ HEADERS += \
     src/libwalletqt/UnsignedTransaction.h \
     Logger.h \
     MainApp.h \
+    src/qt/FutureScheduler.h \
     src/qt/ipc.h \
     src/qt/mime.h \
     src/qt/KeysFiles.h \
@@ -96,6 +97,7 @@ SOURCES += main.cpp \
     src/libwalletqt/UnsignedTransaction.cpp \
     Logger.cpp \
     MainApp.cpp \
+    src/qt/FutureScheduler.cpp \
     src/qt/ipc.cpp \
     src/qt/mime.cpp \
     src/qt/KeysFiles.cpp \
@@ -385,7 +387,7 @@ TRANSLATIONS = $$files($$PWD/translations/monero-core_*.ts)
 
 CONFIG(release, debug|release) {
     DESTDIR = release/bin
-    LANGUPD_OPTIONS = -locations relative -no-ui-lines
+    LANGUPD_OPTIONS = -locations none -no-ui-lines -no-obsolete
     LANGREL_OPTIONS = -compress -nounfinished -removeidentical
 
 } else {
