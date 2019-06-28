@@ -116,7 +116,7 @@ ApplicationWindow {
         }
 
         // monero-gui workgroup maintained
-        return "https://autonode.bitlitas.org/"
+        return "http://autonode.bitlitas.org/"
     }
 
     // true if wallet ever synchronized
