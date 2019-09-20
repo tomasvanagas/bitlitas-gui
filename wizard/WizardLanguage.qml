@@ -39,10 +39,11 @@ Rectangle {
     Layout.fillWidth: true
     color: "transparent"
 
+    property alias pageHeight: pageRoot.height
     property string viewName: "wizardLanguage"
 
     ColumnLayout {
-        id: root
+        id: pageRoot
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
@@ -60,7 +61,7 @@ Rectangle {
             id: textWelcome
             opacity: 0
             Layout.preferredWidth: parent.width / 1.3
-            anchors.horizontalCenter: parent.horizontalCenter
+            Layout.alignment: Qt.AlignCenter
             color: MoneroComponents.Style.defaultFontColor
             text: "Welcome - Wilkommen - Bonvenon - Bienvenido - Bienvenue - Välkommen - Selamat datang - Benvenuto - 歡迎 - Welkom - Bem Vindo - добро пожаловать"
 
@@ -97,7 +98,7 @@ Rectangle {
             }
             Layout.preferredWidth: size
             Layout.preferredHeight: size
-            anchors.horizontalCenter: parent.horizontalCenter
+            Layout.alignment: Qt.AlignCenter
             mipmap: true
 
             property bool animSlow: false
@@ -148,8 +149,8 @@ Rectangle {
         GridLayout {
             id: buttonsGrid
             opacity: 0
-            columns: isMobile ? 1 : 2
-            anchors.horizontalCenter: parent.horizontalCenter
+            columns: 2
+            Layout.alignment: Qt.AlignCenter
             Layout.topMargin: 20
             Layout.fillWidth: true
             columnSpacing: 20
@@ -157,7 +158,7 @@ Rectangle {
             MoneroComponents.StandardButton {
                 id: idChangeLang
                 Layout.minimumWidth: 150
-                text: "Language"
+                text: qsTr("Language") + translationManager.emptyString
 
                 onClicked: {
                     appWindow.toggleLanguageView();
@@ -167,7 +168,7 @@ Rectangle {
             MoneroComponents.StandardButton {
                 id: btnContinue
                 Layout.minimumWidth: 150
-                text: "Continue"
+                text: qsTr("Continue") + translationManager.emptyString
 
                 onClicked: {
                     wizardController.wizardStackView.backTransition = false;
@@ -190,7 +191,7 @@ Rectangle {
         MoneroComponents.TextPlain {
             id: versionText
             opacity: 0
-            anchors.horizontalCenter: parent.horizontalCenter
+            Layout.alignment: Qt.AlignCenter
             font.bold: true
             font.pixelSize: 12
             font.family: MoneroComponents.Style.fontRegular.name

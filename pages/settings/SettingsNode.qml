@@ -42,7 +42,7 @@ Rectangle{
     /* main layout */
     ColumnLayout {
         id: root
-        anchors.margins: (isMobile)? 17 : 20
+        anchors.margins: 20
         anchors.topMargin: 0
 
         anchors.left: parent.left
@@ -96,17 +96,13 @@ Rectangle{
                     anchors.leftMargin: 16
                     anchors.verticalCenter: parent.verticalCenter
 
-                    MoneroEffects.ImageMask {
-                        height: 27
-                        width: 27
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        anchors.verticalCenter: parent.verticalCenter
-                        fontAwesomeFallbackIcon: FontAwesome.shield
-                        fontAwesomeFallbackSize: 26
-                        image: "qrc:///images/settings_local.svg"
-
-                        color: MoneroComponents.Style.defaultFontColor
-                        opacity: MoneroComponents.Style.blackTheme ? 1.0 : 0.8
+                    MoneroComponents.Label {
+                        fontSize: 32
+                        text: FontAwesome.home
+                        fontFamily: FontAwesome.fontFamilySolid
+                        anchors.centerIn: parent
+                        fontColor: MoneroComponents.Style.defaultFontColor
+                        styleName: "Solid"
                     }
                 }
 
@@ -202,16 +198,13 @@ Rectangle{
                     anchors.leftMargin: 16
                     anchors.verticalCenter: parent.verticalCenter
 
-                    MoneroEffects.ImageMask {
-                        height: 29
-                        width: 22
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        anchors.verticalCenter: parent.verticalCenter
-                        fontAwesomeFallbackIcon: FontAwesome.cloudDownload
-                        fontAwesomeFallbackSize: 26
-                        image: "qrc:///images/settings_remote.svg"
-                        color: MoneroComponents.Style.defaultFontColor
-                        opacity: MoneroComponents.Style.blackTheme ? 1.0 : 0.8
+                    MoneroComponents.Label {
+                        fontSize: 28
+                        text: FontAwesome.cloud
+                        fontFamily: FontAwesome.fontFamilySolid
+                        styleName: "Solid"
+                        anchors.centerIn: parent
+                        fontColor: MoneroComponents.Style.defaultFontColor
                     }
                 }
 
@@ -285,7 +278,7 @@ Rectangle{
             spacing: 20
             Layout.fillWidth: true
             Layout.topMargin: 20
-            visible: !isMobile && persistentSettings.useRemoteNode
+            visible: persistentSettings.useRemoteNode
 
             MoneroComponents.WarningBox {
                 Layout.topMargin: 26
@@ -317,7 +310,7 @@ Rectangle{
             }
 
             GridLayout {
-                columns: (isMobile) ? 1 : 2
+                columns: 2
                 columnSpacing: 32
 
                 MoneroComponents.LineEdit {
@@ -377,11 +370,11 @@ Rectangle{
             id: localNodeLayout
             spacing: 20
             Layout.topMargin: 40
-            visible: !isMobile && !persistentSettings.useRemoteNode
+            visible: !persistentSettings.useRemoteNode
 
             MoneroComponents.StandardButton {
                 small: true
-                text: (appWindow.daemonRunning ? qsTr("Stop local node") : qsTr("Start daemon")) + translationManager.emptyString
+                text: (appWindow.daemonRunning ? qsTr("Stop daemon") : qsTr("Start daemon")) + translationManager.emptyString
                 onClicked: {
                     if (appWindow.daemonRunning) {
                         appWindow.stopDaemon();
@@ -403,6 +396,7 @@ Rectangle{
                     labelText: qsTr("Blockchain location") + style + qsTr(" <a href='#'> (change)</a>") + translationManager.emptyString
                     placeholderText: qsTr("(default)") + translationManager.emptyString
                     placeholderFontSize: 15
+                    readOnly: true
                     text: {
                         if(persistentSettings.blockchainDataDir.length > 0){
                             return persistentSettings.blockchainDataDir;
@@ -435,7 +429,7 @@ Rectangle{
             }
 
             RowLayout {
-                visible: !isMobile && !persistentSettings.useRemoteNode
+                visible: !persistentSettings.useRemoteNode
 
                 ColumnLayout {
                     Layout.fillWidth: true

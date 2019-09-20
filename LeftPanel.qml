@@ -84,7 +84,7 @@ Rectangle {
         menuColumn.previousButton.checked = true
     }
 
-    width: (isMobile)? appWindow.width : 300
+    width: 300
     color: "transparent"
     anchors.bottom: parent.bottom
     anchors.top: parent.top
@@ -114,13 +114,12 @@ Rectangle {
         anchors.top: parent.top
         anchors.topMargin: (persistentSettings.customDecorations)? 50 : 0
 
-        RowLayout {
+        Item {
             Item {
                 anchors.left: parent.left
                 anchors.top: parent.top
                 anchors.topMargin: 20
                 anchors.leftMargin: 20
-                anchors.verticalCenter: parent.verticalCenter
                 height: 490
                 width: 260
 
@@ -205,7 +204,7 @@ Rectangle {
                 }
                 MoneroComponents.Label {
                     fontSize: 20
-                    text: "¥"
+                    text: persistentSettings.fiatPriceCurrency == "xmrusd" ? "$" : "€"
                     color: "white"
                     visible: persistentSettings.fiatPriceEnabled
                     anchors.right: parent.right
@@ -230,7 +229,6 @@ Rectangle {
                 anchors.top: parent.top
                 anchors.topMargin: 20
                 anchors.leftMargin: 20
-                anchors.verticalCenter: parent.verticalCenter
                 height: 490
                 width: 50
 
@@ -392,7 +390,6 @@ Rectangle {
                 }
 
                 MoneroComponents.Label {
-                    visible: !isMobile
                     id: balanceLabel
                     text: qsTr("Balance") + translationManager.emptyString
                     color: "white"
@@ -420,7 +417,7 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.top: (isMobile)? parent.top : column1.bottom
+        anchors.top: column1.bottom
         color: "transparent"
 
         Flickable {

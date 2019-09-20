@@ -37,10 +37,12 @@ Rectangle {
     id: wizardModeBootstrapWarning
 
     color: "transparent"
-    property string viewName: "wizardModeRemoteNodeWarning"
+    property alias pageHeight: pageRoot.height
+    property string viewName: "wizardModeBootstrap"
     property bool understood: false
 
     ColumnLayout {
+        id: pageRoot
         Layout.alignment: Qt.AlignHCenter;
         width: parent.width - 100
         Layout.fillWidth: true
@@ -79,7 +81,7 @@ Rectangle {
                 }
 
                 MoneroComponents.TextPlain {
-                    text: qsTr("Temporary use of remote nodes is useful in order to use Monero immediately (hence the name <i>bootstrap</i>), however be aware that when using remote nodes (including with the bootstrap setting), nodes could track your IP address, track your \"restore height\" and associated block request data, and send you inaccurate information to learn more about transactions you make.") + translationManager.emptyString
+                    text: qsTr("Temporary use of remote nodes is useful in order to use Monero immediately (hence the name bootstrap), however be aware that when using remote nodes (including with the bootstrap setting), nodes could track your IP address, track your \"restore height\" and associated block request data, and send you inaccurate information to learn more about transactions you make.") + translationManager.emptyString
                     wrapMode: Text.Wrap
                     Layout.topMargin: 8
                     Layout.fillWidth: true
@@ -93,49 +95,6 @@ Rectangle {
                     Layout.topMargin: 14
                     Layout.bottomMargin: 6
                     text: qsTr("Remain aware of these limitations. <b>Users who prioritize privacy and decentralization must use a full node instead</b>.") + translationManager.emptyString
-                }
-
-                MoneroComponents.TextPlain {
-                    text: qsTr("For enhanced node performance you may specify your region:") + translationManager.emptyString
-                    wrapMode: Text.Wrap
-                    Layout.topMargin: 8
-                    Layout.fillWidth: true
-
-                    font.family: MoneroComponents.Style.fontRegular.name
-                    font.pixelSize: 16
-                    color: MoneroComponents.Style.defaultFontColor
-                }
-
-                GridLayout {
-                    columns: 3
-                    columnSpacing: 20
-
-                    ColumnLayout {
-                        Layout.fillWidth: true
-                        spacing: 0
-
-                        MoneroComponents.StandardDropdown {
-                            id: regionDropdown
-                            Layout.fillWidth: true
-                            dataModel: regionModel
-                            currentIndex: 0
-
-                            onChanged: {
-                                var region = regionModel.get(currentIndex).region;
-                                persistentSettings.remoteNodeRegion = region;
-                            }
-                        }
-                    }
-
-                    Item {
-                        Layout.fillWidth: true
-                    }
-
-                    Item {
-                        Layout.fillWidth: true
-                    }
-
-                    z: parent.z + 1
                 }
 
                 MoneroComponents.CheckBox {
@@ -181,23 +140,5 @@ Rectangle {
     function onPageCompleted(previousView){
         wizardModeBootstrapWarning.understood = false;
         understoodCheckbox.checked = false;
-    }
-
-    Component.onCompleted: {
-        var region = persistentSettings.remoteNodeRegion;
-
-        if(region){
-            for(var i = 0; i !== regionDropdown.dataModel.count; i++){
-                var item = regionDropdown.dataModel.get(i);
-                if(item['region'] === region){
-                    regionDropdown.currentIndex = i;
-                    break;
-                }
-            }
-        } else {
-            regionDropdown.currentIndex = 0;
-        }
-
-        regionDropdown.update();
     }
 }

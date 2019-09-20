@@ -49,9 +49,9 @@ Rectangle {
     property var model
     property int sideMargin: 50
     property var initialized: false
-    property int txMax: 5
+    property int txMax: Math.max(5, ((appWindow.height - 250) / 60))
     property int txOffset: 0
-    property int txPage: (txOffset / 5) + 1
+    property int txPage: (txOffset / txMax) + 1
     property int txCount: 0
     property var sortSearchString: null
     property bool sortDirection: true  // true = desc, false = asc
@@ -66,6 +66,8 @@ Rectangle {
     ListModel { id: txListViewModel }
 
     color: "transparent"
+
+    onTxMaxChanged: root.updateDisplay(root.txOffset, root.txMax);
 
     ColumnLayout {
         id: pageRoot
@@ -249,7 +251,6 @@ Rectangle {
                         font.pixelSize: 15
                         text: qsTr("Blockheight") + translationManager.emptyString
                         color: root.sortBy === "blockheight" ? MoneroComponents.Style.defaultFontColor : MoneroComponents.Style.dimmedFontColor
-                        anchors.verticalCenter: parent.verticalCenter
                         themeTransition: false
                     }
 
@@ -310,7 +311,6 @@ Rectangle {
                         text: qsTr("Date") + translationManager.emptyString
                         color: root.sortBy === "timestamp" ? MoneroComponents.Style.defaultFontColor : MoneroComponents.Style.dimmedFontColor
                         themeTransition: false
-                        anchors.verticalCenter: parent.verticalCenter
                     }
 
                     MoneroEffects.ImageMask {
@@ -370,7 +370,6 @@ Rectangle {
                         text: qsTr("Amount") + translationManager.emptyString
                         color: root.sortBy === "amount" ? MoneroComponents.Style.defaultFontColor : MoneroComponents.Style.dimmedFontColor
                         themeTransition: false
-                        anchors.verticalCenter: parent.verticalCenter
                     }
 
                     MoneroEffects.ImageMask {
@@ -940,7 +939,7 @@ Rectangle {
                                     anchors.leftMargin: 10
                                     text: FontAwesome.productHunt
                                     small: true
-                                    label.font.family: FontAwesome.fontFamily
+                                    label.font.family: FontAwesome.fontFamilyBrands
                                     fontSize: 18
                                     width: 36
 
@@ -1343,13 +1342,14 @@ Rectangle {
         root.updateDisplay(root.txOffset, root.txMax);
     }
 
-    function reset() {
+    function reset(keepDate) {
         root.txOffset = 0;
-        root.txMax = 5;
 
         if (typeof root.model !== 'undefined' && root.model != null) {
-            root.model.dateFromFilter = "2014-04-18" // genesis block
-            root.model.dateToFilter = "9999-09-09" // fix before september 9999
+            if (!keepDate) {
+                root.model.dateFromFilter = "2014-04-18" // genesis block
+                root.model.dateToFilter = "9999-09-09" // fix before september 9999
+            }
             // negative values disable filters here;
             root.model.amountFromFilter = -1;
             root.model.amountToFilter = -1;
@@ -1361,8 +1361,9 @@ Rectangle {
         // applying filters
         root.txData = JSON.parse(JSON.stringify(root.txModelData)); // deepcopy
 
-        var fromDate = fromDatePicker.currentDate.getTime() / 1000;
-        var toDate = toDatePicker.currentDate.getTime() / 1000;
+        const timezoneOffset = new Date().getTimezoneOffset() * 60;
+        var fromDate = Math.floor(fromDatePicker.currentDate.getTime() / 86400000) * 86400 + timezoneOffset;
+        var toDate = (Math.floor(toDatePicker.currentDate.getTime() / 86400000) + 1) * 86400 + timezoneOffset;
 
         var txs = [];
         for (var i = 0; i < root.txData.length; i++){
@@ -1386,6 +1387,8 @@ Rectangle {
                 } else if(item.address !== "" && item.address.startsWith(root.sortSearchString)){
                     txs.push(item);
                 } else if(item.blockheight.toString().startsWith(root.sortSearchString)) {
+                    txs.push(item);
+                } else if(item.tx_note.toLowerCase().indexOf(root.sortSearchString.toLowerCase()) !== -1) {
                     txs.push(item);
                 } else if (item.hash.startsWith(root.sortSearchString)){
                     txs.push(item);
@@ -1580,9 +1583,9 @@ Rectangle {
                 elem.parent.text = txKey ? txKey : '-';
                 elem.parent.state = 'ready';
             });
+        } else {
+            toClipboard(elem.parent.text);
         }
-
-        toClipboard(elem.parent.text);
     }
 
     function showTxDetails(hash, paymentId, destinations, subaddrAccount, subaddrIndex){
@@ -1704,6 +1707,6 @@ Rectangle {
 
     function onPageClosed(){
         root.initialized = false;
-        root.reset();
+        root.reset(true);
     }
 }

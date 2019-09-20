@@ -43,10 +43,12 @@ Rectangle {
     id: wizardOpenWallet1
 
     color: "transparent"
+    property alias pageHeight: pageRoot.height
     property string viewName: "wizardOpenWallet1"
     property int walletCount: walletKeysFilesModel.rowCount()
 
     ColumnLayout {
+        id: pageRoot
         Layout.alignment: Qt.AlignHCenter;
         width: parent.width - 100
         Layout.fillWidth: true
@@ -280,16 +282,7 @@ Rectangle {
                             onClicked: {
                                 persistentSettings.nettype = parseInt(networktype)
 
-                                if(appWindow.walletMode === 0 || appWindow.walletMode === 1){
-                                    wizardController.fetchRemoteNodes(function(){
-                                        wizardController.openWalletFile(item.filePath);
-                                    }, function(){
-                                        appWindow.showStatusMessage(qsTr("Failed to fetch remote nodes from third-party server."), 5);
-                                        wizardController.openWalletFile(item.filePath);
-                                    });
-                                } else {
-                                    wizardController.openWalletFile(item.filePath);
-                                }
+                                wizardController.openWalletFile(item.filePath);
                             }
                         }
                     }

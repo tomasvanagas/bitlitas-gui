@@ -26,11 +26,15 @@
 // STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
 // THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#ifndef MIME_H
-#define MIME_H
+#ifndef MACOSHELPER_H
+#define MACOSHELPER_H
 
-#include <QApplication>
+class MacOSHelper
+{
+    MacOSHelper() {}
 
-void registerXdgMime(QApplication &app);
+public:
+    static bool isCapsLock();
+};
 
-#endif // MIME_H
+#endif //MACOSHELPER_H
