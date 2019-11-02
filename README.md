@@ -1,7 +1,7 @@
 # Monero GUI
 
-Copyright (c) 2014-2019, The Monero Project   
-Portions Copyright (c) 2018 The Bitlitas Project.
+Copyright (c) 2014-2019, The Monero Project
+Portions Copyright (c) 2018 Bitlitas.
 
 ## Development resources
 
