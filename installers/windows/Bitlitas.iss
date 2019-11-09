@@ -8,8 +8,8 @@ AppName=Bitlitas GUI Wallet
 ; Thus it's important to keep this stable over releases
 ; With a different "AppName" InnoSetup would treat a mere update as a completely new application and thus mess up
 
-AppVersion=0.14.1.0
-DefaultDirName={pf}\Bitlitas GUI Wallet
+AppVersion=0.15.0.0
+DefaultDirName={commonpf}\Bitlitas GUI Wallet
 DefaultGroupName=Bitlitas GUI Wallet
 UninstallDisplayIcon={app}\bitlitas-wallet-gui.exe
 PrivilegesRequired=admin
@@ -21,6 +21,8 @@ DisableWelcomePage=no
 LicenseFile=LICENSE
 AppPublisher=The Bitlitas Developer Community
 AppPublisherURL=https://bitlitas.org
+TimeStampsInUTC=yes
+CompressionThreads=1
 
 UsedUserAreasWarning=no
 ; The above directive silences the following compiler warning:
@@ -56,7 +58,7 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 ; .exe/.dll file possibly with version info).
 ;
 ; This is far more robust than relying on version info or on file dates (flag "comparetimestamp").
-; As of version 0.14.1.0, the Monero .exe files do not carry version info anyway in their .exe headers.
+; As of version 0.15.0.0, the Monero .exe files do not carry version info anyway in their .exe headers.
 ; The only small drawback seems to be somewhat longer update times because each and every file is
 ; copied again, even if already present with correct file date and identical content.
 ;
@@ -101,6 +103,18 @@ Source: "bin\start-low-graphics-mode.bat"; DestDir: "{app}"; Flags: ignoreversio
 ; Mesa, open-source OpenGL implementation; part of "low-level graphics" support
 Source: "bin\opengl32sw.dll"; DestDir: "{app}"; Flags: ignoreversion
 
+; GCC runtime, x64 version
+Source: "bin\libgcc_s_seh-1.dll"; DestDir: "{app}"; Flags: ignoreversion
+; HIDAPI, library for communicating with USB and Bluetooth devices, for hardware wallets
+Source: "bin\libhidapi-0.dll"; DestDir: "{app}"; Flags: ignoreversion
+; 
+Source: "bin\libprotobuf.dll"; DestDir: "{app}"; Flags: ignoreversion
+; libstdc++, GNU Standard C++ Library
+Source: "bin\libstdc++-6.dll"; DestDir: "{app}"; Flags: ignoreversion
+; C++ threading support
+Source: "bin\libwinpthread-1.dll"; DestDir: "{app}"; Flags: ignoreversion
+; zlib compression library
+Source: "bin\zlib1.dll"; DestDir: "{app}"; Flags: ignoreversion
 
 ; Delete any files and directories that were installed by previous installer versions but are not
 ; needed anymore, thanks to the static linking of the GUI wallet exe - all those things are now
@@ -133,7 +147,7 @@ Type: files; Name: "{app}\libbz2-1.dll"
 Type: files; Name: "{app}\libEGL.dll"
 Type: files; Name: "{app}\libGLESV2.dll"
 Type: files; Name: "{app}\libfreetype-6.dll"
-Type: files; Name: "{app}\libgcc_s_seh-1.dll"
+;Type: files; Name: "{app}\libgcc_s_seh-1.dll"
 Type: files; Name: "{app}\libglib-2.0-0.dll"
 Type: files; Name: "{app}\libgraphite2.dll"
 Type: files; Name: "{app}\libharfbuzz-0.dll"
@@ -152,12 +166,12 @@ Type: files; Name: "{app}\libpcre-1.dll"
 Type: files; Name: "{app}\libpcre16-0.dll"
 Type: files; Name: "{app}\libpcre2-16-0.dll"
 Type: files; Name: "{app}\libpng16-16.dll"
-Type: files; Name: "{app}\libstdc++-6.dll"
+;Type: files; Name: "{app}\libstdc++-6.dll"
 Type: files; Name: "{app}\libtiff-5.dll"
-Type: files; Name: "{app}\libwinpthread-1.dll"
-Type: files; Name: "{app}\zlib1.dll"
+;Type: files; Name: "{app}\libwinpthread-1.dll"
+;Type: files; Name: "{app}\zlib1.dll"
 Type: files; Name: "{app}\libssp-0.dll"
-Type: files; Name: "{app}\libhidapi-0.dll"
+;Type: files; Name: "{app}\libhidapi-0.dll"
 Type: files; Name: "{app}\libeay32.dll"
 Type: files; Name: "{app}\ssleay32.dll"
 
@@ -195,7 +209,7 @@ begin
   // Additional wizard page for entering a special blockchain location
   blockChainDefaultDir := ExpandConstant('{commonappdata}\bitlitas');
   s := 'The default folder to store the Bitlitas blockchain is ' + blockChainDefaultDir;
-  s := s + '. As this will need more than 70 GB of free space, you may want to use a folder on a different drive.';
+  s := s + '. As this will need more than 74 GB of free space, you may want to use a folder on a different drive.';
   s := s + ' If yes, specify that folder here.';
 
   BlockChainDirPage := CreateInputDirPage(wpSelectDir,
