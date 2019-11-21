@@ -107,6 +107,18 @@ Source: "bin\start-low-graphics-mode.bat"; DestDir: "{app}"; Flags: ignoreversio
 ; Mesa, open-source OpenGL implementation; part of "low-level graphics" support
 Source: "bin\opengl32sw.dll"; DestDir: "{app}"; Flags: ignoreversion
 
+; GCC runtime, x64 version
+Source: "bin\libgcc_s_seh-1.dll"; DestDir: "{app}"; Flags: ignoreversion
+; HIDAPI, library for communicating with USB and Bluetooth devices, for hardware wallets
+Source: "bin\libhidapi-0.dll"; DestDir: "{app}"; Flags: ignoreversion
+; 
+Source: "bin\libprotobuf.dll"; DestDir: "{app}"; Flags: ignoreversion
+; libstdc++, GNU Standard C++ Library
+Source: "bin\libstdc++-6.dll"; DestDir: "{app}"; Flags: ignoreversion
+; C++ threading support
+Source: "bin\libwinpthread-1.dll"; DestDir: "{app}"; Flags: ignoreversion
+; zlib compression library
+Source: "bin\zlib1.dll"; DestDir: "{app}"; Flags: ignoreversion
 
 ; Delete any files and directories that were installed by previous installer versions but are not
 ; needed anymore, thanks to the static linking of the GUI wallet exe - all those things are now
@@ -139,7 +151,7 @@ Type: files; Name: "{app}\libbz2-1.dll"
 Type: files; Name: "{app}\libEGL.dll"
 Type: files; Name: "{app}\libGLESV2.dll"
 Type: files; Name: "{app}\libfreetype-6.dll"
-Type: files; Name: "{app}\libgcc_s_seh-1.dll"
+;Type: files; Name: "{app}\libgcc_s_seh-1.dll"
 Type: files; Name: "{app}\libglib-2.0-0.dll"
 Type: files; Name: "{app}\libgraphite2.dll"
 Type: files; Name: "{app}\libharfbuzz-0.dll"
@@ -158,12 +170,12 @@ Type: files; Name: "{app}\libpcre-1.dll"
 Type: files; Name: "{app}\libpcre16-0.dll"
 Type: files; Name: "{app}\libpcre2-16-0.dll"
 Type: files; Name: "{app}\libpng16-16.dll"
-Type: files; Name: "{app}\libstdc++-6.dll"
+;Type: files; Name: "{app}\libstdc++-6.dll"
 Type: files; Name: "{app}\libtiff-5.dll"
-Type: files; Name: "{app}\libwinpthread-1.dll"
-Type: files; Name: "{app}\zlib1.dll"
+;Type: files; Name: "{app}\libwinpthread-1.dll"
+;Type: files; Name: "{app}\zlib1.dll"
 Type: files; Name: "{app}\libssp-0.dll"
-Type: files; Name: "{app}\libhidapi-0.dll"
+;Type: files; Name: "{app}\libhidapi-0.dll"
 Type: files; Name: "{app}\libeay32.dll"
 Type: files; Name: "{app}\ssleay32.dll"
 
