@@ -1,7 +1,7 @@
 ; Monero Carbon Chamaeleon GUI Wallet Installer for Windows
 ; Copyright (c) 2017-2019, The Monero Project
 ; See LICENSE
-#define GuiVersion GetFileVersion("bin\monero-wallet-gui.exe")
+#define GuiVersion GetFileVersion("bin\bitlitas-wallet-gui.exe")
 
 [Setup]
 AppName=Bitlitas GUI Wallet
@@ -11,7 +11,7 @@ AppName=Bitlitas GUI Wallet
 
 AppVersion={#GuiVersion}
 VersionInfoVersion={#GuiVersion}
-DefaultDirName={pf}\Bitlitas GUI Wallet
+DefaultDirName={commonpf}\Bitlitas GUI Wallet
 DefaultGroupName=Bitlitas GUI Wallet
 UninstallDisplayIcon={app}\bitlitas-wallet-gui.exe
 PrivilegesRequired=admin
