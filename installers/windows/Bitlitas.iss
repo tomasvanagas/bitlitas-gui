@@ -329,7 +329,7 @@ end;
 ; Icons in the "Monero GUI Wallet" program group
 ; Windows will almost always display icons in alphabetical order, per level, so specify the text accordingly
 Name: "{group}\Bitlitas GUI Wallet"; Filename: "{app}\bitlitas-wallet-gui.exe";
-Name: "{group}\Bitlitas GUI Wallet Guide"; Filename: "{app}\bitlitas-GUI-guide.pdf"; IconFilename: "{app}\bitlitas-wallet-gui.exe"
+Name: "{group}\Bitlitas GUI Wallet Guide"; Filename: "{app}\bitlitas-gui-wallet-guide.pdf"; IconFilename: "{app}\bitlitas-wallet-gui.exe"
 Name: "{group}\Uninstall Bitlitas GUI Wallet"; Filename: "{uninstallexe}"
 
 ; Sub-folder "Utilities";
