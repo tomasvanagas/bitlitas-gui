@@ -1,6 +1,6 @@
 #!/bin/bash
 MONERO_URL=https://gitlab.com/bitlitas-project/bitlitas.git
-MONERO_BRANCH=master
+MONERO_BRANCH=release-v0.15
 
 pushd $(pwd)
 ROOT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
@@ -17,7 +17,7 @@ if [ ! -d $MONERO_DIR/src ]; then
 fi
 git submodule update --remote
 git -C $MONERO_DIR fetch
-git -C $MONERO_DIR checkout origin/release-v0.15
+git -C $MONERO_DIR checkout v0.15.0.0
 
 # get monero core tag
 pushd $MONERO_DIR
