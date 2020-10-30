@@ -53,13 +53,9 @@ import "version.js" as Version
 
 ApplicationWindow {
     id: appWindow
-<<<<<<< HEAD
     title: "Bitlitas" + (walletName ? " - " + walletName : "")
-=======
-    title: "Monero" + (walletName ? " - " + walletName : "")
     minimumWidth: 750
     minimumHeight: 450
->>>>>>> upstream/master
 
     property var currentItem
     property bool hideBalanceForced: false
