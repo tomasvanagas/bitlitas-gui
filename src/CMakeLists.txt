@@ -89,34 +89,34 @@ set(monero_wallet_gui_sources
 )
 
 if(NOT ANDROID)
-    add_executable(monero-wallet-gui ${EXECUTABLE_FLAG} ${monero_wallet_gui_sources})
+    add_executable(bitlitas-wallet-gui ${EXECUTABLE_FLAG} ${monero_wallet_gui_sources})
 else()
-    add_library(monero-wallet-gui SHARED ${monero_wallet_gui_sources})
-    set_target_properties(monero-wallet-gui PROPERTIES COMPILE_DEFINITIONS "ANDROID")
+    add_library(bitlitas-wallet-gui SHARED ${monero_wallet_gui_sources})
+    set_target_properties(bitlitas-wallet-gui PROPERTIES COMPILE_DEFINITIONS "ANDROID")
 endif()
 
-set_target_properties(monero-wallet-gui PROPERTIES
+set_target_properties(bitlitas-wallet-gui PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
     MACOSX_BUNDLE TRUE
     MACOSX_BUNDLE_INFO_PLIST "${CMAKE_SOURCE_DIR}/share/Info.plist"
 )
 
 # OpenGL
-target_include_directories(monero-wallet-gui PUBLIC ${OPENGL_INCLUDE_DIR})
+target_include_directories(bitlitas-wallet-gui PUBLIC ${OPENGL_INCLUDE_DIR})
 message(STATUS "OpenGL: include dir at ${OPENGL_INCLUDE_DIR}")
 message(STATUS "OpenGL: libraries at ${OPENGL_LIBRARIES}")
 
-target_include_directories(monero-wallet-gui PUBLIC ${Qt5Gui_PRIVATE_INCLUDE_DIRS})
+target_include_directories(bitlitas-wallet-gui PUBLIC ${Qt5Gui_PRIVATE_INCLUDE_DIRS})
 
 file(GLOB_RECURSE SRC_SOURCES *.cpp)
 file(GLOB_RECURSE SRC_HEADERS *.h)
 
-target_include_directories(monero-wallet-gui PUBLIC
-	${CMAKE_SOURCE_DIR}/monero/include
-    ${CMAKE_SOURCE_DIR}/monero/src
-    ${CMAKE_SOURCE_DIR}/monero/external/easylogging++
-    ${CMAKE_SOURCE_DIR}/monero/contrib/epee/include
-    ${CMAKE_SOURCE_DIR}/monero/external/qrcodegen
+target_include_directories(bitlitas-wallet-gui PUBLIC
+	${CMAKE_SOURCE_DIR}/bitlitas/include
+    ${CMAKE_SOURCE_DIR}/bitlitas/src
+    ${CMAKE_SOURCE_DIR}/bitlitas/external/easylogging++
+    ${CMAKE_SOURCE_DIR}/bitlitas/contrib/epee/include
+    ${CMAKE_SOURCE_DIR}/bitlitas/external/qrcodegen
 	${CMAKE_CURRENT_SOURCE_DIR}
 	${CMAKE_CURRENT_SOURCE_DIR}/daemon
 	${CMAKE_CURRENT_SOURCE_DIR}/libwalletqt
@@ -131,7 +131,7 @@ target_include_directories(monero-wallet-gui PUBLIC
     ${ZBAR_INCLUDE_DIR}
 )
 
-target_compile_definitions(monero-wallet-gui
+target_compile_definitions(bitlitas-wallet-gui
 	PUBLIC
 	${Qt5Widgets_DEFINITIONS}
     ${Qt5Qml_DEFINITIONS}
@@ -139,7 +139,7 @@ target_compile_definitions(monero-wallet-gui
 
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${Qt5Widgets_EXECUTABLE_COMPILE_FLAGS}")
 
-target_link_libraries(monero-wallet-gui
+target_link_libraries(bitlitas-wallet-gui
     wallet_merged
     ${LMDB_LIBRARY}
     epee
@@ -163,16 +163,16 @@ target_link_libraries(monero-wallet-gui
 )
 
 if(DEVICE_TREZOR_READY)
-    target_link_libraries(monero-wallet-gui ${TREZOR_DEP_LIBS})
+    target_link_libraries(bitlitas-wallet-gui ${TREZOR_DEP_LIBS})
 endif()
 
 if(X11_FOUND)
-    target_link_libraries(monero-wallet-gui ${X11_LIBRARIES})
+    target_link_libraries(bitlitas-wallet-gui ${X11_LIBRARIES})
 endif()
 
 if(WITH_SCANNER)
     if(NOT ANDROID)
-        target_link_libraries(monero-wallet-gui
+        target_link_libraries(bitlitas-wallet-gui
             ${ZBAR_LIBRARIES}
             jpeg
             v4l2
@@ -180,14 +180,14 @@ if(WITH_SCANNER)
             rt
         )
     else()
-        target_link_libraries(monero-wallet-gui ${ZBAR_LIBRARIES})
+        target_link_libraries(bitlitas-wallet-gui ${ZBAR_LIBRARIES})
     endif()
 endif()
 
-add_custom_command(TARGET monero-wallet-gui POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:daemon> $<TARGET_FILE_DIR:monero-wallet-gui>)
+add_custom_command(TARGET bitlitas-wallet-gui POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:daemon> $<TARGET_FILE_DIR:bitlitas-wallet-gui>)
 
 include(Deploy)
 
-install(TARGETS monero-wallet-gui
+install(TARGETS bitlitas-wallet-gui
     DESTINATION bin
 )

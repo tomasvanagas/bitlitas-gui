@@ -8,13 +8,13 @@ Use macOS 10.12 - 10.13 for better backwards compability.
 
 3. Get the latest LTS from here: https://www.qt.io/offline-installers and install
 
-4. `git clone --recursive -b v0.X.Y.Z --depth 1 https://github.com/monero-project/monero-gui` 
+4. `git clone --recursive -b v0.X.Y.Z --depth 1 https://gitlab.com/bitlitas-project/bitlitas-gui` 
 
 5. `CMAKE_PREFIX_PATH=~/Qt5.12.8/5.12.8/clang_64 make release`
 
 6. `cd build/release && make deploy`
 
-7. Replace the `monerod` binary inside `monero-wallet-gui.app/Contents/MacOS/` with one built using deterministic builds / gitian.
+7. Replace the `bitlitasd` binary inside `bitlitas-wallet-gui.app/Contents/MacOS/` with one built using deterministic builds / gitian.
 
 ## Codesigning and notarizing
 
@@ -31,14 +31,14 @@ Use macOS 10.12 - 10.13 for better backwards compability.
 </plist>
 ```
 
-2. `codesign --deep --force --verify --verbose --options runtime --timestamp --entitlements entitlements.plist --sign 'XXXXXXXXXX' monero-wallet-gui.app`
+2. `codesign --deep --force --verify --verbose --options runtime --timestamp --entitlements entitlements.plist --sign 'XXXXXXXXXX' bitlitas-wallet-gui.app`
 
-You can check if this step worked by using `codesign -dvvv monero-wallet-gui.app`
+You can check if this step worked by using `codesign -dvvv bitlitas-wallet-gui.app`
 
-3. `hdiutil create -fs HFS+ -srcfolder monero-gui-v0.X.Y.Z -volname monero-wallet-gui monero-gui-mac-x64-v0.X.Y.Z.dmg`
+3. `hdiutil create -fs HFS+ -srcfolder bitlitas-gui-v0.X.Y.Z -volname bitlitas-wallet-gui bitlitas-gui-mac-x64-v0.X.Y.Z.dmg`
 
-4. `xcrun altool -t osx --file monero-gui-mac-x64-v0.X.Y.Z.dmg --primary-bundle-id org.monero-project.monero-wallet-gui.dmg --notarize-app --username email@address.org`
+4. `xcrun altool -t osx --file bitlitas-gui-mac-x64-v0.X.Y.Z.dmg --primary-bundle-id org.bitlitas-project.bitlitas-wallet-gui.dmg --notarize-app --username email@address.org`
 
 5. `xcrun altool --notarization-info aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeee -u email@address.org`
 
-6. `xcrun stapler staple -v monero-gui-mac-x64-v0.X.Y.Z.dmg`
+6. `xcrun stapler staple -v bitlitas-gui-mac-x64-v0.X.Y.Z.dmg`
