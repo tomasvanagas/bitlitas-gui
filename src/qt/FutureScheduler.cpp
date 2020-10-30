@@ -38,7 +38,7 @@ QPair<bool, QFuture<void>> FutureScheduler::run(std::function<void()> function) 
     });
 }
 
-QPair<bool, QFuture<QJSValueList>> FutureScheduler::run(std::function<QJSValueList() noexcept> function, const QJSValue &callback)
+QPair<bool, QFuture<QJSValueList>> FutureScheduler::run(std::function<QJSValueList()> function, const QJSValue &callback)
 {
     if (!callback.isCallable())
     {
@@ -63,6 +63,11 @@ QPair<bool, QFuture<QJSValueList>> FutureScheduler::run(std::function<QJSValueLi
             return result;
         });
     });
+}
+
+bool FutureScheduler::stopping() const noexcept
+{
+    return Stopping;
 }
 
 bool FutureScheduler::add() noexcept

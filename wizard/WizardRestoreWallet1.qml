@@ -48,8 +48,7 @@ Rectangle {
 
         var valid = false;
         if(wizardController.walletRestoreMode === "keys") {
-            valid = wizardRestoreWallet1.verifyFromKeys();
-            return valid;
+            return wizardWalletInput.verify() && wizardRestoreWallet1.verifyFromKeys();
         } else if(wizardController.walletRestoreMode === "seed") {
             valid = wizardWalletInput.verify();
             if(!valid) return false;
@@ -164,8 +163,8 @@ Rectangle {
             ColumnLayout {
                 // seed textarea
                 visible: wizardController.walletRestoreMode === 'seed'
-                Layout.preferredHeight: 100
                 Layout.fillWidth: true
+                spacing: 10
 
                 Rectangle {
                     color: "transparent"
@@ -213,9 +212,23 @@ Rectangle {
                             font.family: MoneroComponents.Style.fontRegular.name
                             text: qsTr("Enter your 25 (or 24) word mnemonic seed") + translationManager.emptyString
                             color: MoneroComponents.Style.defaultFontColor
-                            visible: !seedInput.text && !parent.focus
+                            visible: !seedInput.text
                         }
                     }
+                }
+
+                MoneroComponents.CheckBox2 {
+                    id: seedOffsetCheckbox
+                    text: qsTr("Seed offset passphrase (optional)") + translationManager.emptyString
+                }
+
+                MoneroComponents.LineEdit {
+                    id: seedOffset
+                    password: true
+                    Layout.fillWidth: true
+                    placeholderFontSize: 16
+                    placeholderText: qsTr("Passphrase") + translationManager.emptyString
+                    visible: seedOffsetCheckbox.checked
                 }
             }
 
@@ -280,8 +293,8 @@ Rectangle {
 
             WizardNav {
                 id: nav
-                progressSteps: 4
-                progress: 1
+                progressSteps: appWindow.walletMode <= 1 ? 3 : 4
+                progress: 0
                 btnNext.enabled: wizardRestoreWallet1.verify();
                 btnPrev.text: qsTr("Back to menu") + translationManager.emptyString
                 onPrevClicked: {
@@ -294,6 +307,7 @@ Rectangle {
                     switch (wizardController.walletRestoreMode) {
                         case 'seed':
                             wizardController.walletOptionsSeed = seedInput.text;
+                            wizardController.walletOptionsSeedOffset = seedOffsetCheckbox.checked ? seedOffset.text : "";
                             break;
                         default: // walletRestoreMode = keys or qr
                             wizardController.walletOptionsRecoverAddress = addressLine.text;
@@ -324,7 +338,12 @@ Rectangle {
         if(previousView.viewName == "wizardHome"){
             // cleanup
             wizardWalletInput.reset();
+            seedRadioButton.checked = true;
+            keysRadioButton.checked = false;
+            qrRadioButton.checked = false;
             seedInput.text = "";
+            seedOffsetCheckbox.checked = false;
+            seedOffset.text = "";
             addressLine.text = "";
             spendKeyLine.text = "";
             viewKeyLine.text = "";

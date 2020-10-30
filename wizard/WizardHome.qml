@@ -58,7 +58,7 @@ Rectangle {
 
             WizardHeader {
                 Layout.bottomMargin: 20
-                title: qsTr("Welcome to Monero.") + translationManager.emptyString
+                title: qsTr("Welcome to Monero") + translationManager.emptyString
                 subtitle: ""
             }
 
@@ -149,12 +149,10 @@ Rectangle {
                 }
 
                 MoneroComponents.StandardButton {
-                    visible: !persistentSettings.customDecorations
                     small: true
                     text: qsTr("Change language") + translationManager.emptyString
 
                     onClicked: {
-                        wizardController.wizardStackView.backTransition = false;
                         appWindow.toggleLanguageView();
                     }
                 }
@@ -193,6 +191,7 @@ Rectangle {
 
                     MoneroComponents.StandardDropdown {
                         id: networkTypeDropdown
+                        currentIndex: persistentSettings.nettype
                         dataModel: networkTypeModel
                         Layout.fillWidth: true
                         Layout.maximumWidth: 180
@@ -223,7 +222,6 @@ Rectangle {
                     validator: IntValidator { bottom: 1 }
                     text: persistentSettings.kdfRounds ? persistentSettings.kdfRounds : "1"
                     onTextChanged: {
-                        console.log('x');
                         kdfRoundsText.text = persistentSettings.kdfRounds = parseInt(kdfRoundsText.text) >= 1 ? parseInt(kdfRoundsText.text) : 1;
                     }
                 }
@@ -244,11 +242,6 @@ Rectangle {
             duration: 200;
             easing.type: Easing.InCubic;
         }
-    }
-
-    Component.onCompleted: {
-        networkTypeDropdown.currentIndex = persistentSettings.nettype;
-        networkTypeDropdown.update();
     }
 
     function onPageCompleted(){

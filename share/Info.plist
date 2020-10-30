@@ -23,8 +23,17 @@
   <key>CFBundleName</key>
   <string>Bitlitas GUI</string>
 
+  <key>NSHumanReadableCopyright</key>
+  <string>Copyright © 2014-2020 The Monero Project</string>
+
   <key>CFBundleIdentifier</key>
   <string>org.bitlitas-project.bitlitas-wallet-gui</string>
+
+  <key>CFBundleVersion</key>
+  <string>@VERSION_LONG@</string>
+
+  <key>CFBundleShortVersionString</key>
+  <string>@VERSION@</string>
 
   <key>NSSupportsAutomaticGraphicsSwitching</key>
   <true/>

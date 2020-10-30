@@ -47,3 +47,26 @@ bool MacOSHelper::isCapsLock()
     return (flags & NSAlphaShiftKeyMask);
 #endif
 }
+
+bool MacOSHelper::openFolderAndSelectItem(const QUrl &path)
+{
+    NSURL *nspath = path.toNSURL();
+    NSArray *fileURLs = [NSArray arrayWithObjects:nspath, nil];
+    [[NSWorkspace sharedWorkspace] activateFileViewerSelectingURLs:fileURLs];
+    return true;
+}
+
+QString MacOSHelper::bundlePath()
+{
+    NSBundle *main = [NSBundle mainBundle];
+    if (!main)
+    {
+        return {};
+    }
+    NSString *bundlePathString = [main bundlePath];
+    if (!bundlePathString)
+    {
+        return {};
+    }
+    return QString::fromCFString(reinterpret_cast<const CFStringRef>(bundlePathString));
+}
