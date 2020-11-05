@@ -185,7 +185,7 @@
     <message>
         <location filename="../components/ContextMenu.qml" line="37"/>
         <source>Paste</source>
-        <translation type="unfinished"></translation>
+        <translation>Įterpti</translation>
     </message>
 </context>
 <context>
@@ -211,17 +211,17 @@
     <message>
         <location filename="../components/DevicePassphraseDialog.qml" line="44"/>
         <source>Hardware wallet</source>
-        <translation type="unfinished"></translation>
+        <translation>Aparatinė piniginė</translation>
     </message>
     <message>
         <location filename="../components/DevicePassphraseDialog.qml" line="45"/>
         <source>Computer</source>
-        <translation type="unfinished"></translation>
+        <translation>Kompiuteris</translation>
     </message>
     <message>
         <location filename="../components/DevicePassphraseDialog.qml" line="67"/>
         <source>Hardware wallet passphrase</source>
-        <translation type="unfinished"></translation>
+        <translation>Aparatinės piniginės slaptafrazė</translation>
     </message>
     <message>
         <location filename="../components/DevicePassphraseDialog.qml" line="68"/>
@@ -354,7 +354,7 @@ It is recommended to enter passphrase on the hardware wallet for better security
     <message>
         <location filename="../pages/History.qml" line="1139"/>
         <source>Address sent to</source>
-        <translation type="unfinished"></translation>
+        <translation>Gavėjo adresas</translation>
     </message>
     <message>
         <location filename="../pages/History.qml" line="1162"/>
@@ -374,32 +374,32 @@ It is recommended to enter passphrase on the hardware wallet for better security
     <message>
         <location filename="../pages/History.qml" line="1323"/>
         <source>Human readable date format</source>
-        <translation type="unfinished"></translation>
+        <translation>Žmogui suprantamas datos formatas</translation>
     </message>
     <message>
         <location filename="../pages/History.qml" line="1329"/>
         <source>Export all history</source>
-        <translation type="unfinished"></translation>
+        <translation>Eksportuoti visą istoriją</translation>
     </message>
     <message>
         <location filename="../pages/History.qml" line="1546"/>
         <source>Set description:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nustatyti aprašymą:</translation>
     </message>
     <message>
         <location filename="../pages/History.qml" line="1549"/>
         <source>Updated description.</source>
-        <translation type="unfinished"></translation>
+        <translation>Atnaujinti aprašymą.</translation>
     </message>
     <message>
         <location filename="../pages/History.qml" line="1579"/>
         <source>No transaction history yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kolkas nėra pavedimų istorijos.</translation>
     </message>
     <message>
         <location filename="../pages/History.qml" line="1581"/>
         <source>No results.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nėra rezultatų.</translation>
     </message>
     <message>
         <location filename="../pages/History.qml" line="1583"/>
@@ -409,12 +409,12 @@ It is recommended to enter passphrase on the hardware wallet for better security
     <message>
         <location filename="../pages/History.qml" line="1601"/>
         <source>Primary address</source>
-        <translation>Pirminis adresas</translation>
+        <translation>Pagrindinis adresas</translation>
     </message>
     <message>
         <location filename="../pages/History.qml" line="1610"/>
         <source>Transaction details</source>
-        <translation type="unfinished"></translation>
+        <translation>Pavedimo duomenys</translation>
     </message>
     <message>
         <location filename="../pages/History.qml" line="1636"/>
@@ -439,7 +439,7 @@ It is recommended to enter passphrase on the hardware wallet for better security
     <message>
         <location filename="../pages/History.qml" line="1650"/>
         <source>Integrated address</source>
-        <translation type="unfinished"></translation>
+        <translation>Integruotas adresas</translation>
     </message>
     <message>
         <location filename="../pages/History.qml" line="1651"/>
@@ -464,7 +464,7 @@ It is recommended to enter passphrase on the hardware wallet for better security
     <message>
         <location filename="../pages/History.qml" line="1671"/>
         <source>Please choose a folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Pasirinkite aplanką</translation>
     </message>
     <message>
         <location filename="../pages/History.qml" line="1681"/>
@@ -489,7 +489,7 @@ It is recommended to enter passphrase on the hardware wallet for better security
     <message>
         <location filename="../pages/History.qml" line="1688"/>
         <source>Error exporting transaction data.</source>
-        <translation type="unfinished"></translation>
+        <translation>Klaida eksportuojant pavedimo detales.</translation>
     </message>
 </context>
 <context>
@@ -520,7 +520,7 @@ It is recommended to enter passphrase on the hardware wallet for better security
     <message>
         <location filename="../pages/Keys.qml" line="106"/>
         <source>Wallet restore height</source>
-        <translation type="unfinished"></translation>
+        <translation>Piniginės atstatymo aukštis</translation>
     </message>
     <message>
         <location filename="../pages/Keys.qml" line="122"/>
@@ -547,7 +547,7 @@ It is recommended to enter passphrase on the hardware wallet for better security
     <message>
         <location filename="../pages/Keys.qml" line="260"/>
         <source>Done</source>
-        <translation type="unfinished"></translation>
+        <translation>Atlikta</translation>
     </message>
     <message>
         <location filename="../pages/Keys.qml" line="281"/>
@@ -582,12 +582,12 @@ It is recommended to enter passphrase on the hardware wallet for better security
     <message>
         <location filename="../pages/Keys.qml" line="134"/>
         <source>Primary address &amp; Keys</source>
-        <translation type="unfinished"></translation>
+        <translation>Pagrindinis adresas ir raktai</translation>
     </message>
     <message>
         <location filename="../pages/Keys.qml" line="149"/>
         <source>Primary address</source>
-        <translation type="unfinished"></translation>
+        <translation>Pagrindinis adresas</translation>
     </message>
     <message>
         <location filename="../pages/Keys.qml" line="167"/>
@@ -610,7 +610,7 @@ It is recommended to enter passphrase on the hardware wallet for better security
     <message>
         <location filename="../components/LanguageSidebar.qml" line="138"/>
         <source>Language changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kalba pakeista.</translation>
     </message>
 </context>
 <context>
@@ -669,7 +669,7 @@ It is recommended to enter passphrase on the hardware wallet for better security
     <message>
         <location filename="../LeftPanel.qml" line="224"/>
         <source>Syncing...</source>
-        <translation type="unfinished"></translation>
+        <translation>Sinchronizuojama...</translation>
     </message>
     <message>
         <location filename="../LeftPanel.qml" line="370"/>
@@ -689,7 +689,7 @@ It is recommended to enter passphrase on the hardware wallet for better security
     <message>
         <location filename="../LeftPanel.qml" line="456"/>
         <source>Transactions</source>
-        <translation type="unfinished">Pavedimai</translation>
+        <translation>Pavedimai</translation>
     </message>
     <message>
         <location filename="../LeftPanel.qml" line="457"/>
@@ -888,22 +888,22 @@ It is recommended to enter passphrase on the hardware wallet for better security
     <message>
         <location filename="../pages/merchant/MerchantTrackingList.qml" line="103"/>
         <source>show</source>
-        <translation type="unfinished"></translation>
+        <translation>rodyti</translation>
     </message>
     <message>
         <location filename="../pages/merchant/MerchantTrackingList.qml" line="103"/>
         <source>hide</source>
-        <translation type="unfinished"></translation>
+        <translation>slėpti</translation>
     </message>
     <message>
         <location filename="../pages/merchant/MerchantTrackingList.qml" line="128"/>
         <source>unconfirmed</source>
-        <translation type="unfinished"></translation>
+        <translation>nepatvirtinta</translation>
     </message>
     <message>
         <location filename="../pages/merchant/MerchantTrackingList.qml" line="163"/>
         <source>Awaiting in txpool</source>
-        <translation type="unfinished"></translation>
+        <translation>Laukiama txpool</translation>
     </message>
     <message>
         <location filename="../pages/merchant/MerchantTrackingList.qml" line="167"/>
@@ -954,27 +954,27 @@ Mining also gives you a small chance to earn some Monero. Your computer will cre
     <message>
         <location filename="../pages/Mining.qml" line="118"/>
         <source>Max # of CPU threads available for mining: </source>
-        <translation type="unfinished"></translation>
+        <translation>Maksimaliai galimi CPU branduoliai prieinami kasimui #: </translation>
     </message>
     <message>
         <location filename="../pages/Mining.qml" line="129"/>
         <source>Use recommended # of threads</source>
-        <translation type="unfinished"></translation>
+        <translation>Naudoti rekomenduojamu # branduolius</translation>
     </message>
     <message>
         <location filename="../pages/Mining.qml" line="133"/>
         <source>Set to use recommended # of threads</source>
-        <translation type="unfinished"></translation>
+        <translation>Nustatyti naudoti rekomenduojamus # branduolius</translation>
     </message>
     <message>
         <location filename="../pages/Mining.qml" line="140"/>
         <source>Use all threads</source>
-        <translation type="unfinished"></translation>
+        <translation>Naudoti visus branduolius</translation>
     </message>
     <message>
         <location filename="../pages/Mining.qml" line="144"/>
         <source>Set to use all threads</source>
-        <translation type="unfinished"></translation>
+        <translation>Nustatyti naudoti visus branduolius</translation>
     </message>
     <message>
         <location filename="../pages/Mining.qml" line="155"/>
@@ -1019,17 +1019,17 @@ Mining also gives you a small chance to earn some Monero. Your computer will cre
     <message>
         <location filename="../pages/Mining.qml" line="230"/>
         <source>Status</source>
-        <translation type="unfinished"></translation>
+        <translation>Statusas</translation>
     </message>
     <message>
         <location filename="../pages/Mining.qml" line="256"/>
         <source>Mining temporarily suspended.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kasyba laikinai sustabdyta.</translation>
     </message>
     <message>
         <location filename="../pages/Mining.qml" line="265"/>
         <source>Mining at %1 H/s. It gives you a 1 in %2 daily chance of finding a block.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kasama %1 H/s greičiu. Tai suteikia jums vieną iš %2 šansų rasti bloką per dieną.</translation>
     </message>
     <message>
         <location filename="../pages/Mining.qml" line="242"/>
@@ -1106,7 +1106,7 @@ Mining also gives you a small chance to earn some Monero. Your computer will cre
     <message>
         <location filename="../components/NetworkStatusItem.qml" line="57"/>
         <source>Connecting</source>
-        <translation type="unfinished"></translation>
+        <translation>Jungiamasi</translation>
     </message>
     <message>
         <location filename="../components/NetworkStatusItem.qml" line="59"/>
@@ -1121,17 +1121,17 @@ Mining also gives you a small chance to earn some Monero. Your computer will cre
     <message>
         <location filename="../components/NetworkStatusItem.qml" line="179"/>
         <source>Successfully switched to another public node</source>
-        <translation type="unfinished"></translation>
+        <translation>Sėkmingai perjungta į kitą viešąjį mazgą</translation>
     </message>
     <message>
         <location filename="../components/NetworkStatusItem.qml" line="182"/>
         <source>Failed to switch public node</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepavyko perjungti į kitą viešąjį mazgą</translation>
     </message>
     <message>
         <location filename="../components/NetworkStatusItem.qml" line="192"/>
         <source>Switching to another public node</source>
-        <translation type="unfinished"></translation>
+        <translation>Perjungiama į kitą viešąjį mazgą</translation>
     </message>
 </context>
 <context>
@@ -1139,17 +1139,17 @@ Mining also gives you a small chance to earn some Monero. Your computer will cre
     <message>
         <location filename="../components/PasswordDialog.qml" line="159"/>
         <source>Please enter new wallet password</source>
-        <translation type="unfinished"></translation>
+        <translation>Įveskitenaują piniginės slaptažodį</translation>
     </message>
     <message>
         <location filename="../components/PasswordDialog.qml" line="161"/>
         <source>wallet password</source>
-        <translation type="unfinished"></translation>
+        <translation>piniginės slaptažodis</translation>
     </message>
     <message>
         <location filename="../components/PasswordDialog.qml" line="161"/>
         <source>wallet device passphrase</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">piniginės įrenginio slaptafrazė</translation>
     </message>
     <message>
         <location filename="../components/PasswordDialog.qml" line="162"/>
@@ -1344,12 +1344,12 @@ You can enter a block height or a date (YYYY-MM-DD):</source>
     <message>
         <location filename="../pages/settings/SettingsInfo.qml" line="176"/>
         <source>Wallet restore height: </source>
-        <translation type="unfinished"></translation>
+        <translation>Piniginės atstatymo aukštis: </translation>
     </message>
     <message>
         <location filename="../pages/settings/SettingsInfo.qml" line="186"/>
         <source>Change</source>
-        <translation type="unfinished"></translation>
+        <translation>Keisti</translation>
     </message>
     <message>
         <location filename="../pages/settings/SettingsInfo.qml" line="208"/>
@@ -1383,7 +1383,7 @@ Sena piniginės talpyklos rinkmena bus pervadinta ir vėliau galės būti atstat
     <message>
         <location filename="../pages/settings/SettingsInfo.qml" line="338"/>
         <source>Graphics mode: </source>
-        <translation type="unfinished"></translation>
+        <translation>Grafikos režimas: </translation>
     </message>
     <message>
         <location filename="../pages/settings/SettingsInfo.qml" line="372"/>
@@ -1413,7 +1413,7 @@ Sena piniginės talpyklos rinkmena bus pervadinta ir vėliau galės būti atstat
     <message>
         <location filename="../pages/settings/SettingsInfo.qml" line="414"/>
         <source>Donate to Monero</source>
-        <translation type="unfinished"></translation>
+        <translation>Paaukokite Bitlitas</translation>
     </message>
 </context>
 <context>
@@ -1461,22 +1461,22 @@ Sena piniginės talpyklos rinkmena bus pervadinta ir vėliau galės būti atstat
     <message>
         <location filename="../pages/settings/SettingsLayout.qml" line="126"/>
         <source>Every</source>
-        <translation type="unfinished"></translation>
+        <translation>Kiekvieną</translation>
     </message>
     <message>
         <location filename="../pages/settings/SettingsLayout.qml" line="126"/>
         <source>minute(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>minutė(s)</translation>
     </message>
     <message>
         <location filename="../pages/settings/SettingsLayout.qml" line="147"/>
         <source>minutes</source>
-        <translation type="unfinished">minutės</translation>
+        <translation>minutės</translation>
     </message>
     <message>
         <location filename="../pages/settings/SettingsLayout.qml" line="147"/>
         <source>minute</source>
-        <translation type="unfinished">minutė</translation>
+        <translation>minutė</translation>
     </message>
     <message>
         <location filename="../pages/settings/SettingsLayout.qml" line="148"/>
@@ -1496,7 +1496,7 @@ Sena piniginės talpyklos rinkmena bus pervadinta ir vėliau galės būti atstat
     <message>
         <location filename="../pages/settings/SettingsLayout.qml" line="207"/>
         <source>Currency</source>
-        <translation type="unfinished"></translation>
+        <translation>Valiuta</translation>
     </message>
     <message>
         <location filename="../pages/settings/SettingsLayout.qml" line="236"/>
@@ -1516,7 +1516,7 @@ Sena piniginės talpyklos rinkmena bus pervadinta ir vėliau galės būti atstat
     <message>
         <location filename="../pages/settings/SettingsLayout.qml" line="263"/>
         <source>remote node connections, </source>
-        <translation type="unfinished"></translation>
+        <translation>nuotolinio mazgo jungtys, </translation>
     </message>
     <message>
         <location filename="../pages/settings/SettingsLayout.qml" line="264"/>
@@ -1526,17 +1526,17 @@ Sena piniginės talpyklos rinkmena bus pervadinta ir vėliau galės būti atstat
     <message>
         <location filename="../pages/settings/SettingsLayout.qml" line="276"/>
         <source>IP address</source>
-        <translation type="unfinished"></translation>
+        <translation>IP adresas</translation>
     </message>
     <message>
         <location filename="../pages/settings/SettingsLayout.qml" line="277"/>
         <source>Port</source>
-        <translation type="unfinished">Prievadas</translation>
+        <translation>Prievadas</translation>
     </message>
     <message>
         <location filename="../pages/settings/SettingsLayout.qml" line="289"/>
         <source>Change language</source>
-        <translation type="unfinished"></translation>
+        <translation>Keisti kalbą</translation>
     </message>
 </context>
 <context>
@@ -1559,7 +1559,7 @@ Sena piniginės talpyklos rinkmena bus pervadinta ir vėliau galės būti atstat
     <message>
         <location filename="../pages/settings/SettingsLog.qml" line="242"/>
         <source>Failed to send command</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepavyko išsiųsti komandos</translation>
     </message>
 </context>
 <context>
@@ -1653,12 +1653,12 @@ Sena piniginės talpyklos rinkmena bus pervadinta ir vėliau galės būti atstat
     <message>
         <location filename="../pages/settings/SettingsNode.qml" line="368"/>
         <source>Change</source>
-        <translation type="unfinished"></translation>
+        <translation>Keisti</translation>
     </message>
     <message>
         <location filename="../pages/settings/SettingsNode.qml" line="369"/>
         <source>Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>Atstatyti</translation>
     </message>
     <message>
         <location filename="../pages/settings/SettingsNode.qml" line="371"/>
@@ -2220,7 +2220,7 @@ You can change the password in the wallet settings.</source>
     <message>
         <location filename="../pages/Transfer.qml" line="463"/>
         <source>64 hexadecimal characters</source>
-        <translation type="unfinished"></translation>
+        <translation>64 šešioliktainiai ženklai</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="434"/>
@@ -2230,7 +2230,7 @@ You can change the password in the wallet settings.</source>
     <message>
         <location filename="../pages/Transfer.qml" line="83"/>
         <source>Start daemon</source>
-        <translation type="unfinished"></translation>
+        <translation>Paleisti jungtį</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="283"/>
@@ -2240,7 +2240,7 @@ You can change the password in the wallet settings.</source>
     <message>
         <location filename="../pages/Transfer.qml" line="283"/>
         <source>Change account</source>
-        <translation type="unfinished"></translation>
+        <translation>Keisti paskyrą</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="176"/>
@@ -2266,12 +2266,12 @@ You can change the password in the wallet settings.</source>
     <message>
         <location filename="../pages/Transfer.qml" line="782"/>
         <source>Waiting on daemon synchronization to finish.</source>
-        <translation type="unfinished"></translation>
+        <translation>Laukiama jungties sinchronizacijos pabaigos.</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="65"/>
         <source>Amount is more than unlocked balance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Suma didesnė nei disponuojamas likutis.</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="623"/>
@@ -2283,17 +2283,17 @@ You can change the password in the wallet settings.</source>
     <message>
         <location filename="../pages/Transfer.qml" line="72"/>
         <source>Address is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Netinkamas adresas.</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="77"/>
         <source>Enter an amount.</source>
-        <translation type="unfinished"></translation>
+        <translation>Įveskite sumą.</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="162"/>
         <source>Spendable funds: %1 XMR. Please wait ~%2 minutes for your whole balance to become spendable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Disponuojamos lėšos: %1 LTL. Palaukite ~%2 minutes, kol visas likutis taps disponuojamu.</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="354"/>
@@ -2323,12 +2323,12 @@ You can change the password in the wallet settings.</source>
     <message>
         <location filename="../pages/Transfer.qml" line="424"/>
         <source>Add description</source>
-        <translation type="unfinished"></translation>
+        <translation>Pridėti aprašymą</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="451"/>
         <source>Add payment ID</source>
-        <translation type="unfinished"></translation>
+        <translation>Pridėti mokėjimo ID</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="476"/>
@@ -2343,17 +2343,17 @@ You can change the password in the wallet settings.</source>
     <message>
         <location filename="../pages/Transfer.qml" line="537"/>
         <source>Key images</source>
-        <translation type="unfinished"></translation>
+        <translation>Rakto vaizdai</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="538"/>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>Eksportuoti</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="544"/>
         <source>Import</source>
-        <translation type="unfinished"></translation>
+        <translation>Importuoti</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="550"/>
@@ -2378,22 +2378,22 @@ You can change the password in the wallet settings.</source>
     <message>
         <location filename="../pages/Transfer.qml" line="566"/>
         <source>Offline transaction signing</source>
-        <translation type="unfinished"></translation>
+        <translation>Pavedimo pasirašymas neprisijungus</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="567"/>
         <source>Create</source>
-        <translation type="unfinished"></translation>
+        <translation>Sukurti</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="578"/>
         <source>Sign (offline)</source>
-        <translation type="unfinished"></translation>
+        <translation>Pasirašyti (neprisijungus)</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="584"/>
         <source>Submit</source>
-        <translation type="unfinished"></translation>
+        <translation>Pateikti</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="590"/>
@@ -2517,7 +2517,7 @@ Ringsize: </source>
     <message>
         <location filename="../pages/Transfer.qml" line="771"/>
         <source>Wallet is connecting to daemon.</source>
-        <translation type="unfinished"></translation>
+        <translation>Piniginė jungiasi prie jungties.</translation>
     </message>
     <message>
         <location filename="../pages/Transfer.qml" line="777"/>
@@ -2645,12 +2645,12 @@ Jei naudojate &quot;Išleidimo įrodymas&quot;, jums nereikia nurodyti gavėjo a
     <message>
         <location filename="../components/UpdateDialog.qml" line="102"/>
         <source>Downloading</source>
-        <translation type="unfinished"></translation>
+        <translation>Atsisiunčiama</translation>
     </message>
     <message>
         <location filename="../components/UpdateDialog.qml" line="107"/>
         <source>Update downloaded, signature verified</source>
-        <translation type="unfinished"></translation>
+        <translation>Atnaujinimas atsisiųstas, parašas patvirtintas</translation>
     </message>
     <message>
         <location filename="../components/UpdateDialog.qml" line="109"/>
@@ -2670,42 +2670,42 @@ Jei naudojate &quot;Išleidimo įrodymas&quot;, jums nereikia nurodyti gavėjo a
     <message>
         <location filename="../components/UpdateDialog.qml" line="142"/>
         <source>Download later</source>
-        <translation type="unfinished"></translation>
+        <translation>Atsiųsti vėliau</translation>
     </message>
     <message>
         <location filename="../components/UpdateDialog.qml" line="155"/>
         <source>Retry</source>
-        <translation type="unfinished"></translation>
+        <translation>Bandyti dar kartą</translation>
     </message>
     <message>
         <location filename="../components/UpdateDialog.qml" line="155"/>
         <source>Download</source>
-        <translation type="unfinished"></translation>
+        <translation>Atsiųsti</translation>
     </message>
     <message>
         <location filename="../components/UpdateDialog.qml" line="164"/>
         <source>Download failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Atsiuntimas nepavyko</translation>
     </message>
     <message>
         <location filename="../components/UpdateDialog.qml" line="170"/>
         <source>Failed to start download</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepavyko pradėti atsiuntimo</translation>
     </message>
     <message>
         <location filename="../components/UpdateDialog.qml" line="181"/>
         <source>Save as</source>
-        <translation type="unfinished"></translation>
+        <translation>Išsaugoti kaip</translation>
     </message>
     <message>
         <location filename="../components/UpdateDialog.qml" line="191"/>
         <source>Save operation failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepavyko išsaugoti</translation>
     </message>
     <message>
         <location filename="../components/UpdateDialog.qml" line="194"/>
         <source>Save to file</source>
-        <translation type="unfinished"></translation>
+        <translation>Išsaugoti į rinkmeną</translation>
     </message>
 </context>
 <context>
@@ -2776,7 +2776,7 @@ Jei naudojate &quot;Išleidimo įrodymas&quot;, jums nereikia nurodyti gavėjo a
     <message>
         <location filename="../wizard/WizardAskPassword.qml" line="42"/>
         <source>Strength: </source>
-        <translation type="unfinished"></translation>
+        <translation>Sudėtingumas: </translation>
     </message>
     <message>
         <location filename="../wizard/WizardAskPassword.qml" line="53"/>
@@ -2807,22 +2807,22 @@ Jei naudojate &quot;Išleidimo įrodymas&quot;, jums nereikia nurodyti gavėjo a
     <message>
         <location filename="../wizard/WizardAskPassword.qml" line="86"/>
         <source>25 word mnemonic seed</source>
-        <translation type="unfinished"></translation>
+        <translation>25 žodžių paslaptis</translation>
     </message>
     <message>
         <location filename="../wizard/WizardAskPassword.qml" line="86"/>
         <source>hardware wallet</source>
-        <translation type="unfinished"></translation>
+        <translation>aparatinė piniginė</translation>
     </message>
     <message>
         <location filename="../wizard/WizardAskPassword.qml" line="90"/>
         <source>Enter a strong password</source>
-        <translation type="unfinished"></translation>
+        <translation>Įveskite sudėtingą slaptažodį</translation>
     </message>
     <message>
         <location filename="../wizard/WizardAskPassword.qml" line="90"/>
         <source>Using letters, numbers, and/or symbols</source>
-        <translation type="unfinished"></translation>
+        <translation>Naudojant raides, skaičius ir (arba) simbolius</translation>
     </message>
     <message>
         <location filename="../wizard/WizardAskPassword.qml" line="148"/>
@@ -2832,7 +2832,7 @@ Jei naudojate &quot;Išleidimo įrodymas&quot;, jums nereikia nurodyti gavėjo a
     <message>
         <location filename="../wizard/WizardAskPassword.qml" line="161"/>
         <source>Password (confirm)</source>
-        <translation type="unfinished"></translation>
+        <translation>Slaptažodis (patvirtinti)</translation>
     </message>
 </context>
 <context>
@@ -2845,17 +2845,17 @@ Jei naudojate &quot;Išleidimo įrodymas&quot;, jums nereikia nurodyti gavėjo a
     <message>
         <location filename="../wizard/WizardController.qml" line="355"/>
         <source>Failed to store the wallet</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepavyko išsaugoti piniginės</translation>
     </message>
     <message>
         <location filename="../wizard/WizardController.qml" line="439"/>
         <source>Please proceed to the device...</source>
-        <translation type="unfinished"></translation>
+        <translation>Pereikite prie įrenginio...</translation>
     </message>
     <message>
         <location filename="../wizard/WizardController.qml" line="443"/>
         <source>Creating wallet from device...</source>
-        <translation type="unfinished"></translation>
+        <translation>Kuriama piniginę iš įrenginio...</translation>
     </message>
     <message>
         <location filename="../wizard/WizardController.qml" line="444"/>
@@ -2881,12 +2881,12 @@ your input may be required.</source>
     <message>
         <location filename="../wizard/WizardCreateDevice1.qml" line="74"/>
         <source>Using a hardware device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aparatinės įrangos naudojimas.</translation>
     </message>
     <message>
         <location filename="../wizard/WizardCreateDevice1.qml" line="88"/>
         <source>Create a new wallet from device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sukurti naują piniginę iš įrenginio.</translation>
     </message>
     <message>
         <location filename="../wizard/WizardCreateDevice1.qml" line="101"/>
@@ -2896,7 +2896,7 @@ your input may be required.</source>
     <message>
         <location filename="../wizard/WizardCreateDevice1.qml" line="120"/>
         <source>Wallet creation date as `YYYY-MM-DD` or restore height</source>
-        <translation type="unfinished"></translation>
+        <translation>Piniginės sukūrimo data „MMMM-MM-DD“ formatu arba atstatymo aukštis</translation>
     </message>
     <message>
         <location filename="../wizard/WizardCreateDevice1.qml" line="123"/>
@@ -2922,7 +2922,7 @@ your input may be required.</source>
     <message>
         <location filename="../wizard/WizardCreateDevice1.qml" line="175"/>
         <source>Back to menu</source>
-        <translation>Atgal į meniu</translation>
+        <translation>Grįžti į meniu</translation>
     </message>
     <message>
         <location filename="../wizard/WizardCreateDevice1.qml" line="176"/>
@@ -2955,7 +2955,7 @@ your input may be required.</source>
     <message>
         <location filename="../wizard/WizardCreateWallet1.qml" line="152"/>
         <source>Wallet restore height</source>
-        <translation type="unfinished"></translation>
+        <translation>Piniginės atstatymo aukštis</translation>
     </message>
     <message>
         <location filename="../wizard/WizardCreateWallet1.qml" line="187"/>
@@ -2965,7 +2965,7 @@ your input may be required.</source>
     <message>
         <location filename="../wizard/WizardCreateWallet1.qml" line="195"/>
         <source>Back to menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Grįžti į meniu</translation>
     </message>
 </context>
 <context>
@@ -2986,7 +2986,7 @@ your input may be required.</source>
     <message>
         <location filename="../wizard/WizardCreateWallet4.qml" line="60"/>
         <source>You&apos;re all set up!</source>
-        <translation type="unfinished"></translation>
+        <translation>Viskas paruošta!</translation>
     </message>
     <message>
         <location filename="../wizard/WizardCreateWallet4.qml" line="61"/>
@@ -3220,7 +3220,7 @@ your input may be required.</source>
     <message>
         <location filename="../wizard/WizardModeSelection.qml" line="141"/>
         <source>Back to menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Grįžti į meniu</translation>
     </message>
 </context>
 <context>
@@ -3246,12 +3246,12 @@ your input may be required.</source>
     <message>
         <location filename="../wizard/WizardOpenWallet1.qml" line="73"/>
         <source>Import an existing .keys wallet file from your computer.</source>
-        <translation type="unfinished"></translation>
+        <translation>Importuti esamą .keys piniginės failą iš savo kompiuterio.</translation>
     </message>
     <message>
         <location filename="../wizard/WizardOpenWallet1.qml" line="85"/>
         <source>Recently opened</source>
-        <translation type="unfinished"></translation>
+        <translation>Neseniai atidaryta</translation>
     </message>
     <message>
         <location filename="../wizard/WizardOpenWallet1.qml" line="136"/>
@@ -3271,12 +3271,12 @@ your input may be required.</source>
     <message>
         <location filename="../wizard/WizardOpenWallet1.qml" line="288"/>
         <source>Browse filesystem</source>
-        <translation type="unfinished"></translation>
+        <translation>Naršyti failų sistemą</translation>
     </message>
     <message>
         <location filename="../wizard/WizardOpenWallet1.qml" line="287"/>
         <source>Back to menu</source>
-        <translation>Atgal į meniu</translation>
+        <translation>Grįžti į meniu</translation>
     </message>
 </context>
 <context>
@@ -3304,7 +3304,7 @@ your input may be required.</source>
     <message>
         <location filename="../wizard/WizardRestoreWallet1.qml" line="149"/>
         <source>Restore from QR Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Atstatyti iš QR kodo</translation>
     </message>
     <message>
         <location filename="../wizard/WizardRestoreWallet1.qml" line="214"/>
@@ -3319,7 +3319,7 @@ your input may be required.</source>
     <message>
         <location filename="../wizard/WizardRestoreWallet1.qml" line="231"/>
         <source>Passphrase</source>
-        <translation type="unfinished"></translation>
+        <translation>Slaptafrazė</translation>
     </message>
     <message>
         <location filename="../wizard/WizardRestoreWallet1.qml" line="241"/>
@@ -3339,7 +3339,7 @@ your input may be required.</source>
     <message>
         <location filename="../wizard/WizardRestoreWallet1.qml" line="276"/>
         <source>Wallet creation date as `YYYY-MM-DD` or restore height</source>
-        <translation type="unfinished"></translation>
+        <translation>Piniginės sukūrimo data „MMMM-MM-DD“ formatu arba atstatymo aukštis</translation>
     </message>
     <message>
         <location filename="../wizard/WizardRestoreWallet1.qml" line="279"/>
@@ -3349,7 +3349,7 @@ your input may be required.</source>
     <message>
         <location filename="../wizard/WizardRestoreWallet1.qml" line="300"/>
         <source>Back to menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Grįžti į meniu</translation>
     </message>
 </context>
 <context>
@@ -3372,7 +3372,7 @@ If you don&apos;t have the option to run your own node, there&apos;s an option t
     <message>
         <location filename="../wizard/WizardRestoreWallet4.qml" line="60"/>
         <source>You&apos;re all set up!</source>
-        <translation type="unfinished"></translation>
+        <translation>Viskas paruošta!</translation>
     </message>
     <message>
         <location filename="../wizard/WizardRestoreWallet4.qml" line="61"/>
@@ -3556,7 +3556,7 @@ Rinkliava: </translation>
     <message>
         <location filename="../main.qml" line="512"/>
         <source>Please proceed to the device...</source>
-        <translation type="unfinished"></translation>
+        <translation>Pereikite prie įrenginio...</translation>
     </message>
     <message>
         <location filename="../main.qml" line="524"/>
@@ -3567,7 +3567,7 @@ Rinkliava: </translation>
         <location filename="../main.qml" line="539"/>
         <location filename="../main.qml" line="546"/>
         <source>Repairing incompatible wallet cache. Resyncing wallet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Taisoma nesuderinama piniginės talpykla. Iš naujo sinchronizuojama piniginė.</translation>
     </message>
     <message>
         <location filename="../main.qml" line="671"/>
@@ -3645,7 +3645,7 @@ your input may be required.</source>
     <message>
         <location filename="../main.qml" line="1024"/>
         <source>Failed to store the wallet</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepavyko išsaugoti piniginės</translation>
     </message>
     <message>
         <location filename="../main.qml" line="1054"/>
@@ -3685,12 +3685,12 @@ your input may be required.</source>
     <message>
         <location filename="../main.qml" line="1496"/>
         <source>Save transaction file</source>
-        <translation type="unfinished"></translation>
+        <translation>Išsaugoti pavedimo rinkmeną</translation>
     </message>
     <message>
         <location filename="../main.qml" line="1496"/>
         <source>Send transaction</source>
-        <translation type="unfinished"></translation>
+        <translation>Siųsti pavedimą</translation>
     </message>
     <message>
         <location filename="../main.qml" line="1543"/>
@@ -3730,37 +3730,37 @@ your input may be required.</source>
     <message>
         <location filename="../main.qml" line="1682"/>
         <source>Primary account</source>
-        <translation type="unfinished"></translation>
+        <translation>Pagrindinė paskyra</translation>
     </message>
     <message>
         <location filename="../main.qml" line="1893"/>
         <source>Autosaved the wallet</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatiškai išsaugojo piniginę</translation>
     </message>
     <message>
         <location filename="../main.qml" line="1895"/>
         <source>Failed to autosave the wallet</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepavyko automatiškai išsaugoti piniginės</translation>
     </message>
     <message>
         <location filename="../main.qml" line="2010"/>
         <source>Local node is running</source>
-        <translation type="unfinished"></translation>
+        <translation>Vietinis mazgas paleistas</translation>
     </message>
     <message>
         <location filename="../main.qml" line="2011"/>
         <source>Do you want to stop local node or keep it running in the background?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ar norite sustabdyti vietinį mazgą, ar palikti jį veikti fone?</translation>
     </message>
     <message>
         <location filename="../main.qml" line="2013"/>
         <source>Force stop</source>
-        <translation type="unfinished"></translation>
+        <translation>Priverstinai sustabdyti</translation>
     </message>
     <message>
         <location filename="../main.qml" line="2014"/>
         <source>Keep it running</source>
-        <translation type="unfinished"></translation>
+        <translation>Palikti palestą</translation>
     </message>
     <message>
         <location filename="../main.qml" line="2034"/>
@@ -3770,7 +3770,7 @@ your input may be required.</source>
     <message>
         <location filename="../main.qml" line="2049"/>
         <source>Checking local node status...</source>
-        <translation type="unfinished"></translation>
+        <translation>Tikrinama vietinio mazgo būsena...</translation>
     </message>
     <message>
         <location filename="../main.qml" line="886"/>
