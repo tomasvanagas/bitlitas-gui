@@ -10,7 +10,7 @@ AppName=Bitlitas GUI Wallet
 ; With a different "AppName" InnoSetup would treat a mere update as a completely new application and thus mess up
 
 ;AppVersion={#GuiVersion}
-AppVersion=v0.17.1.1
+AppVersion=v0.17.2.2
 VersionInfoVersion={#GuiVersion}
 DefaultDirName={commonpf}\Bitlitas GUI Wallet
 DefaultGroupName=Bitlitas GUI Wallet
@@ -145,9 +145,6 @@ Source: "bin\QtQml\*"; DestDir: "{app}\QtQml"; Flags: recursesubdirs ignoreversi
 ; Qt Quick files
 Source: "bin\QtQuick\*"; DestDir: "{app}\QtQuick"; Flags: recursesubdirs ignoreversion
 Source: "bin\QtQuick.2\*"; DestDir: "{app}\QtQuick.2"; Flags: recursesubdirs ignoreversion
-
-; Use a scale factor of 2 for Qt for high-DPI systems, as long as Qt does not handle some such systems adequately
-Source: "bin\start-high-dpi.bat"; DestDir: "{app}"; Flags: ignoreversion
 
 ; Mesa, open-source OpenGL implementation; part of "low-level graphics" support
 Source: "bin\opengl32sw.dll"; DestDir: "{app}"; Flags: ignoreversion
