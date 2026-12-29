@@ -113,7 +113,9 @@ target_compile_definitions(bitlitas-wallet-gui
     ${Qt5Qml_DEFINITIONS}
 )
 
-if(APPLE)
+# ICU is only needed because Homebrew's Boost is built against it. The Boost that
+# "depends" builds (cross-compilation) is built without ICU.
+if(APPLE AND NOT DEPENDS)
     if(NOT ICU_ROOT)
         execute_process(COMMAND brew --prefix icu4c OUTPUT_VARIABLE ICU_ROOT OUTPUT_STRIP_TRAILING_WHITESPACE)
     endif()

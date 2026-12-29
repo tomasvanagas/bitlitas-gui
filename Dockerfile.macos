@@ -1,0 +1,129 @@
+# Build environment for cross-compiling the macOS GUI wallet (Intel x86_64) on Linux.
+#
+#   docker build --tag bitlitas:build-env-macos --build-arg THREADS=4 --file Dockerfile.macos .
+#   docker run --rm -v <BITLITAS_GUI_DIR_FULL_PATH>:/bitlitas-gui -e THREADS=4 bitlitas:build-env-macos
+#
+# The app is placed in build/x86_64-apple-darwin11/release/bin/bitlitas-wallet-gui.app,
+# with a zip of it next to it. The build steps themselves are in
+# installers/mac/build-in-docker.sh, which the container runs from the mounted source.
+#
+# What the image holds:
+#  - the cross toolchain (clang, cctools), the Apple SDK and the libraries the Bitlitas
+#    core needs, all built by the "depends" system of the Monero release the core is based on
+#  - the official Qt 5.15.2 frameworks for macOS, and the matching Qt tools for Linux
+#    (moc, rcc, uic, lrelease), because those have to run on the build machine
+#  - libgpg-error and libgcrypt for macOS
+
+FROM ubuntu:20.04
+
+ARG THREADS=1
+ARG HOST=x86_64-apple-darwin11
+ARG QT_REPO=https://download.qt.io/online/qtsdkrepository
+ARG QT_BUILD=5.15.2-0-202011130601
+ENV SOURCE_DATE_EPOCH=1397818193
+ENV MAC_HOST=${HOST}
+ENV MAC_PREFIX=/depends/${HOST}
+
+RUN apt update && \
+    DEBIAN_FRONTEND=noninteractive apt install -y automake autotools-dev bsdmainutils build-essential bzip2 \
+    ca-certificates ccache cmake curl gettext git gperf imagemagick libbz2-dev libcap-dev libglib2.0-0 \
+    librsvg2-bin libtiff-tools libtinfo5 libtool libz-dev p7zip-full pkg-config python-dev python3 \
+    python3-setuptools-git wget xz-utils zip && \
+    rm -rf /var/lib/apt/lists/*
+
+# The "depends" tree of Monero v0.18.3.1, the release the Bitlitas core is based on.
+# Two recipes are adjusted: libsodium 1.0.18 has left download.libsodium.org (the same
+# archive, checked against the same checksum, is on its GitHub releases), and Boost.Atomic
+# is added because the GUI's deploy rules look for it on macOS.
+RUN git clone -b v0.18.3.1 --depth 1 https://github.com/monero-project/monero && \
+    cd monero && \
+    git reset --hard 2656cdf5056c07684741c4425a051760b97025b0 && \
+    cp -a contrib/depends / && \
+    cd .. && \
+    rm -rf monero && \
+    sed -i "s|https://download.libsodium.org/libsodium/releases/|https://github.com/jedisct1/libsodium/releases/download/1.0.18-RELEASE|" /depends/packages/sodium.mk && \
+    grep -q "jedisct1/libsodium" /depends/packages/sodium.mk && \
+    sed -i "s|_config_libraries=chrono,|_config_libraries=atomic,chrono,|" /depends/packages/boost.mk && \
+    grep -q "_config_libraries=atomic," /depends/packages/boost.mk
+
+RUN make -j$THREADS -C /depends HOST=${HOST} NO_QT=1
+
+# The toolchain file written by depends asks for a fully static build and for macOS 10.8.
+# Qt for macOS comes as dynamic frameworks and needs macOS 10.13 or later.
+RUN sed -i -e "s|^SET(STATIC ON)|SET(STATIC OFF)|" \
+        -e "s|SET(CMAKE_OSX_DEPLOYMENT_TARGET \"10.08\")|SET(CMAKE_OSX_DEPLOYMENT_TARGET \"10.13\")|" \
+        ${MAC_PREFIX}/share/toolchain.cmake && \
+    grep -q "^SET(STATIC OFF)" ${MAC_PREFIX}/share/toolchain.cmake && \
+    grep -q "CMAKE_OSX_DEPLOYMENT_TARGET \"10.13\"" ${MAC_PREFIX}/share/toolchain.cmake
+
+# Qt 5.15.2 as published by the Qt Project: the macOS frameworks go into the depends
+# prefix, where CMake and pkg-config look for the target's libraries. The tools that
+# run during the build (moc, rcc, uic, lrelease) are taken from the Linux package of
+# the same version and put in place of the macOS ones.
+RUN mkdir /qt && cd /qt && \
+    M=-MacOS-MacOS_10_13-Clang-MacOS-MacOS_10_13-X86_64.7z && \
+    L=-Linux-RHEL_7_6-GCC-Linux-RHEL_7_6-X86_64.7z && \
+    for m in qtbase qtdeclarative qtgraphicaleffects qtimageformats qtmacextras qtmultimedia qtquickcontrols qtquickcontrols2 qtsvg qtxmlpatterns; do \
+        wget -q ${QT_REPO}/mac_x64/desktop/qt5_5152/qt.qt5.5152.clang_64/${QT_BUILD}$m$M || exit 1; \
+    done && \
+    for m in qtbase$L qttools$L icu-linux-Rhel7.2-x64.7z; do \
+        wget -q ${QT_REPO}/linux_x64/desktop/qt5_5152/qt.qt5.5152.gcc_64/${QT_BUILD}$m || exit 1; \
+    done && \
+    echo "a6b225c8ae4eed1b5de1109b27c9c85ea779f56cdeea44ec48d136f32370c6e3  ${QT_BUILD}qtbase$M" > SHA256SUMS && \
+    echo "4612ff09785bce40ac24f8a1ca699b2c159494dd016ae2bea60dee37af07913c  ${QT_BUILD}qtdeclarative$M" >> SHA256SUMS && \
+    echo "688ad0d7c22b8578995a38379691196e3d5d54501d35b75a8232dfb86d196f6c  ${QT_BUILD}qtgraphicaleffects$M" >> SHA256SUMS && \
+    echo "3f2fd3a0d244b7eea8737fedb8fa2ee5d9b037b92d0584b098bb9bf504810476  ${QT_BUILD}qtimageformats$M" >> SHA256SUMS && \
+    echo "cf577c2c1b2a905a1e54fae65d1fe786dfd9d27541ee7542aa3e5ccbd04b8dfd  ${QT_BUILD}qtmacextras$M" >> SHA256SUMS && \
+    echo "66863cf75db113584769c5244f71b38c36dde47d4a0a6b24462140bcf8c09095  ${QT_BUILD}qtmultimedia$M" >> SHA256SUMS && \
+    echo "0e57ba2bc6185316c58a507a8fc53de96687b69bc7d9d851f201d64c8e8a2662  ${QT_BUILD}qtquickcontrols$M" >> SHA256SUMS && \
+    echo "1286a0a33d53988039700caeb20cd7dfeb7b1fc3cd1494e5a34c701cece508af  ${QT_BUILD}qtquickcontrols2$M" >> SHA256SUMS && \
+    echo "94f1c25eba441c97870597140c9b5db7e8b6d75865875be6ceca929ebd44c2f8  ${QT_BUILD}qtsvg$M" >> SHA256SUMS && \
+    echo "1a98346e84937f9e87d0b5375a90e18f70568b880bc70b141dc7f3cafac8c154  ${QT_BUILD}qtxmlpatterns$M" >> SHA256SUMS && \
+    echo "df4740feb9e9639ae5c95289988663d65f69a46fa9ccfb50742e9d73f0a04ac9  ${QT_BUILD}qtbase$L" >> SHA256SUMS && \
+    echo "3b8db4792208c78a03a1c42e1b0ac47ca0e417a47f1cd4ffb474f6b9bb2bee68  ${QT_BUILD}qttools$L" >> SHA256SUMS && \
+    echo "a020e747e968bf98517992a9636a75362e83a5265c28e4339e1ab3cd6d74755c  ${QT_BUILD}icu-linux-Rhel7.2-x64.7z" >> SHA256SUMS && \
+    sha256sum -c SHA256SUMS && \
+    for f in *MacOS*.7z; do 7z x -y -bd -omac $f > /dev/null || exit 1; done && \
+    for f in *Linux*.7z *icu-linux*.7z; do 7z x -y -bd -ohost $f > /dev/null || exit 1; done && \
+    rm -rf mac/5.15.2/clang_64/doc && \
+    find mac -name "*_debug*" -prune -exec rm -rf {} + && \
+    cp -a mac/5.15.2/clang_64/. ${MAC_PREFIX}/ && \
+    mv host/5.15.2/gcc_64 /opt/qt-host && \
+    for t in moc rcc uic; do ln -sf /opt/qt-host/bin/$t ${MAC_PREFIX}/bin/$t || exit 1; done && \
+    ln -s /opt/qt-host/bin/lrelease /usr/local/bin/lrelease && \
+    sed -i "s|^prefix=.*|prefix=${MAC_PREFIX}|" ${MAC_PREFIX}/lib/pkgconfig/Qt5*.pc && \
+    cd / && \
+    rm -rf /qt && \
+    ${MAC_PREFIX}/bin/moc -v && ${MAC_PREFIX}/bin/rcc -v && ${MAC_PREFIX}/bin/uic -v && lrelease -version
+
+# libgpg-error picks its lock header by the exact host name when cross-compiling, and
+# only ships one for "x86_64-apple-darwin", so that one is copied under the full name.
+RUN export PATH=${MAC_PREFIX}/native/bin:$PATH && \
+    export CC="clang -target ${HOST} -mmacosx-version-min=10.13 --sysroot ${MAC_PREFIX}/native/SDK/ -mlinker-version=609 -B${MAC_PREFIX}/native/bin/${HOST}-" && \
+    wget -q https://gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.45.tar.bz2 && \
+    echo "570f8ee4fb4bff7b7495cff920c275002aea2147e9a1d220c068213267f80a26  libgpg-error-1.45.tar.bz2" | sha256sum -c && \
+    tar -xjf libgpg-error-1.45.tar.bz2 && \
+    rm libgpg-error-1.45.tar.bz2 && \
+    cd libgpg-error-1.45 && \
+    cp src/syscfg/lock-obj-pub.x86_64-apple-darwin.h src/syscfg/lock-obj-pub.${HOST}.h && \
+    ./configure --host=${HOST} --prefix=${MAC_PREFIX} --disable-shared --enable-static --disable-doc --disable-tests --disable-nls && \
+    make -j$THREADS && \
+    make -j$THREADS install && \
+    cd .. && \
+    rm -rf libgpg-error-1.45
+
+RUN export PATH=${MAC_PREFIX}/native/bin:$PATH && \
+    export CC="clang -target ${HOST} -mmacosx-version-min=10.13 --sysroot ${MAC_PREFIX}/native/SDK/ -mlinker-version=609 -B${MAC_PREFIX}/native/bin/${HOST}-" && \
+    wget -q https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.10.1.tar.bz2 && \
+    echo "ef14ae546b0084cd84259f61a55e07a38c3b53afc0f546bffcef2f01baffe9de  libgcrypt-1.10.1.tar.bz2" | sha256sum -c && \
+    tar -xjf libgcrypt-1.10.1.tar.bz2 && \
+    rm libgcrypt-1.10.1.tar.bz2 && \
+    cd libgcrypt-1.10.1 && \
+    ./configure --host=${HOST} --prefix=${MAC_PREFIX} --disable-shared --enable-static --disable-doc --disable-asm \
+    --with-libgpg-error-prefix=${MAC_PREFIX} && \
+    make -j$THREADS && \
+    make -j$THREADS install && \
+    cd .. && \
+    rm -rf libgcrypt-1.10.1
+
+CMD ["sh", "/bitlitas-gui/installers/mac/build-in-docker.sh"]
