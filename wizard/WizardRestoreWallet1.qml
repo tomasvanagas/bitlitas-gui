@@ -50,8 +50,8 @@ Rectangle {
         if(wizardController.walletRestoreMode === "keys") {
             return wizardWalletInput.verify() && wizardRestoreWallet1.verifyFromKeys();
         } else if(wizardController.walletRestoreMode === "seed") {
-            seedInput.error = seedInput.text && !Wizard.checkSeed(seedInput.text);
-            return wizardWalletInput.verify() && seedInput.text && Wizard.checkSeed(seedInput.text);
+            seedInput.error = seedInput.text && !Wizard.checkSeed(seedInput.text.trim());
+            return wizardWalletInput.verify() && seedInput.text && Wizard.checkSeed(seedInput.text.trim());
         }
 
         return false;
@@ -111,7 +111,7 @@ Rectangle {
             }
 
             RowLayout {
-                Layout.topMargin: 10
+                Layout.topMargin: -10
                 spacing: 30
                 Layout.fillWidth: true
 
@@ -296,6 +296,8 @@ Rectangle {
                 btnNext.enabled: wizardRestoreWallet1.verify();
                 btnPrev.text: qsTr("Back to menu") + translationManager.emptyString
                 onPrevClicked: {
+                    wizardController.wizardStateView.wizardRestoreWallet2View.pwField = "";
+                    wizardController.wizardStateView.wizardRestoreWallet2View.pwConfirmField = "";
                     wizardStateView.state = "wizardHome";
                 }
                 onNextClicked: {
@@ -304,7 +306,7 @@ Rectangle {
 
                     switch (wizardController.walletRestoreMode) {
                         case 'seed':
-                            wizardController.walletOptionsSeed = seedInput.text;
+                            wizardController.walletOptionsSeed = seedInput.text.trim();
                             wizardController.walletOptionsSeedOffset = seedOffsetCheckbox.checked ? seedOffset.text : "";
                             break;
                         default: // walletRestoreMode = keys or qr
@@ -314,16 +316,8 @@ Rectangle {
                             break;
                     }
 
-                    var _restoreHeight = 0;
                     if(restoreHeight.text){
-                        // Parse date string or restore height as integer
-                        if(restoreHeight.text.indexOf('-') === 4 && restoreHeight.text.length === 10){
-                            _restoreHeight = Wizard.getApproximateBlockchainHeight(restoreHeight.text, Utils.netTypeToString());
-                        } else {
-                            _restoreHeight = parseInt(restoreHeight.text)
-                        }
-
-                        wizardController.walletOptionsRestoreHeight = _restoreHeight;
+                        wizardController.walletOptionsRestoreHeight = Utils.parseDateStringOrRestoreHeightAsInteger(restoreHeight.text);
                     }
 
                     wizardStateView.state = "wizardRestoreWallet2";

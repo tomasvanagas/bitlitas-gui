@@ -1,7 +1,4 @@
 add_subdirectory(QR-Code-scanner)
-add_subdirectory(daemon)
-add_subdirectory(libwalletqt)
-add_subdirectory(model)
 add_subdirectory(openpgp)
 add_subdirectory(zxcvbn-c)
 
@@ -39,6 +36,8 @@ file(GLOB SOURCE_FILES
     "libwalletqt/UnsignedTransaction.h"
     "daemon/*.h"
     "daemon/*.cpp"
+    "p2pool/*.h"
+    "p2pool/*.cpp"
     "model/*.h"
     "model/*.cpp"
     "qt/*.h"
@@ -46,13 +45,6 @@ file(GLOB SOURCE_FILES
 )
 if(APPLE)
     list(APPEND SOURCE_FILES "qt/macoshelper.mm")
-endif()
-
-if(ENABLE_PASS_STRENGTH_METER)
-    file(GLOB PASS_STRENGTH_FILES
-        "zxcvbn-c/zxcvbn.h"
-        "zxcvbn-c/zxcvbn.c"
-    )
 endif()
 
 set(EXECUTABLE_FLAG)
@@ -76,7 +68,6 @@ endif()
 
 set(monero_wallet_gui_sources
     ${SOURCE_FILES}
-    ${PASS_STRENGTH_FILES}
     ${RESOURCES}
 )
 
@@ -100,9 +91,6 @@ message(STATUS "OpenGL: libraries at ${OPENGL_LIBRARIES}")
 
 target_include_directories(bitlitas-wallet-gui PUBLIC ${Qt5Gui_PRIVATE_INCLUDE_DIRS})
 
-file(GLOB_RECURSE SRC_SOURCES *.cpp)
-file(GLOB_RECURSE SRC_HEADERS *.h)
-
 target_include_directories(bitlitas-wallet-gui PUBLIC
 	${CMAKE_SOURCE_DIR}/bitlitas/include
     ${CMAKE_SOURCE_DIR}/bitlitas/src
@@ -111,13 +99,12 @@ target_include_directories(bitlitas-wallet-gui PUBLIC
     ${CMAKE_SOURCE_DIR}/bitlitas/external/qrcodegen
 	${CMAKE_CURRENT_SOURCE_DIR}
 	${CMAKE_CURRENT_SOURCE_DIR}/daemon
+    ${CMAKE_CURRENT_SOURCE_DIR}/p2pool
 	${CMAKE_CURRENT_SOURCE_DIR}/libwalletqt
 	${CMAKE_CURRENT_SOURCE_DIR}/model
 	${CMAKE_CURRENT_SOURCE_DIR}/QR-Code-scanner
 	${CMAKE_CURRENT_SOURCE_DIR}/zxcvbn-c
     ${X11_INCLUDE_DIR}
-    ${Boost_INCLUDE_DIRS}
-    ${OPENSSL_INCLUDE_DIR}
 )
 
 target_compile_definitions(bitlitas-wallet-gui
@@ -131,23 +118,24 @@ if(APPLE)
         execute_process(COMMAND brew --prefix icu4c OUTPUT_VARIABLE ICU_ROOT OUTPUT_STRIP_TRAILING_WHITESPACE)
     endif()
     find_package(ICU REQUIRED COMPONENTS data i18n uc)
-    target_link_directories(monero-wallet-gui PRIVATE ${ICU_ROOT}/lib)
+    target_link_directories(bitlitas-wallet-gui PRIVATE ${ICU_ROOT}/lib)
 endif()
 
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${Qt5Widgets_EXECUTABLE_COMPILE_FLAGS}")
 
 target_link_libraries(bitlitas-wallet-gui
     epee
+    common
+    net
     wallet_api
     qrcodegen
     easylogging
-    ${Boost_LIBRARIES}
     ${QT5_LIBRARIES}
     ${EXTRA_LIBRARIES}
-    ${ICU_LIBRARIES}
     openpgp
     qrdecoder
     translations
+    zxcvbn
 )
 
 if(X11_FOUND)

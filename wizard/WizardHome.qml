@@ -73,7 +73,12 @@ Rectangle {
             }
 
             WizardMenuItem {
-                headerText: qsTr("Create a new wallet") + translationManager.emptyString
+                headerText: {
+                    var nettype = persistentSettings.nettype;
+                    return qsTr("Create a new wallet") + (nettype === 2 ? " (" + qsTr("stagenet") + ")"
+                                                                        : nettype === 1 ? " (" + qsTr("testnet") + ")"
+                                                                                        : "") + translationManager.emptyString
+                }
                 bodyText: qsTr("Choose this option if this is your first time using Monero.") + translationManager.emptyString
                 imageIcon: "qrc:///images/create-wallet.png"
 
@@ -81,6 +86,7 @@ Rectangle {
                     wizardController.restart();
                     wizardController.createWallet();
                     wizardStateView.state = "wizardCreateWallet1"
+                    wizardStateView.wizardCreateWallet1View.pageRoot.forceActiveFocus();
                 }
             }
 
@@ -94,7 +100,12 @@ Rectangle {
             }
 
             WizardMenuItem {
-                headerText: qsTr("Create a new wallet from hardware") + translationManager.emptyString
+                headerText: {
+                    var nettype = persistentSettings.nettype;
+                    return qsTr("Create a new wallet from hardware") + (nettype === 2 ? " (" + qsTr("stagenet") + ")"
+                                                                        : nettype === 1 ? " (" + qsTr("testnet") + ")"
+                                                                                        : "") + translationManager.emptyString
+                }
                 bodyText: qsTr("Connect your hardware wallet to create a new Monero wallet.") + translationManager.emptyString
                 imageIcon: "qrc:///images/restore-wallet-from-hardware.png"
 
@@ -120,6 +131,7 @@ Rectangle {
 
                 onMenuClicked: {
                     wizardStateView.state = "wizardOpenWallet1"
+                    wizardStateView.wizardOpenWallet1View.pageRoot.forceActiveFocus();
                 }
             }
 
@@ -181,43 +193,38 @@ Rectangle {
                 columns: 4
                 columnSpacing: 20
                 Layout.fillWidth: true
+                Layout.topMargin: 10
 
-                ColumnLayout {
-                    Layout.topMargin: 4
+                MoneroComponents.StandardDropdown {
+                    id: networkTypeDropdown
+                    currentIndex: persistentSettings.nettype
+                    dataModel: networkTypeModel
+                    Layout.maximumWidth: 180
+                    labelText: qsTr("Network") + ":" + translationManager.emptyString
+                    labelFontSize: 14
 
-                    MoneroComponents.Label {
-                        text: qsTr("Change Network:") + translationManager.emptyString
-                        fontSize: 14
-                    }
-
-                    MoneroComponents.StandardDropdown {
-                        id: networkTypeDropdown
-                        currentIndex: persistentSettings.nettype
-                        dataModel: networkTypeModel
-                        Layout.fillWidth: true
-                        Layout.maximumWidth: 180
-                        Layout.topMargin: 5
-
-                        onChanged: {
-                            var item = dataModel.get(currentIndex).nettype.toLowerCase();
-                            if(item === "mainnet") {
-                                persistentSettings.nettype = NetworkType.MAINNET
-                            } else if(item === "stagenet"){
-                                persistentSettings.nettype = NetworkType.STAGENET
-                            } else if(item === "testnet"){
-                                persistentSettings.nettype = NetworkType.TESTNET
-                            }
-                            appWindow.disconnectRemoteNode()
+                    onChanged: {
+                        var item = dataModel.get(currentIndex).nettype.toLowerCase();
+                        if(item === "mainnet") {
+                            persistentSettings.nettype = NetworkType.MAINNET
+                        } else if(item === "stagenet"){
+                            persistentSettings.nettype = NetworkType.STAGENET
+                        } else if(item === "testnet"){
+                            persistentSettings.nettype = NetworkType.TESTNET
                         }
+                        appWindow.disconnectRemoteNode()
+                        networkTypeDropdown.currentIndex = Qt.binding(function() { return persistentSettings.nettype });
+                        persistentSettings.wallet_path = ""
                     }
                 }
 
                 MoneroComponents.LineEdit {
                     id: kdfRoundsText
-                    Layout.fillWidth: true
+                    Layout.maximumWidth: 180
 
                     labelText: qsTr("Number of KDF rounds:") + translationManager.emptyString
                     labelFontSize: 14
+                    fontSize: 16
                     placeholderFontSize: 16
                     placeholderText: "0"
                     validator: IntValidator { bottom: 1 }
@@ -247,5 +254,8 @@ Rectangle {
 
     function onPageCompleted(){
         wizardController.walletOptionsIsRecoveringFromDevice = false;
+        if (networkTypeDropdown.currentIndex != 0) {
+            showAdvancedCheckbox.checked = true;
+        }
     }
 }

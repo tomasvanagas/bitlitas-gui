@@ -48,7 +48,7 @@ Rectangle {
     Text {
         id: icon
         visible: tooltipIconVisible
-        color: MoneroComponents.Style.orange
+        color: MoneroComponents.Style.defaultFontColor
         font.family: FontAwesome.fontFamily
         font.pixelSize: 10
         font.styleName: "Regular"
@@ -95,10 +95,12 @@ Rectangle {
         delay: 200
 
         RowLayout {
+            Layout.maximumWidth: 370
+
             Text {
                 id: tooltip
-                Layout.maximumWidth: 350
-                width: contentWidth > Layout.maximumWidth ? Layout.maximumWidth : contentWidth
+                width: contentWidth
+                Layout.maximumWidth: 370
                 color: MoneroComponents.Style.defaultFontColor
                 font.family: MoneroComponents.Style.fontRegular.name
                 font.pixelSize: 12

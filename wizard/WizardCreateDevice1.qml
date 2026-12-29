@@ -45,11 +45,16 @@ Rectangle {
     property string viewName: "wizardCreateDevice1"
 
     property var deviceName: deviceNameModel.get(deviceNameDropdown.currentIndex).column2
+    property var ledgerType: deviceName == "Ledger" ? deviceNameModel.get(deviceNameDropdown.currentIndex).column1 : null
+    property var hardwareWalletType: wizardCreateDevice1.deviceName;
 
     ListModel {
         id: deviceNameModel
-        ListElement { column1: qsTr("Choose your hardware device"); column2: "";}
-        ListElement { column1: "Ledger Nano S/X"; column2: "Ledger";}
+        ListElement { column1: qsTr("Choose your hardware wallet"); column2: "";}
+        ListElement { column1: "Ledger Nano S"; column2: "Ledger";}
+        ListElement { column1: "Ledger Nano S Plus"; column2: "Ledger";}
+        ListElement { column1: "Ledger Nano X"; column2: "Ledger";}
+        ListElement { column1: "Ledger Stax"; column2: "Ledger";}
         ListElement { column1: "Trezor Model T"; column2: "Trezor";}
     }
 
@@ -70,7 +75,12 @@ Rectangle {
             spacing: 20
 
             WizardHeader {
-                title: qsTr("Create a new wallet") + translationManager.emptyString
+                title: {
+                    var nettype = persistentSettings.nettype;
+                    return qsTr("Create a new wallet") + (nettype === 2 ? " (" + qsTr("stagenet") + ")"
+                                                                        : nettype === 1 ? " (" + qsTr("testnet") + ")"
+                                                                                        : "") + translationManager.emptyString
+                }
                 subtitle: qsTr("Using a hardware device.") + translationManager.emptyString
             }
 
@@ -78,35 +88,103 @@ Rectangle {
                 id: walletInput
             }
 
-            ColumnLayout {
+            RowLayout {
+                id: mainRow
                 spacing: 0
-                Layout.topMargin: 10
+                Layout.topMargin: -10
                 Layout.fillWidth: true
 
-                MoneroComponents.RadioButton {
-                    id: newDeviceWallet
-                    text: qsTr("Create a new wallet from device.") + translationManager.emptyString
-                    fontSize: 16
-                    checked: true
-                    onClicked: {
-                        checked = true;
-                        restoreDeviceWallet.checked = false;
-                        wizardController.walletOptionsDeviceIsRestore = false;
-                    }
-                }
+                ColumnLayout {
+                    id: leftColumn
+                    Layout.fillWidth: true
+                    Layout.alignment: Qt.AlignTop
 
-                MoneroComponents.RadioButton {
-                    id: restoreDeviceWallet
-                    Layout.topMargin: 10
-                    text: qsTr("Restore a wallet from device. Use this if you used your hardware wallet before.") + translationManager.emptyString
-                    fontSize: 16
-                    checked: false
-                    onClicked: {
-                        checked = true;
-                        newDeviceWallet.checked = false;
-                        wizardController.walletOptionsDeviceIsRestore = true;
-                    }
-                }
+                    MoneroComponents.TextPlain {
+                         font.family: MoneroComponents.Style.fontRegular.name
+                         font.pixelSize: 14
+                         color: MoneroComponents.Style.defaultFontColor
+                         wrapMode: Text.Wrap
+                         Layout.fillWidth: true
+                         text: qsTr("Hardware wallet model")
+                     }
+
+                     MoneroComponents.StandardDropdown {
+                         id: deviceNameDropdown
+                         dataModel: deviceNameModel
+                         Layout.preferredWidth: 450
+                         Layout.topMargin: 6
+                         z: 3
+                     }
+
+                     MoneroComponents.RadioButton {
+                         id: newDeviceWallet
+                         Layout.topMargin: 20
+                         text: qsTr("Create a new wallet from device.") + translationManager.emptyString
+                         fontSize: 16
+                         checked: true
+                         onClicked: {
+                             checked = true;
+                             restoreDeviceWallet.checked = false;
+                             wizardController.walletOptionsDeviceIsRestore = false;
+                         }
+                     }
+
+                     MoneroComponents.RadioButton {
+                         id: restoreDeviceWallet
+                         Layout.topMargin: 10
+                         text: qsTr("Restore a wallet from device. Use this if you used your hardware wallet before.") + translationManager.emptyString
+                         fontSize: 16
+                         checked: false
+                         onClicked: {
+                             checked = true;
+                             newDeviceWallet.checked = false;
+                             wizardController.walletOptionsDeviceIsRestore = true;
+                         }
+                     }
+                 }
+
+                 ColumnLayout {
+                     id: rightColumn
+                     Layout.alignment: Qt.AlignTop
+                     Layout.preferredWidth: 305
+                     Layout.minimumWidth: 120
+                     Layout.preferredHeight: 165
+                     Layout.maximumHeight: 165
+                     Layout.leftMargin: 10
+                     Layout.rightMargin: 10
+
+                     Rectangle {
+                         color: "transparent"
+                         Layout.fillWidth: true
+                         Layout.fillHeight: true
+                         Layout.topMargin: 0
+
+                         Image {
+                             Layout.alignment: Qt.AlignTop | Qt.AlignHCenter
+                             source: {
+                                if (hardwareWalletType == "Trezor") {
+                                    return "qrc:///images/trezor.png";
+                                } else if (hardwareWalletType == "Ledger") {
+                                    if (ledgerType == "Ledger Nano S") {
+                                        return "qrc:///images/ledgerNanoS.png";
+                                    } else if (ledgerType == "Ledger Nano S Plus") {
+                                        return "qrc:///images/ledgerNanoSPlus.png";
+                                    } else if (ledgerType == "Ledger Nano X") {
+                                        return "qrc:///images/ledgerNanoX.png";
+                                    } else if (ledgerType == "Ledger Stax") {
+                                        return "qrc:///images/ledgerStax.png";
+                                    }
+                                }
+                                return "";
+                             }
+                             z: parent.z + 1
+                             width: parent.width
+                             height: 165
+                             fillMode: Image.PreserveAspectFit
+                             mipmap: true
+                         }
+                     }
+                 }
             }
 
             ColumnLayout {
@@ -124,19 +202,12 @@ Rectangle {
                     validator: RegExpValidator {
                         regExp: /^(\d+|\d{4}-\d{2}-\d{2})$/
                     }
-                    text: "0"
-                }
-
-                MoneroComponents.StandardDropdown {
-                    id: deviceNameDropdown
-                    dataModel: deviceNameModel
-                    Layout.fillWidth: true
-                    Layout.topMargin: 6
-                    z: 3
+                    text: "1"
                 }
 
                 CheckBox2 {
                     id: showAdvancedCheckbox
+                    visible: appWindow.walletMode >= 2
                     checked: false
                     text: qsTr("Advanced options") + translationManager.emptyString
                 }
@@ -173,7 +244,7 @@ Rectangle {
                 progress: 0
                 btnNext.enabled: walletInput.verify() && wizardCreateDevice1.deviceName;
                 btnPrev.text: qsTr("Back to menu") + translationManager.emptyString
-                btnNext.text: qsTr("Create wallet") + translationManager.emptyString
+                btnNext.text: newDeviceWallet.checked ? qsTr("Create wallet") : qsTr("Restore wallet") + translationManager.emptyString
                 onPrevClicked: {
                     wizardStateView.state = "wizardHome";
                 }
@@ -183,15 +254,8 @@ Rectangle {
                     wizardController.walletOptionsDeviceName = wizardCreateDevice1.deviceName;
                     if(lookahead.text)
                         wizardController.walletOptionsSubaddressLookahead = lookahead.text;
-                    var _restoreHeight = 0;
-                    if(restoreHeight.text){
-                        // Parse date string or restore height as integer
-                        if(restoreHeight.text.indexOf('-') === 4 && restoreHeight.text.length === 10){
-                            _restoreHeight = Wizard.getApproximateBlockchainHeight(restoreHeight.text, Utils.netTypeToString());
-                        } else {
-                            _restoreHeight = parseInt(restoreHeight.text)
-                        }
-                        wizardController.walletOptionsRestoreHeight = _restoreHeight;
+                    if (restoreHeight.text && wizardController.walletOptionsDeviceIsRestore) {
+                        wizardController.walletOptionsRestoreHeight = Utils.parseDateStringOrRestoreHeightAsInteger(restoreHeight.text);
                     }
 
                     wizardController.walletCreatedFromDevice.connect(onCreateWalletFromDeviceCompleted);
@@ -208,13 +272,20 @@ Rectangle {
     function onPageCompleted(previousView){
         if(previousView.viewName == "wizardHome"){
             walletInput.reset();
+            deviceNameDropdown.currentIndex = 0;
+            newDeviceWallet.checked = true;
+            restoreDeviceWallet.checked = false;
+            wizardController.walletOptionsDeviceIsRestore = false;
+            restoreHeight.text = "1";
+            lookahead.text = "";
+            errorMsg.text = "";
         }
     }
 
     function onCreateWalletFromDeviceCompleted(written){
         hideProcessingSplash();
         if(written){
-            wizardStateView.state = "wizardCreateWallet2";
+            wizardStateView.state = "wizardCreateWallet3";
         } else {
             errorMsg.text = qsTr("Error writing wallet from hardware device. Check application logs.") + translationManager.emptyString;
         }

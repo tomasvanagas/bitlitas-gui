@@ -42,13 +42,15 @@ Rectangle {
     Layout.fillWidth: true
     property alias infoHeight: infoLayout.height
     property string walletModeString: {
+        var modeStr;
         if(appWindow.walletMode === 0){
-          return qsTr("Simple mode") + translationManager.emptyString;
+          modeStr = qsTr("Simple mode") + translationManager.emptyString;
         } else if(appWindow.walletMode === 1){
-          return qsTr("Simple mode") + " (bootstrap)" + translationManager.emptyString;
+          modeStr = qsTr("Simple mode") + " (bootstrap)" + translationManager.emptyString;
         } else if(appWindow.walletMode === 2){
-          return "%1 (%2)".arg(qsTr("Advanced mode")).arg(persistentSettings.useRemoteNode ? qsTr("Remote node") : qsTr("Local node")) + translationManager.emptyString;
+          modeStr = "%1 (%2)".arg(qsTr("Advanced mode")).arg(persistentSettings.useRemoteNode ? qsTr("Remote node") : qsTr("Local node")) + translationManager.emptyString;
         }
+        return modeStr + (persistentSettings.portable ? ", %1".arg(qsTr("portable")) : "");
     }
 
     ColumnLayout {
@@ -189,13 +191,7 @@ Rectangle {
                     inputDialog.onAcceptedCallback = function() {
                         var _restoreHeight;
                         if (inputDialog.inputText) {
-                            var restoreHeightText = inputDialog.inputText;
-                            // Parse date string or restore height as integer
-                            if(restoreHeightText.indexOf('-') === 4 && restoreHeightText.length === 10) {
-                                _restoreHeight = Wizard.getApproximateBlockchainHeight(restoreHeightText, Utils.netTypeToString());
-                            } else {
-                                _restoreHeight = parseInt(restoreHeightText)
-                            }
+                            _restoreHeight = Utils.parseDateStringOrRestoreHeightAsInteger(inputDialog.inputText.trim());
                         }
                         if (!isNaN(_restoreHeight)) {
                             if(_restoreHeight >= 0) {
@@ -399,9 +395,9 @@ Rectangle {
 
                     data += "\nWallet log path: " + logger.logFilePath;
                     data += "\nWallet mode: " + walletModeString;
-                    data += "\nGraphics mode: " + isOpenGL ? "OpenGL" : "Low graphics mode";
+                    data += "\nGraphics mode: " + (isOpenGL ? "OpenGL" : "Low graphics mode");
                     if (isTails)
-                        data += "\nTails: " + tailsUsePersistence ? "persistent" : "persistence disabled";
+                        data += "\nTails: " + (tailsUsePersistence ? "persistent" : "persistence disabled");
 
                     console.log("Copied to clipboard");
                     clipboard.setText(data);

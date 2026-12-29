@@ -36,14 +36,17 @@ import "../components" as MoneroComponents
 RowLayout {
     id: menuNav
     property alias progressEnabled: wizardProgress.visible
+    property var btnPrevKeyNavigationBackTab: btnNext
+    property var btnNextKeyNavigationTab: btnPrev
     property int progressSteps: 0
     property int progress: 0
     property bool autoTransition: true
     property alias btnPrev: btnPrev
     property alias btnNext: btnNext
+    property alias wizardProgress: wizardProgress
     property string btnPrevText: qsTr("Previous") + translationManager.emptyString
     property string btnNextText: qsTr("Next") + translationManager.emptyString
-    Layout.topMargin: 20
+    Layout.topMargin: 0
     Layout.preferredHeight: 70
     Layout.preferredWidth: parent.width
 
@@ -68,16 +71,29 @@ RowLayout {
 
         MoneroComponents.StandardButton {
             id: btnPrev
+            width: appWindow.width <= 506 ? 45 : appWindow.width <= 660 ? 120 : 180
             small: true
-            text: menuNav.btnPrevText
-            
+            primary: false
+            text: appWindow.width <= 506 ? "<" : menuNav.btnPrevText
+
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
 
             onClicked: {
                 menuNav.m_prevClicked();
                 menuNav.prevClicked();
+                focus = false;
             }
+            Accessible.role: Accessible.Button
+            Accessible.name: text
+            KeyNavigation.up: btnPrevKeyNavigationBackTab
+            KeyNavigation.backtab: btnPrevKeyNavigationBackTab
+            KeyNavigation.down: wizardProgress.visible ? wizardProgress
+                                                       : btnNext.visible && btnNext.enabled ? btnNext
+                                                                                            : btnNextKeyNavigationTab
+            KeyNavigation.tab: wizardProgress.visible ? wizardProgress
+                                                      : btnNext.visible && btnNext.enabled ? btnNext
+                                                                                           : btnNextKeyNavigationTab
         }
     }
 
@@ -101,6 +117,17 @@ RowLayout {
                 // @TODO: Qt 5.10+ replace === with <=
                 color: index === menuNav.progress ? MoneroComponents.Style.defaultFontColor : MoneroComponents.Style.progressBarBackgroundColor
             }
+            Accessible.role: Accessible.Indicator
+            Accessible.name: qsTr("Step (%1) of (%2)").arg(currentIndex + 1).arg(count) + translationManager.emptyString
+            KeyNavigation.up: btnPrev
+            KeyNavigation.backtab: btnPrev
+            KeyNavigation.down: btnNext
+            KeyNavigation.tab: btnNext
+
+            Rectangle {
+                anchors.fill: parent
+                color: wizardProgress.focus ? MoneroComponents.Style.titleBarButtonHoverColor : "transparent"
+            }
         }
     }
 
@@ -110,8 +137,9 @@ RowLayout {
 
         MoneroComponents.StandardButton {
             id: btnNext
+            width: appWindow.width <= 506 ? 45 : appWindow.width <= 660 ? 120 : 180
             small: true
-            text: menuNav.btnNextText
+            text: appWindow.width <= 506 ? ">" : menuNav.btnNextText
 
             anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.right
@@ -119,7 +147,14 @@ RowLayout {
             onClicked: {
                 menuNav.m_nextClicked();
                 menuNav.nextClicked();
+                focus = false;
             }
+            Accessible.role: Accessible.Button
+            Accessible.name: text
+            KeyNavigation.up: wizardProgress.visible ? wizardProgress : btnPrev
+            KeyNavigation.backtab: wizardProgress.visible ? wizardProgress : btnPrev
+            KeyNavigation.down: btnNextKeyNavigationTab
+            KeyNavigation.tab: btnNextKeyNavigationTab
         }
     }
 }

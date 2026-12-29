@@ -53,8 +53,9 @@ ColumnLayout {
 
     WizardSummaryItem {
         Layout.fillWidth: true
-        header: qsTr("Language") + translationManager.emptyString
-        value: persistentSettings.language
+        header: qsTr("Mnemonic seed language") + translationManager.emptyString
+        value: persistentSettings.language_wallet
+        visible: wizardStateView.state === "wizardCreateWallet5" && !wizardController.walletOptionsIsRecoveringFromDevice
     }
 
     WizardSummaryItem {
