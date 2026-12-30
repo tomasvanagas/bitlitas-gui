@@ -3,4 +3,4 @@
 	url = https://github.com/dlbeer/quirc/
 [submodule "bitlitas"]
 	path = bitlitas
-	url = https://gitlab.com/bitlitas-project/bitlitas
+	url = https://github.com/tomasvanagas/bitlitas

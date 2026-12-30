@@ -38,6 +38,13 @@ mkdir -p "$BUILD"
 cd "$BUILD"
 # _qt5gui_OPENGL_INCLUDE_DIR: Qt's CMake files look for gl.h under /System, which only
 # exists on a Mac; here the header is inside the SDK.
+# Qt5Gui_OpenGL_LIBRARY, Qt5Gui_AGL_LIBRARY: left empty so that Qt's CMake files do not
+# add the OpenGL and AGL framework folders to the link line. The SDK only has stub
+# files there, and this CMake version would pass the folders to the linker as files.
+# The app does not call OpenGL itself; the Qt frameworks link it on their own.
+# CMAKE_CXX_STANDARD_LIBRARIES: the libraries from depends are built for macOS 10.8 and
+# this code for 10.13, which makes the linker pull Boost.Locale's character-set code
+# into some programs; that code needs libiconv.
 cmake \
     -D CMAKE_TOOLCHAIN_FILE="$PREFIX/share/toolchain.cmake" \
     -D CMAKE_PREFIX_PATH="$PREFIX" \
@@ -45,6 +52,9 @@ cmake \
     -D DEV_MODE=OFF \
     -D BUILD_TAG=mac-x64 \
     -D _qt5gui_OPENGL_INCLUDE_DIR="$PREFIX/native/SDK/System/Library/Frameworks/OpenGL.framework/Headers" \
+    -D Qt5Gui_OpenGL_LIBRARY= \
+    -D Qt5Gui_AGL_LIBRARY= \
+    -D CMAKE_CXX_STANDARD_LIBRARIES="$PREFIX/lib/libiconv.a" \
     "$SOURCE"
 
 echo "==> Compiling"
@@ -94,8 +104,8 @@ fi
 "$INSTALL_NAME_TOOL" -add_rpath @executable_path/../Frameworks "$CONTENTS/MacOS/bitlitas-wallet-gui"
 "$INSTALL_NAME_TOOL" -delete_rpath "$PREFIX/lib" "$CONTENTS/MacOS/bitlitas-wallet-gui" 2>/dev/null || true
 
-# Headers, debug builds and build metadata are not needed at run time
-find "$APP" \( -name Headers -o -name '*_debug*' -o -name '*.dSYM' -o -name '*.prl' \) -prune -exec rm -rf {} +
+# Headers and build metadata are not needed at run time
+find "$APP" \( -name Headers -o -name '*.dSYM' -o -name '*.prl' \) -prune -exec rm -rf {} +
 
 echo "==> Packing"
 cd "$BUILD/bin"

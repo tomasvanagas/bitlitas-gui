@@ -86,7 +86,6 @@ RUN mkdir /qt && cd /qt && \
     for f in *MacOS*.7z; do 7z x -y -bd -omac $f > /dev/null || exit 1; done && \
     for f in *Linux*.7z *icu-linux*.7z; do 7z x -y -bd -ohost $f > /dev/null || exit 1; done && \
     rm -rf mac/5.15.2/clang_64/doc && \
-    find mac -name "*_debug*" -prune -exec rm -rf {} + && \
     cp -a mac/5.15.2/clang_64/. ${MAC_PREFIX}/ && \
     mv host/5.15.2/gcc_64 /opt/qt-host && \
     for t in moc rcc uic; do ln -sf /opt/qt-host/bin/$t ${MAC_PREFIX}/bin/$t || exit 1; done && \
